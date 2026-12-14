@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hormone Hacker · hoja de estilo del kit</title>
+<style>
+@font-face { font-family: "HHSans"; src: url("fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+html, body { margin: 0; background: #0A0A0A; }
+canvas { display: block; }
+</style>
+<script src="hh.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(async () => {
+  await document.fonts.load('800 40px HHSans'); await document.fonts.load('700 20px HHSans');
+  const { C, P, UI, figure, text, rrect } = HH;
+  const W = 1920, H = 3020, cv = document.getElementById('c');
+  cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+
+  const M = 60, CW = (W - M * 2) / 6;
+  function label(s, x, y) { text(ctx, s.toUpperCase(), x, y, 22, C.white, { weight: 700, spacing: 1 }); }
+  function section(s, y) { text(ctx, s, M, y, 30, C.accent, { weight: 800, align: 'left', spacing: 2 }); ctx.fillStyle = C.g2; ctx.fillRect(M, y + 26, W - M * 2, 2); }
+
+  // cabecera
+  text(ctx, 'HORMONE HACKER', M, 70, 64, C.white, { weight: 800, align: 'left', spacing: 1 });
+  text(ctx, 'KIT DE DIBUJO · EL ESPARTANO', M, 122, 26, C.g4, { weight: 700, align: 'left', spacing: 3 });
+  // muestra de paleta
+  [[C.bg, 'FONDO'], [C.white, 'MONIGOTE'], [C.g2, 'MUEBLES'], [C.g4, 'DETALLE'], [C.accent, 'ACENTO'], [C.gold, 'LOGRO'], [C.light, 'LUZ']].forEach(([col, n], i) => {
+    const x = W - M - (7 - i) * 118; rrect(ctx, x, 40, 100, 56, 8, col, C.g3, 2); text(ctx, n, x + 50, 116, 15, C.g4, { weight: 700, spacing: 1 }); });
+
+  // --- poses ---
+  section('POSES', 200);
+  const poses = ['de_pie', 'andando', 'corriendo', 'de_pie_movil', 'bebiendo', 'comiendo',
+                 'pensando', 'estresado', 'cansado', 'euforico', 'sacando_musculo', 'señalando'];
+  poses.forEach((p, i) => {
+    const cx = M + CW * (i % 6) + CW / 2, gy = 260 + Math.floor(i / 6) * 420 + 330;
+    P.suelo(ctx, cx - CW / 2 + 20, cx + CW / 2 - 20, gy);
+    figure(ctx, { x: cx, y: gy, H: 270, pose: p });
+    label(p.replace(/_/g, ' '), cx, gy + 42);
+  });
+
+  // --- escenas ---
+  section('ESCENAS', 1110);
+  const SY = 1170, SH = 470;
+  function cell(i, row, name, fn) { const x0 = M + CW * i, y0 = SY + row * SH, gy = y0 + SH - 90;
+    ctx.save(); ctx.beginPath(); ctx.rect(x0 + 4, y0, CW - 8, SH - 40); ctx.clip(); fn(x0, gy, x0 + CW / 2, y0); ctx.restore();
+    P.suelo(ctx, x0 + 14, x0 + CW - 14, gy); label(name, x0 + CW / 2, gy + 44); }
+
+  cell(0, 0, '3:00 sin dormir', (x0, gy, cx, top) => {
+    const u = 0.72; P.mesilla(ctx, x0 + CW - 44, gy, 0.62, { hora: '3:00' }); const bed = P.cama(ctx, x0 + 14, gy, u, { w: 300 });
+    figure(ctx, { x: x0 + 136, y: bed.top - 12, H: 205, pose: 'tumbado', ground: 'hip', eyes: 'abiertos' });
+    P.manta(ctx, x0 + 136, bed.top - 30, 96, u); text(ctx, '3:00', cx, top + 120, 64, C.white, { weight: 700 }); });
+  cell(1, 0, 'scroll infinito', (x0, gy, cx, top) => {
+    const ch = P.silla(ctx, cx - 10, gy, 0.8); const J = figure(ctx, { x: cx - 10, y: ch.seat - 12, H: 220, pose: 'sentado_movil' });
+    P.movil(ctx, J.handN[0] + 4, J.handN[1] - 12, 1, { rot: -20, brillo: true, aviso: true });
+    P.campana(ctx, cx - 90, top + 150, 16); P.campana(ctx, cx + 80, top + 110, 14); P.campana(ctx, cx + 110, top + 190, 12); P.campana(ctx, cx - 40, top + 80, 12); });
+  cell(2, 0, 'agua y sol', (x0, gy, cx, top) => {
+    P.ventana(ctx, x0 + 24, top + 110, 120, 150, 1, { modo: 'sol' }); const J = figure(ctx, { x: cx + 50, y: gy, H: 250, pose: 'bebiendo' });
+    P.vaso(ctx, J.handN[0] + 6, J.handN[1] + 30, 0.6, { nivel: 0.5 }); });
+  cell(3, 0, 'proteína', (x0, gy, cx) => {
+    const t = P.mesa(ctx, x0 + 20, gy, 0.9, { w: 150 }); P.filete(ctx, x0 + 88, t.top - 20, 0.55); P.huevo(ctx, x0 + 150, t.top - 14, 0.45, { frito: true });
+    const J = figure(ctx, { x: x0 + CW - 70, y: gy, H: 240, pose: 'comiendo', facing: -1 }); });
+  cell(4, 0, 'curl', (x0, gy, cx, top) => {
+    const J = figure(ctx, { x: cx, y: gy, H: 260, pose: 'curl' }); P.mancuerna(ctx, J.handN[0], J.handN[1], 0.7, { rot: 90 });
+    UI.medidor(ctx, cx - 100, top + 50, 200, 0.84, 1, { etiqueta: 'TESTOSTERONA', color: C.accent }); });
+  cell(5, 0, 'press', (x0, gy, cx) => {
+    const J = figure(ctx, { x: cx, y: gy, H: 240, pose: 'press' }); P.barra(ctx, (J.handN[0] + J.handF[0]) / 2, Math.min(J.handN[1], J.handF[1]), 0.7, { w: 280 }); });
+
+  cell(0, 1, 'tu mañana', (x0, gy, cx) => {
+    P.reloj_arena(ctx, x0 + 70, gy - 160, 0.9, { progreso: 0.3 }); text(ctx, 'TU MAÑANA', x0 + 70, gy - 260, 18, C.white);
+    figure(ctx, { x: cx + 20, y: gy, H: 240, pose: 'de_pie' }); P.puerta(ctx, x0 + CW - 120, gy, 0.85, { abierta: true }); });
+  cell(1, 1, 'cerebro', (x0, gy, cx) => { P.cerebro(ctx, cx, gy - 150, 82, 1, { carga: 0.04 }); });
+  cell(2, 1, 'pensando', (x0, gy, cx, top) => {
+    const J = figure(ctx, { x: cx - 20, y: gy, H: 250, pose: 'pensando' }); UI.bocadillo(ctx, cx + 70, top + 80, 46, '1'); });
+  cell(3, 1, 'solo tú', (x0, gy, cx) => { P.foco(ctx, cx, gy, 1, { top: 40, w: 170 }); figure(ctx, { x: cx, y: gy, H: 260, pose: 'de_pie' }); });
+  cell(4, 1, 'ruido mental', (x0, gy, cx) => { P.ondas(ctx, cx, gy - 140, 170, 1, { n: 7 }); figure(ctx, { x: cx, y: gy, H: 250, pose: 'estresado' }); });
+  cell(5, 1, 'niveles', (x0, gy, cx) => {
+    UI.nivel(ctx, cx - 60, gy - 60, 250, 0.85, 1, { etiqueta: 'CORTISOL', color: C.accent, flecha: 'arriba' });
+    UI.nivel(ctx, cx + 70, gy - 60, 250, 0.25, 1, { etiqueta: 'TESTO', color: C.white, flecha: 'abajo' }); });
+
+  // --- objetos ---
+  section('OBJETOS', 2140);
+  const OY = 2210, OW = (W - M * 2) / 8;
+  const objs = [
+    ['huevo', (x, y) => P.huevo(ctx, x, y, 1.1)], ['huevo frito', (x, y) => P.huevo(ctx, x, y, 1, { frito: true })],
+    ['filete', (x, y) => P.filete(ctx, x, y, 1)], ['sartén', (x, y) => P.sarten(ctx, x - 30, y + 10, 0.8)],
+    ['agua', (x, y) => P.vaso(ctx, x, y + 40, 1)], ['café', (x, y) => P.cafe(ctx, x - 8, y + 44, 1)],
+    ['suplementos', (x, y) => P.pastillas(ctx, x - 20, y + 44, 1)], ['mancuerna', (x, y) => P.mancuerna(ctx, x, y, 1.2)],
+    ['reloj', (x, y) => P.reloj(ctx, x, y, 52, 1, { h: 3, m: 0 })], ['reloj de arena', (x, y) => P.reloj_arena(ctx, x, y, 0.8, { progreso: 0.6 })],
+    ['móvil', (x, y) => P.movil(ctx, x, y, 1.8, { aviso: true, brillo: true })], ['notificación', (x, y) => P.campana(ctx, x, y, 34)],
+    ['corazón', (x, y) => P.corazon(ctx, x, y + 10, 48)], ['sol', (x, y) => P.sol(ctx, x, y, 32)],
+    ['luna', (x, y) => P.luna(ctx, x, y, 40)], ['prohibido', (x, y) => UI.prohibido(ctx, x, y, 44)],
+  ];
+  objs.forEach(([n, fn], i) => { const cx = M + OW * (i % 8) + OW / 2, cy = OY + Math.floor(i / 8) * 250 + 90;
+    fn(cx, cy); text(ctx, n.toUpperCase(), cx, cy + 112, 18, C.g4, { weight: 700, spacing: 1 }); });
+
+  // --- gráficos ---
+  section('GRÁFICOS Y SUBTÍTULOS', 2740);
+  UI.medidor(ctx, M + 20, 2830, 260, 0.5, 1, { etiqueta: 'ATENCIÓN' });
+  UI.checklist(ctx, [{ t: 'luz', ok: true }, { t: 'agua', ok: true }, { t: 'moverte', ok: false }, { t: 'proteína', ok: false }], M + 640, 2840);
+  UI.numero(ctx, '3', M + 1000, 2850, 1, { size: 110 }); UI.etiqueta(ctx, 'tu mañana', M + 1000, 2925);
+  UI.subtitulo(ctx, [{ t: 'tu' }, { t: 'cortisol', acento: true }, { t: 'se' }, { t: 'dispara' }], M + 1450, 2850);
+  text(ctx, 'SUBTÍTULO CON PALABRA CLAVE', M + 1450, 2920, 16, C.g4, { weight: 700, spacing: 1 });
+
+  window.SHEET_READY = true;
+})();
+</script>
+</body>
+</html>
