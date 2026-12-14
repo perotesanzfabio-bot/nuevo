@@ -1,0 +1,8 @@
+# Guiones
+
+Un archivo por Short: `NN-titulo-corto.md`, con gancho, texto de la voz en off, qué imagen va en cada frase y fuentes de los datos.
+
+## Primeros Shorts (pendientes)
+1. 10 señales de que tu cortisol está por las nubes
+2. Hábitos de hombre estrogénico vs hombre con testosterona
+3. La cena con más proteína en 10 minutos
