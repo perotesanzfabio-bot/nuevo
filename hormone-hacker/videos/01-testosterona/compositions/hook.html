@@ -1,0 +1,44 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    
+#root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; }
+.card { position: absolute; left: 120px; width: 768px; height: 300px; display: flex; align-items: center; gap: 34px; opacity: 0; }
+.card.top { top: 404px; } .card.bot { top: 832px; }
+.card.solo { justify-content: center; text-align: center; }
+.card.top { height: 280px; }
+.ic { width: 250px; height: 250px; flex: none; }
+.ic svg { width: 100%; height: 100%; display: block; }
+.top .ic { color: #8C939D; } .bot .ic { color: #FF7A1A; }
+.tx { display: flex; flex-direction: column; gap: 6px; }
+.big { font-weight: 900; font-size: 104px; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; }
+.top .big { color: #D5D9DF; } .bot .big { color: #FF7A1A; }
+.sub { font-weight: 800; font-size: 36px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; }
+.top .sub { color: #8C939D; } .bot .sub { color: #F2F2F2; }
+.small { font-weight: 600; font-size: 28px; color: #6E747C; margin-top: 10px; }
+.badge { position: absolute; left: 0; width: 1008px; top: 690px; height: 56px; display: flex; justify-content: center; opacity: 0; }
+.badge span { display: block; background: #F2F2F2; color: #0A0A0A; font-weight: 900; font-size: 36px; letter-spacing: 0.08em;
+  line-height: 56px; padding: 0 30px; border-radius: 28px; }
+
+    
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-duration="4.30">
+    <div class="card top solo" id="hk-dos"><div class="tx" id="hk-dos-tx"><div class="big">Dos<br>hombres</div><div class="sub"></div></div></div>
+    <div class="card bot solo" id="hk-misma"><div class="tx" id="hk-misma-tx"><div class="big">Misma edad</div><div class="sub"></div></div></div>
+    <div class="card top" id="hk-suelos"><div class="ic" id="hk-suelos-ic"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M60 14 V96 M28 66 L60 100 L92 66" stroke-width="12"/></svg></div><div class="tx" id="hk-suelos-tx"><div class="big">Por los<br>suelos</div><div class="sub"></div></div></div>
+    <div class="badge" id="hk-q"><span>¿CUÁL ERES TÚ?</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#hk-dos", {opacity: 1}, 0);
+    tl.set("#hk-q", {opacity: 1}, 0);
+    tl.fromTo("#hk-dos-tx", {scale: 1.08}, {scale: 1, duration: 0.6, ease: "power3.out"}, 0);
+    tl.to("#hk-dos", {opacity: 0, duration: 0.15}, 2.54);
+    tl.fromTo("#hk-misma", {opacity: 0}, {opacity: 1, duration: 0.18, ease: "power2.out"}, 1.13);
+    tl.fromTo("#hk-misma-tx", {y: 34}, {y: 0, duration: 0.4, ease: "power3.out"}, 1.18);
+    tl.fromTo("#hk-suelos", {opacity: 0}, {opacity: 1, duration: 0.18, ease: "power2.out"}, 2.69);
+    tl.fromTo("#hk-suelos-ic", {scale: 0.6, rotation: -8}, {scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.2)"}, 2.69);
+    tl.fromTo("#hk-suelos-tx", {y: 34}, {y: 0, duration: 0.4, ease: "power3.out"}, 2.74);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

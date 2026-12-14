@@ -47,6 +47,12 @@ Lee esto al empezar. Resume lo decidido hasta ahora para no tener que preguntarl
 - cansancio ~134k (ES 27 %) · insomnio ~321k · dormir bien ~82k
 - ayuno intermitente ~47k (MX 36 %, ES 21 %)
 
+## Producción de vídeo (cómo se hizo el Short 01)
+- Proyecto HyperFrames en `hormone-hacker/videos/01-testosterona/`: `python3 build.py` genera escenas y subtítulos; `index.html` monta todo. MP4 final en `hormone-hacker/videos/`.
+- Voz: ElevenLabs (Martin Osborne) acelerada a 1,2× con `ffmpeg -filter:a atempo=1.2`.
+- Tiempos palabra a palabra: Whisper (`hyperframes transcribe --model small --language es`). Necesita el entorno **shorts-monigote** (deja Hugging Face) y bajar el modelo con curl a `~/.cache/hyperframes/whisper/models/ggml-small.bin` (el CLI no usa el proxy).
+- Diseño: pantalla partida arriba/abajo (BAJA gris / ALTA naranja), medidores, iconos SVG, subtítulos en la banda segura de Shorts (y ≤ 1248).
+
 ## Guiones
 - `hormone-hacker/guiones/01-testosterona-baja-vs-alta.md`: hecho (idea 7, pantalla partida, ~35 s).
 

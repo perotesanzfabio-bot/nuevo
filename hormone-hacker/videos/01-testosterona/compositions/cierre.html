@@ -1,0 +1,72 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    
+#root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; }
+.card { position: absolute; left: 120px; width: 768px; height: 300px; display: flex; align-items: center; gap: 34px; opacity: 0; }
+.card.top { top: 404px; } .card.bot { top: 832px; }
+.card.solo { justify-content: center; text-align: center; }
+.card.top { height: 280px; }
+.ic { width: 250px; height: 250px; flex: none; }
+.ic svg { width: 100%; height: 100%; display: block; }
+.top .ic { color: #8C939D; } .bot .ic { color: #FF7A1A; }
+.tx { display: flex; flex-direction: column; gap: 6px; }
+.big { font-weight: 900; font-size: 104px; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; }
+.top .big { color: #D5D9DF; } .bot .big { color: #FF7A1A; }
+.sub { font-weight: 800; font-size: 36px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; }
+.top .sub { color: #8C939D; } .bot .sub { color: #F2F2F2; }
+.small { font-weight: 600; font-size: 28px; color: #6E747C; margin-top: 10px; }
+.badge { position: absolute; left: 0; width: 1008px; top: 690px; height: 56px; display: flex; justify-content: center; opacity: 0; }
+.badge span { display: block; background: #F2F2F2; color: #0A0A0A; font-weight: 900; font-size: 36px; letter-spacing: 0.08em;
+  line-height: 56px; padding: 0 30px; border-radius: 28px; }
+
+    
+#cr-bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #0A0A0A; opacity: 0; }
+.cr-block { position: absolute; left: 48px; width: 840px; top: 330px; height: 800px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; opacity: 0; }
+#cr-bote { width: 300px; height: 300px; color: #8C939D; }
+#cr-bote svg, #cr-x { width: 100%; height: 100%; display: block; }
+#cr-x { position: absolute; width: 300px; height: 300px; left: 270px; top: 120px; }
+#cr-x path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.cr-small { font-weight: 800; font-size: 46px; color: #C8CDD4; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 26px; }
+.cr-big { font-weight: 900; font-size: 100px; line-height: 1; color: #F2F2F2; text-transform: uppercase; letter-spacing: -0.02em; }
+.cr-big.naranja { color: #FF7A1A; }
+#cr-minis { display: flex; gap: 40px; margin-top: 60px; }
+.mini { width: 130px; height: 130px; color: #FF7A1A; opacity: 0; }
+.mini svg { width: 100%; height: 100%; display: block; }
+#cr-q { position: absolute; left: 120px; width: 768px; top: 420px; height: 260px; background: #0A0A0A; border: 5px solid #FF7A1A;
+  border-radius: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+#cr-q .q1 { font-weight: 800; font-size: 56px; color: #F2F2F2; text-transform: uppercase; }
+#cr-q .q2 { font-weight: 900; font-size: 112px; line-height: 1; color: #FF7A1A; text-transform: uppercase; }
+#cr-cta { position: absolute; left: 120px; width: 768px; top: 900px; height: 80px; display: flex; justify-content: center; opacity: 0; }
+#cr-cta span { display: block; background: #FF7A1A; color: #0A0A0A; font-weight: 900; font-size: 30px; letter-spacing: 0.01em;
+  line-height: 80px; padding: 0 24px; border-radius: 40px; white-space: nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920" data-duration="7.60">
+    <div id="cr-bg"></div>
+    <div class="cr-block" id="cr-sup"><div id="cr-bote"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="12" width="52" height="18" rx="5" fill="currentColor"/><rect x="28" y="34" width="64" height="76" rx="12"/><rect x="38" y="54" width="44" height="34" rx="4" fill="currentColor" stroke="none" opacity=".5"/></svg></div><svg id="cr-x" viewBox="0 0 120 120" fill="none" stroke="#FF7A1A" stroke-width="12" stroke-linecap="round"><path id="cr-x1" d="M18 18 L102 102" pathLength="1"/><path id="cr-x2" d="M102 18 L18 102" pathLength="1"/></svg><div class="cr-small">No está en un</div><div class="cr-big">suplemento</div></div>
+    <div class="cr-block" id="cr-dia"><div class="cr-small">Está en lo que haces</div><div class="cr-big naranja" id="cr-cada">cada día</div><div id="cr-minis"><div class="mini" id="cr-m0"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M70 16 A44 44 0 1 0 104 82 A36 36 0 1 1 70 16 Z" fill="currentColor" stroke="none"/><path d="M92 22 v12 M86 28 h12 M104 46 v8 M100 50 h8" stroke-width="4"/></svg></div><div class="mini" id="cr-m1"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="52" cy="62" r="42"/><path d="M94 62 H116" stroke-width="10"/><path d="M26 52 c0 -14 22 -16 26 -6 c8 -6 18 2 14 12 c6 10 -6 20 -16 14 c-8 8 -24 2 -22 -8 c-8 -2 -8 -12 -2 -12 z" fill="#F2F2F2" stroke="none"/><circle cx="44" cy="58" r="9" fill="#FF7A1A" stroke="none"/><path d="M52 78 c0 -10 16 -12 20 -4 c8 0 10 10 4 14 c0 8 -12 10 -16 4 c-8 2 -14 -8 -8 -14 z" fill="#F2F2F2" stroke="none"/><circle cx="64" cy="82" r="7" fill="#FF7A1A" stroke="none"/></svg></div><div class="mini" id="cr-m2"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 60 H112" stroke-width="8"/><rect x="18" y="32" width="12" height="56" rx="3" fill="currentColor"/><rect x="32" y="40" width="9" height="40" rx="3" fill="currentColor"/><rect x="90" y="32" width="12" height="56" rx="3" fill="currentColor"/><rect x="79" y="40" width="9" height="40" rx="3" fill="currentColor"/></svg></div><div class="mini" id="cr-m3"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="20" fill="currentColor"/><line x1="91.0" y1="60.0" x2="106.0" y2="60.0"/><line x1="81.9" y1="81.9" x2="92.5" y2="92.5"/><line x1="60.0" y1="91.0" x2="60.0" y2="106.0"/><line x1="38.1" y1="81.9" x2="27.5" y2="92.5"/><line x1="29.0" y1="60.0" x2="14.0" y2="60.0"/><line x1="38.1" y1="38.1" x2="27.5" y2="27.5"/><line x1="60.0" y1="29.0" x2="60.0" y2="14.0"/><line x1="81.9" y1="38.1" x2="92.5" y2="27.5"/></svg></div></div></div>
+    <div id="cr-q"><div class="q1">¿Cuál de los dos</div><div class="q2">eres tú?</div></div>
+    <div id="cr-cta"><span>SÍGUEME PARA HACKEAR TUS HORMONAS</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cr-bg", {opacity: 0}, {opacity: 1, duration: 0.25}, 0.05);
+    tl.fromTo("#cr-sup", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.35, ease: "power3.out"}, 0.14);
+    tl.to("#cr-x1", {strokeDashoffset: 0, duration: 0.18, ease: "power2.out"}, 1.70);
+    tl.to("#cr-x2", {strokeDashoffset: 0, duration: 0.18, ease: "power2.out"}, 1.82);
+    tl.to("#cr-sup", {opacity: 0, duration: 0.15}, 2.07);
+    tl.fromTo("#cr-dia", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}, 2.27);
+    tl.fromTo("#cr-cada", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)"}, 3.27);
+    tl.fromTo("#cr-m0", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)"}, 2.60);
+    tl.fromTo("#cr-m1", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)"}, 2.82);
+    tl.fromTo("#cr-m2", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)"}, 3.04);
+    tl.fromTo("#cr-m3", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)"}, 3.26);
+    tl.to("#cr-dia", {opacity: 0, duration: 0.15}, 3.75);
+    tl.to("#cr-bg", {opacity: 0, duration: 0.3}, 3.90);
+    tl.fromTo("#cr-q", {opacity: 0, scale: 0.85}, {opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)"}, 3.95);
+    tl.fromTo("#cr-cta", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.35, ease: "power3.out"}, 5.30);
+    window.__timelines["cierre"] = tl;
+  </script>
+</template>

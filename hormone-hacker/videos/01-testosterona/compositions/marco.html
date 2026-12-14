@@ -1,0 +1,44 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; background: #0A0A0A; }
+    #mc-top { position: absolute; left: 0; top: 0; width: 1080px; height: 708px; background: linear-gradient(180deg, #0C0D0F 0%, #16191D 100%); }
+    #mc-bot { position: absolute; left: 0; top: 728px; width: 1080px; height: 1192px; background: linear-gradient(180deg, #24140A 0%, #160C06 36%, #0A0A0A 75%); }
+    .lab { position: absolute; left: 120px; width: 768px; height: 40px; display: flex; justify-content: space-between; align-items: center;
+      font-weight: 800; font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase; }
+    #mc-lab-top { top: 300px; color: #8C939D; }
+    #mc-lab-bot { top: 744px; color: #F2F2F2; }
+    .tag { font-weight: 900; font-size: 28px; letter-spacing: 0.1em; padding: 4px 16px; border-radius: 8px; }
+    #mc-lab-top .tag { background: #2A2E34; color: #C8CDD4; }
+    #mc-lab-bot .tag { background: #FF7A1A; color: #0A0A0A; }
+    .track { position: absolute; left: 120px; width: 768px; height: 24px; border-radius: 12px; background: #24272C; overflow: hidden; }
+    #mc-tr-top { top: 356px; }
+    #mc-tr-bot { top: 800px; background: #3A2312; }
+    .fill { width: 768px; height: 24px; border-radius: 12px; transform-origin: 0 50%; }
+    #mc-fill-top { background: #8C939D; }
+    #mc-fill-bot { background: linear-gradient(90deg, #B8500D, #FF7A1A 70%, #FFB066); box-shadow: 0 0 24px rgba(255,122,26,.6); }
+    #mc-vs { position: absolute; left: 0; top: 688px; width: 1008px; height: 60px; display: flex; justify-content: center; }
+    #mc-vs span { display: block; width: 60px; height: 60px; border-radius: 30px; background: #0A0A0A; border: 3px solid #3A3D42;
+      color: #8C939D; font-weight: 900; font-size: 28px; line-height: 54px; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="marco" data-width="1080" data-height="1920" data-duration="36">
+    <div id="mc-top"></div>
+    <div id="mc-bot"></div>
+    <div class="lab" id="mc-lab-top"><span>Testosterona</span><span class="tag">BAJA ↓</span></div>
+    <div class="track" id="mc-tr-top"><div class="fill" id="mc-fill-top"></div></div>
+    <div class="lab" id="mc-lab-bot"><span>Testosterona</span><span class="tag">ALTA ↑</span></div>
+    <div class="track" id="mc-tr-bot"><div class="fill" id="mc-fill-bot"></div></div>
+    <div id="mc-vs" data-layout-ignore><span>VS</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Niveles ilustrativos (no son datos): la barra de arriba baja, la de abajo sube.
+    tl.fromTo("#mc-fill-top", { scaleX: 0.5 }, { scaleX: 0.5, duration: 0.01 }, 0);
+    tl.fromTo("#mc-fill-bot", { scaleX: 0.5 }, { scaleX: 0.5, duration: 0.01 }, 0);
+    const top = [[3.4, 0.22], [6.6, 0.19], [9.1, 0.15], [13.6, 0.1], [17.6, 0.08], [21.2, 0.06], [25.0, 0.04]];
+    const bot = [[1.2, 0.56], [10.45, 0.64], [11.7, 0.7], [19.5, 0.8], [22.8, 0.88], [27.1, 0.95]];
+    top.forEach(([t, v]) => tl.to("#mc-fill-top", { scaleX: v, duration: 0.6, ease: "power3.out" }, t));
+    bot.forEach(([t, v]) => tl.to("#mc-fill-bot", { scaleX: v, duration: 0.6, ease: "power3.out" }, t));
+    window.__timelines["marco"] = tl;
+  </script>
+</template>

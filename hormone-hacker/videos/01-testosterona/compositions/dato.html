@@ -1,0 +1,42 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    
+#root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; }
+.card { position: absolute; left: 120px; width: 768px; height: 300px; display: flex; align-items: center; gap: 34px; opacity: 0; }
+.card.top { top: 404px; } .card.bot { top: 832px; }
+.card.solo { justify-content: center; text-align: center; }
+.card.top { height: 280px; }
+.ic { width: 250px; height: 250px; flex: none; }
+.ic svg { width: 100%; height: 100%; display: block; }
+.top .ic { color: #8C939D; } .bot .ic { color: #FF7A1A; }
+.tx { display: flex; flex-direction: column; gap: 6px; }
+.big { font-weight: 900; font-size: 104px; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; }
+.top .big { color: #D5D9DF; } .bot .big { color: #FF7A1A; }
+.sub { font-weight: 800; font-size: 36px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; }
+.top .sub { color: #8C939D; } .bot .sub { color: #F2F2F2; }
+.small { font-weight: 600; font-size: 28px; color: #6E747C; margin-top: 10px; }
+.badge { position: absolute; left: 0; width: 1008px; top: 690px; height: 56px; display: flex; justify-content: center; opacity: 0; }
+.badge span { display: block; background: #F2F2F2; color: #0A0A0A; font-weight: 900; font-size: 36px; letter-spacing: 0.08em;
+  line-height: 56px; padding: 0 30px; border-radius: 28px; }
+
+    .card.top.solo .big { font-size: 112px; color: #F2F2F2; } #dt-num .tx { align-items: center; }
+  </style>
+  <div id="root" data-composition-id="dato" data-width="1080" data-height="1920" data-duration="4.85">
+    <div class="badge" id="dt-badge"><span>1 SEMANA</span></div>
+    <div class="card top solo" id="dt-num"><div class="tx" id="dt-num-tx"><div class="big"><span id="dt-n1">−10</span> a <span id="dt-n2">−15</span> %</div><div class="sub">testosterona durmiendo 5 h</div><div class="small">Leproult y Van Cauter, JAMA 2011</div></div></div>
+    <div class="card bot" id="dt-8h"><div class="ic" id="dt-8h-ic"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M70 16 A44 44 0 1 0 104 82 A36 36 0 1 1 70 16 Z" fill="currentColor" stroke="none"/><path d="M92 22 v12 M86 28 h12 M104 46 v8 M100 50 h8" stroke-width="4"/></svg></div><div class="tx" id="dt-8h-tx"><div class="big">8 h</div><div class="sub">duerme lo<br>suficiente</div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#dt-badge", {opacity: 0, scale: 0.7}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)"}, 0.17);
+    tl.fromTo("#dt-num", {opacity: 0}, {opacity: 1, duration: 0.18, ease: "power2.out"}, 1.60);
+    tl.fromTo("#dt-num-tx", {y: 34}, {y: 0, duration: 0.4, ease: "power3.out"}, 1.65);
+    tl.fromTo("#dt-num .big", {scale: 1.25}, {scale: 1, duration: 0.5, ease: "power4.out"}, 1.60);
+    tl.fromTo("#dt-n2", {opacity: 0.25}, {opacity: 1, duration: 0.2}, 3.43);
+    tl.fromTo("#dt-8h", {opacity: 0}, {opacity: 1, duration: 0.18, ease: "power2.out"}, 0.45);
+    tl.fromTo("#dt-8h-ic", {scale: 0.6, rotation: -8}, {scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.2)"}, 0.45);
+    tl.fromTo("#dt-8h-tx", {y: 34}, {y: 0, duration: 0.4, ease: "power3.out"}, 0.50);
+    window.__timelines["dato"] = tl;
+  </script>
+</template>

@@ -1,0 +1,51 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    
+#root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; }
+.card { position: absolute; left: 120px; width: 768px; height: 300px; display: flex; align-items: center; gap: 34px; opacity: 0; }
+.card.top { top: 404px; } .card.bot { top: 832px; }
+.card.solo { justify-content: center; text-align: center; }
+.card.top { height: 280px; }
+.ic { width: 250px; height: 250px; flex: none; }
+.ic svg { width: 100%; height: 100%; display: block; }
+.top .ic { color: #8C939D; } .bot .ic { color: #FF7A1A; }
+.tx { display: flex; flex-direction: column; gap: 6px; }
+.big { font-weight: 900; font-size: 104px; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; }
+.top .big { color: #D5D9DF; } .bot .big { color: #FF7A1A; }
+.sub { font-weight: 800; font-size: 36px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; }
+.top .sub { color: #8C939D; } .bot .sub { color: #F2F2F2; }
+.small { font-weight: 600; font-size: 28px; color: #6E747C; margin-top: 10px; }
+.badge { position: absolute; left: 0; width: 1008px; top: 690px; height: 56px; display: flex; justify-content: center; opacity: 0; }
+.badge span { display: block; background: #F2F2F2; color: #0A0A0A; font-weight: 900; font-size: 36px; letter-spacing: 0.08em;
+  line-height: 56px; padding: 0 30px; border-radius: 28px; }
+
+    
+  </style>
+  <div id="root" data-composition-id="manana" data-width="1080" data-height="1920" data-duration="7.65">
+    <div class="badge" id="mn-hora"><span>7:00</span></div>
+    <div class="card top" id="mn-5h"><div class="ic" id="mn-5h-ic"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M70 16 A44 44 0 1 0 104 82 A36 36 0 1 1 70 16 Z" fill="currentColor" stroke="none"/><path d="M92 22 v12 M86 28 h12 M104 46 v8 M100 50 h8" stroke-width="4"/></svg></div><div class="tx" id="mn-5h-tx"><div class="big">5 h</div><div class="sub">de sueño</div></div></div>
+    <div class="card top" id="mn-movil"><div class="ic" id="mn-movil-ic"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="36" y="10" width="48" height="100" rx="10"/><rect x="45" y="24" width="30" height="66" rx="3" fill="currentColor" stroke="none" opacity=".35"/><circle cx="86" cy="16" r="10" fill="#E6E8EC" stroke="none"/><path d="M18 40 l-8 -6 M16 60 h-10 M18 80 l-8 6 M102 40 l8 -6 M104 60 h10 M102 80 l8 6" stroke-width="5"/></svg></div><div class="tx" id="mn-movil-tx"><div class="big">Móvil</div><div class="sub">nada más<br>despertar</div></div></div>
+    <div class="card bot" id="mn-8h"><div class="ic" id="mn-8h-ic"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M70 16 A44 44 0 1 0 104 82 A36 36 0 1 1 70 16 Z" fill="currentColor" stroke="none"/><path d="M92 22 v12 M86 28 h12 M104 46 v8 M100 50 h8" stroke-width="4"/></svg></div><div class="tx" id="mn-8h-tx"><div class="big">8 h</div><div class="sub">de sueño</div></div></div>
+    <div class="card bot" id="mn-luz"><div class="ic" id="mn-luz-ic"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="20" fill="currentColor"/><line x1="91.0" y1="60.0" x2="106.0" y2="60.0"/><line x1="81.9" y1="81.9" x2="92.5" y2="92.5"/><line x1="60.0" y1="91.0" x2="60.0" y2="106.0"/><line x1="38.1" y1="81.9" x2="27.5" y2="92.5"/><line x1="29.0" y1="60.0" x2="14.0" y2="60.0"/><line x1="38.1" y1="38.1" x2="27.5" y2="27.5"/><line x1="60.0" y1="29.0" x2="60.0" y2="14.0"/><line x1="81.9" y1="38.1" x2="92.5" y2="27.5"/></svg></div><div class="tx" id="mn-luz-tx"><div class="big">Luz</div><div class="sub">natural al<br>despertar</div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#mn-hora", {opacity: 0, scale: 0.7}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)"}, 0.12);
+    tl.fromTo("#mn-5h", {opacity: 0}, {opacity: 1, duration: 0.18, ease: "power2.out"}, 1.70);
+    tl.fromTo("#mn-5h-ic", {scale: 0.6, rotation: -8}, {scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.2)"}, 1.70);
+    tl.fromTo("#mn-5h-tx", {y: 34}, {y: 0, duration: 0.4, ease: "power3.out"}, 1.75);
+    tl.to("#mn-5h", {opacity: 0, duration: 0.15, ease: "power2.in"}, 2.96);
+    tl.fromTo("#mn-movil", {opacity: 0}, {opacity: 1, duration: 0.18, ease: "power2.out"}, 3.11);
+    tl.fromTo("#mn-movil-ic", {scale: 0.6, rotation: -8}, {scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.2)"}, 3.11);
+    tl.fromTo("#mn-movil-tx", {y: 34}, {y: 0, duration: 0.4, ease: "power3.out"}, 3.16);
+    tl.fromTo("#mn-8h", {opacity: 0}, {opacity: 1, duration: 0.18, ease: "power2.out"}, 5.38);
+    tl.fromTo("#mn-8h-ic", {scale: 0.6, rotation: -8}, {scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.2)"}, 5.38);
+    tl.fromTo("#mn-8h-tx", {y: 34}, {y: 0, duration: 0.4, ease: "power3.out"}, 5.43);
+    tl.to("#mn-8h", {opacity: 0, duration: 0.15, ease: "power2.in"}, 6.22);
+    tl.fromTo("#mn-luz", {opacity: 0}, {opacity: 1, duration: 0.18, ease: "power2.out"}, 6.37);
+    tl.fromTo("#mn-luz-ic", {scale: 0.6, rotation: -8}, {scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.2)"}, 6.37);
+    tl.fromTo("#mn-luz-tx", {y: 34}, {y: 0, duration: 0.4, ease: "power3.out"}, 6.42);
+    window.__timelines["manana"] = tl;
+  </script>
+</template>

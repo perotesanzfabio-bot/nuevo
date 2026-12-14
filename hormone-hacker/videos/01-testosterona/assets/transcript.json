@@ -1,0 +1,674 @@
+[
+  {
+    "text": "Dos",
+    "start": 0.03,
+    "end": 0.27,
+    "id": "w0"
+  },
+  {
+    "text": "hombres,",
+    "start": 0.27,
+    "end": 1.13,
+    "id": "w1"
+  },
+  {
+    "text": "misma",
+    "start": 1.13,
+    "end": 1.58,
+    "id": "w2"
+  },
+  {
+    "text": "edad.",
+    "start": 1.58,
+    "end": 2.16,
+    "id": "w3"
+  },
+  {
+    "text": "Uno",
+    "start": 2.16,
+    "end": 2.3,
+    "id": "w4"
+  },
+  {
+    "text": "tiene",
+    "start": 2.36,
+    "end": 2.57,
+    "id": "w5"
+  },
+  {
+    "text": "la",
+    "start": 2.63,
+    "end": 2.69,
+    "id": "w6"
+  },
+  {
+    "text": "testosterona",
+    "start": 2.69,
+    "end": 3.33,
+    "id": "w7"
+  },
+  {
+    "text": "por",
+    "start": 3.33,
+    "end": 3.49,
+    "id": "w8"
+  },
+  {
+    "text": "los",
+    "start": 3.49,
+    "end": 3.65,
+    "id": "w9"
+  },
+  {
+    "text": "suelos,",
+    "start": 3.65,
+    "end": 4.02,
+    "id": "w10"
+  },
+  {
+    "text": "siete",
+    "start": 4.42,
+    "end": 4.64,
+    "id": "w11"
+  },
+  {
+    "text": "de",
+    "start": 4.64,
+    "end": 4.9,
+    "id": "w12"
+  },
+  {
+    "text": "la",
+    "start": 4.9,
+    "end": 5.09,
+    "id": "w13"
+  },
+  {
+    "text": "mañana.",
+    "start": 5.09,
+    "end": 5.94,
+    "id": "w14"
+  },
+  {
+    "text": "Este",
+    "start": 6,
+    "end": 6.04,
+    "id": "w15"
+  },
+  {
+    "text": "ha",
+    "start": 6.07,
+    "end": 6.17,
+    "id": "w16"
+  },
+  {
+    "text": "dormido",
+    "start": 6.17,
+    "end": 6.62,
+    "id": "w17"
+  },
+  {
+    "text": "cinco",
+    "start": 6.62,
+    "end": 6.79,
+    "id": "w18"
+  },
+  {
+    "text": "horas,",
+    "start": 7.07,
+    "end": 7.41,
+    "id": "w19"
+  },
+  {
+    "text": "y",
+    "start": 7.41,
+    "end": 7.47,
+    "id": "w20"
+  },
+  {
+    "text": "lo",
+    "start": 7.47,
+    "end": 7.58,
+    "id": "w21"
+  },
+  {
+    "text": "primero",
+    "start": 7.58,
+    "end": 7.71,
+    "id": "w22"
+  },
+  {
+    "text": "que",
+    "start": 8.2,
+    "end": 8.25,
+    "id": "w23"
+  },
+  {
+    "text": "hace",
+    "start": 8.25,
+    "end": 8.51,
+    "id": "w24"
+  },
+  {
+    "text": "es",
+    "start": 8.51,
+    "end": 8.61,
+    "id": "w25"
+  },
+  {
+    "text": "mirar",
+    "start": 8.67,
+    "end": 8.94,
+    "id": "w26"
+  },
+  {
+    "text": "el",
+    "start": 9,
+    "end": 9.09,
+    "id": "w27"
+  },
+  {
+    "text": "móvil.",
+    "start": 9.09,
+    "end": 9.68,
+    "id": "w28"
+  },
+  {
+    "text": "Este",
+    "start": 9.68,
+    "end": 9.79,
+    "id": "w29"
+  },
+  {
+    "text": "ha",
+    "start": 9.8,
+    "end": 9.86,
+    "id": "w30"
+  },
+  {
+    "text": "dormido",
+    "start": 9.86,
+    "end": 10.03,
+    "id": "w31"
+  },
+  {
+    "text": "ocho,",
+    "start": 10.45,
+    "end": 10.64,
+    "id": "w32"
+  },
+  {
+    "text": "y",
+    "start": 10.67,
+    "end": 10.73,
+    "id": "w33"
+  },
+  {
+    "text": "sale",
+    "start": 10.74,
+    "end": 11.13,
+    "id": "w34"
+  },
+  {
+    "text": "a",
+    "start": 11.15,
+    "end": 11.26,
+    "id": "w35"
+  },
+  {
+    "text": "la",
+    "start": 11.26,
+    "end": 11.39,
+    "id": "w36"
+  },
+  {
+    "text": "luz.",
+    "start": 11.67,
+    "end": 12.12,
+    "id": "w37"
+  },
+  {
+    "text": "Una",
+    "start": 12.12,
+    "end": 12.25,
+    "id": "w38"
+  },
+  {
+    "text": "semana",
+    "start": 12.25,
+    "end": 12.31,
+    "id": "w39"
+  },
+  {
+    "text": "durmiendo",
+    "start": 12.51,
+    "end": 12.92,
+    "id": "w40"
+  },
+  {
+    "text": "cinco",
+    "start": 12.92,
+    "end": 13.15,
+    "id": "w41"
+  },
+  {
+    "text": "horas",
+    "start": 13.15,
+    "end": 13.36,
+    "id": "w42"
+  },
+  {
+    "text": "puede",
+    "start": 13.43,
+    "end": 13.61,
+    "id": "w43"
+  },
+  {
+    "text": "bajar",
+    "start": 13.61,
+    "end": 13.88,
+    "id": "w44"
+  },
+  {
+    "text": "tu",
+    "start": 13.88,
+    "end": 13.97,
+    "id": "w45"
+  },
+  {
+    "text": "testosterona",
+    "start": 13.97,
+    "end": 14.53,
+    "id": "w46"
+  },
+  {
+    "text": "entre",
+    "start": 14.53,
+    "end": 14.63,
+    "id": "w47"
+  },
+  {
+    "text": "un",
+    "start": 14.63,
+    "end": 14.91,
+    "id": "w48"
+  },
+  {
+    "text": "diez",
+    "start": 14.91,
+    "end": 15.16,
+    "id": "w49"
+  },
+  {
+    "text": "y",
+    "start": 15.17,
+    "end": 15.24,
+    "id": "w50"
+  },
+  {
+    "text": "un",
+    "start": 15.24,
+    "end": 15.38,
+    "id": "w51"
+  },
+  {
+    "text": "quince",
+    "start": 15.38,
+    "end": 15.63,
+    "id": "w52"
+  },
+  {
+    "text": "por",
+    "start": 15.91,
+    "end": 16.03,
+    "id": "w53"
+  },
+  {
+    "text": "ciento.",
+    "start": 16.03,
+    "end": 16.55,
+    "id": "w54"
+  },
+  {
+    "text": "Desayuno,",
+    "start": 16.96,
+    "end": 17.52,
+    "id": "w55"
+  },
+  {
+    "text": "bollo",
+    "start": 17.52,
+    "end": 17.91,
+    "id": "w56"
+  },
+  {
+    "text": "y",
+    "start": 17.92,
+    "end": 17.99,
+    "id": "w57"
+  },
+  {
+    "text": "tres",
+    "start": 18,
+    "end": 18.31,
+    "id": "w58"
+  },
+  {
+    "text": "cafés,",
+    "start": 18.31,
+    "end": 18.87,
+    "id": "w59"
+  },
+  {
+    "text": "o",
+    "start": 18.87,
+    "end": 19.2,
+    "id": "w60"
+  },
+  {
+    "text": "huevos",
+    "start": 19.2,
+    "end": 19.44,
+    "id": "w61"
+  },
+  {
+    "text": "y",
+    "start": 19.44,
+    "end": 19.52,
+    "id": "w62"
+  },
+  {
+    "text": "proteína.",
+    "start": 19.52,
+    "end": 20.31,
+    "id": "w63"
+  },
+  {
+    "text": "Por",
+    "start": 20.31,
+    "end": 20.59,
+    "id": "w64"
+  },
+  {
+    "text": "la",
+    "start": 20.59,
+    "end": 20.69,
+    "id": "w65"
+  },
+  {
+    "text": "tarde,",
+    "start": 20.69,
+    "end": 21.15,
+    "id": "w66"
+  },
+  {
+    "text": "nueve",
+    "start": 21.15,
+    "end": 21.48,
+    "id": "w67"
+  },
+  {
+    "text": "horas",
+    "start": 21.59,
+    "end": 21.81,
+    "id": "w68"
+  },
+  {
+    "text": "sentado,",
+    "start": 21.81,
+    "end": 22.4,
+    "id": "w69"
+  },
+  {
+    "text": "o",
+    "start": 22.4,
+    "end": 22.66,
+    "id": "w70"
+  },
+  {
+    "text": "pesas",
+    "start": 22.66,
+    "end": 22.79,
+    "id": "w71"
+  },
+  {
+    "text": "tres",
+    "start": 22.79,
+    "end": 23.05,
+    "id": "w72"
+  },
+  {
+    "text": "veces",
+    "start": 23.05,
+    "end": 23.38,
+    "id": "w73"
+  },
+  {
+    "text": "por",
+    "start": 23.38,
+    "end": 23.57,
+    "id": "w74"
+  },
+  {
+    "text": "semana.",
+    "start": 23.58,
+    "end": 24.18,
+    "id": "w75"
+  },
+  {
+    "text": "Por",
+    "start": 24.18,
+    "end": 24.38,
+    "id": "w76"
+  },
+  {
+    "text": "la",
+    "start": 24.38,
+    "end": 24.51,
+    "id": "w77"
+  },
+  {
+    "text": "noche,",
+    "start": 24.51,
+    "end": 24.97,
+    "id": "w78"
+  },
+  {
+    "text": "cervezas",
+    "start": 24.98,
+    "end": 25.59,
+    "id": "w79"
+  },
+  {
+    "text": "y",
+    "start": 25.6,
+    "end": 25.68,
+    "id": "w80"
+  },
+  {
+    "text": "pantalla",
+    "start": 25.71,
+    "end": 26.17,
+    "id": "w81"
+  },
+  {
+    "text": "hasta",
+    "start": 26.2,
+    "end": 26.43,
+    "id": "w82"
+  },
+  {
+    "text": "las",
+    "start": 26.71,
+    "end": 26.74,
+    "id": "w83"
+  },
+  {
+    "text": "dos,",
+    "start": 26.74,
+    "end": 27.07,
+    "id": "w84"
+  },
+  {
+    "text": "o",
+    "start": 27.07,
+    "end": 27.12,
+    "id": "w85"
+  },
+  {
+    "text": "cena",
+    "start": 27.13,
+    "end": 27.33,
+    "id": "w86"
+  },
+  {
+    "text": "y",
+    "start": 27.33,
+    "end": 27.585,
+    "id": "w87"
+  },
+  {
+    "text": "a",
+    "start": 27.585,
+    "end": 27.84,
+    "id": "w88"
+  },
+  {
+    "text": "dormir",
+    "start": 27.84,
+    "end": 27.9,
+    "id": "w89"
+  },
+  {
+    "text": "a",
+    "start": 27.9,
+    "end": 27.96,
+    "id": "w90"
+  },
+  {
+    "text": "su",
+    "start": 27.96,
+    "end": 28.09,
+    "id": "w91"
+  },
+  {
+    "text": "hora.",
+    "start": 28.09,
+    "end": 28.53,
+    "id": "w92"
+  },
+  {
+    "text": "La",
+    "start": 28.54,
+    "end": 28.66,
+    "id": "w93"
+  },
+  {
+    "text": "diferencia",
+    "start": 28.67,
+    "end": 29.33,
+    "id": "w94"
+  },
+  {
+    "text": "no",
+    "start": 29.33,
+    "end": 29.46,
+    "id": "w95"
+  },
+  {
+    "text": "está",
+    "start": 29.46,
+    "end": 29.67,
+    "id": "w96"
+  },
+  {
+    "text": "en",
+    "start": 29.67,
+    "end": 29.885,
+    "id": "w97"
+  },
+  {
+    "text": "un",
+    "start": 29.885,
+    "end": 30.1,
+    "id": "w98"
+  },
+  {
+    "text": "suplemento,",
+    "start": 30.1,
+    "end": 30.64,
+    "id": "w99"
+  },
+  {
+    "text": "está",
+    "start": 30.67,
+    "end": 30.9,
+    "id": "w100"
+  },
+  {
+    "text": "en",
+    "start": 30.9,
+    "end": 31.02,
+    "id": "w101"
+  },
+  {
+    "text": "lo",
+    "start": 31.02,
+    "end": 31.16,
+    "id": "w102"
+  },
+  {
+    "text": "que",
+    "start": 31.16,
+    "end": 31.35,
+    "id": "w103"
+  },
+  {
+    "text": "haces",
+    "start": 31.35,
+    "end": 31.67,
+    "id": "w104"
+  },
+  {
+    "text": "cada",
+    "start": 31.67,
+    "end": 31.91,
+    "id": "w105"
+  },
+  {
+    "text": "día.¿Cuál",
+    "start": 31.93,
+    "end": 32.63,
+    "id": "w106"
+  },
+  {
+    "text": "de",
+    "start": 32.63,
+    "end": 32.8,
+    "id": "w107"
+  },
+  {
+    "text": "los",
+    "start": 32.8,
+    "end": 32.94,
+    "id": "w108"
+  },
+  {
+    "text": "dos",
+    "start": 33,
+    "end": 33.13,
+    "id": "w109"
+  },
+  {
+    "text": "eres",
+    "start": 33.13,
+    "end": 33.36,
+    "id": "w110"
+  },
+  {
+    "text": "tú?",
+    "start": 33.42,
+    "end": 33.8,
+    "id": "w111"
+  }
+]
