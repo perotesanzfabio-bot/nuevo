@@ -6,6 +6,8 @@ ElevenLabs a 1,2x). Ejecuta `python3 build.py` y luego revisa con HyperFrames.
 """
 import json, os, re
 
+import ilustraciones as IL
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMP = os.path.join(HERE, "compositions")
 DUR = 36.0
@@ -66,58 +68,115 @@ ICON = {
 FONT = ('@font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); '
         'font-weight: 100 900; }')
 
-# Cajas de contenido (zona segura de Shorts: x 48–888, y 288–1248)
-BOX = {"top": 404, "bot": 832}   # y de arriba del contenido de cada panel (alto 300)
+# Tarjetas de 840×400 dentro de la zona segura de Shorts (x 48–888, y 288–1248).
+CARD_X, CARD_W, CARD_H = 48, 840, 400
+CARD_Y = {"top": 296, "bot": 740}
+TX_X, TX_W = 440, 360          # columna de texto dentro de la tarjeta
+DIV_Y = 718                     # centro de la franja entre tarjetas
 
 
-def card(cid, side, icon=None, big="", sub="", small=""):
-    """Tarjeta de un panel: icono a la izquierda y texto a la derecha (o texto centrado)."""
-    cls = f"card {side}" + ("" if icon else " solo")
-    ic = f'<div class="ic" id="{cid}-ic">{ICON[icon]}</div>' if icon else ""
-    sm = f'<div class="small">{small}</div>' if small else ""
-    return (f'<div class="{cls}" id="{cid}">{ic}<div class="tx" id="{cid}-tx">'
-            f'<div class="big">{big}</div><div class="sub">{sub}</div>{sm}</div></div>')
+def fit(lines, mx=118, k=0.76):
+    n = max(len(l) for l in lines)
+    return int(min(mx, TX_W / (k * n)))
+
+
+def card(cid, side, ills, texts, dim=False):
+    """Tarjeta ilustrada. ills: lista de SVG (el primero visible). texts: lista de (líneas, sub, small)."""
+    layers = "".join(f'<div class="ill" id="{cid}-i{i}">{svg}</div>' for i, svg in enumerate(ills))
+    tx = []
+    for i, (lines, sub, small) in enumerate(texts):
+        fs = fit(lines)
+        sm = f'<div class="small" data-layout-ignore>{small}</div>' if small else ""
+        tx.append(f'<div class="tx" id="{cid}-t{i}"><div class="big" id="{cid}-t{i}b" style="font-size:{fs}px">'
+                  f'{"<br>".join(lines)}</div><div class="sub">{sub}</div>{sm}</div>')
+    return (f'<div class="card {side}" id="{cid}"><div class="cam" id="{cid}-cam"><div class="kb" id="{cid}-kb">{layers}</div></div>'
+            f'<div class="shade"></div><div class="dim" id="{cid}-dim"></div>{"".join(tx)}<div class="frame"></div></div>')
 
 
 def badge(bid, text):
     return f'<div class="badge" id="{bid}"><span>{text}</span></div>'
 
 
-SCENE_CSS = """
-#root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; }
-.card { position: absolute; left: 120px; width: 768px; height: 300px; display: flex; align-items: center; gap: 34px; opacity: 0; }
-.card.top { top: 404px; } .card.bot { top: 832px; }
-.card.solo { justify-content: center; text-align: center; }
-.card.top { height: 280px; }
-.ic { width: 250px; height: 250px; flex: none; }
-.ic svg { width: 100%; height: 100%; display: block; }
-.top .ic { color: #8C939D; } .bot .ic { color: #FF7A1A; }
-.tx { display: flex; flex-direction: column; gap: 6px; }
-.big { font-weight: 900; font-size: 104px; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; }
-.top .big { color: #D5D9DF; } .bot .big { color: #FF7A1A; }
-.sub { font-weight: 800; font-size: 36px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; }
-.top .sub { color: #8C939D; } .bot .sub { color: #F2F2F2; }
-.small { font-weight: 600; font-size: 28px; color: #6E747C; margin-top: 10px; }
-.badge { position: absolute; left: 0; width: 1008px; top: 690px; height: 56px; display: flex; justify-content: center; opacity: 0; }
-.badge span { display: block; background: #F2F2F2; color: #0A0A0A; font-weight: 900; font-size: 36px; letter-spacing: 0.08em;
-  line-height: 56px; padding: 0 30px; border-radius: 28px; }
+SCENE_CSS = f"""
+#root {{ position: absolute; inset: 0; font-family: "HHMont", sans-serif; }}
+.card {{ position: absolute; left: {CARD_X}px; width: {CARD_W}px; height: {CARD_H}px; border-radius: 28px; overflow: hidden; background: #0D0F13; }}
+.card.top {{ top: {CARD_Y["top"]}px; }} .card.bot {{ top: {CARD_Y["bot"]}px; }}
+.cam, .kb, .ill {{ position: absolute; left: 0; top: 0; width: {CARD_W}px; height: {CARD_H}px; }}
+.cam {{ transform-origin: 30% 60%; }} .kb {{ transform-origin: 26% 55%; }}
+.ill svg {{ display: block; width: {CARD_W}px; height: {CARD_H}px; }}
+.shade {{ position: absolute; left: 0; top: 0; width: {CARD_W}px; height: {CARD_H}px;
+  background: linear-gradient(90deg, rgba(0,0,0,0) 44%, rgba(6,7,9,.72) 60%, rgba(6,7,9,.86) 100%); }}
+.bot .shade {{ background: linear-gradient(90deg, rgba(0,0,0,0) 44%, rgba(14,7,2,.70) 60%, rgba(14,7,2,.86) 100%); }}
+.dim {{ position: absolute; left: 0; top: 0; width: {CARD_W}px; height: {CARD_H}px; background: #050506; opacity: 0; }}
+.frame {{ position: absolute; left: 0; top: 0; width: {CARD_W}px; height: {CARD_H}px; border-radius: 28px; box-sizing: border-box; }}
+.top .frame {{ border: 3px solid rgba(110,118,128,.55); }}
+.bot .frame {{ border: 3px solid rgba(255,122,26,.75); box-shadow: inset 0 0 40px rgba(255,122,26,.18); }}
+.tx {{ position: absolute; left: {TX_X}px; top: 104px; width: {TX_W}px; height: 276px; display: flex; flex-direction: column;
+  justify-content: center; gap: 10px; opacity: 0; }}
+.big {{ font-weight: 900; line-height: .95; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap;
+  transform-origin: 0 50%; text-shadow: 0 6px 24px rgba(0,0,0,.6); }}
+.top .big {{ color: #E6E9ED; }} .bot .big {{ color: #FF7A1A; }}
+.sub {{ font-weight: 800; font-size: 31px; line-height: 1.12; letter-spacing: 0.03em; text-transform: uppercase; }}
+.top .sub {{ color: #9AA1AB; }} .bot .sub {{ color: #F2F2F2; }}
+.small {{ font-weight: 600; font-size: 19px; line-height: 1.25; color: #7E858E; margin-top: 4px; }}
+.badge {{ position: absolute; left: {CARD_X}px; width: {CARD_W}px; top: {DIV_Y - 30}px; height: 60px; display: flex; justify-content: center; opacity: 0; }}
+.badge span {{ display: block; background: #F2F2F2; color: #0A0A0A; font-weight: 900; font-size: 34px; letter-spacing: 0.08em;
+  line-height: 60px; padding: 0 30px; border-radius: 30px; white-space: nowrap; box-shadow: 0 8px 30px rgba(0,0,0,.6); }}
 """
 
 
-def anim_card(cid, t_in, t_out=None, has_icon=True):
-    js = [f'tl.fromTo("#{cid}", {{opacity: 0}}, {{opacity: 1, duration: 0.18, ease: "power2.out"}}, {t_in:.2f});']
-    if has_icon:
-        js.append(f'tl.fromTo("#{cid}-ic", {{scale: 0.6, rotation: -8}}, {{scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.2)"}}, {t_in:.2f});')
-    js.append(f'tl.fromTo("#{cid}-tx", {{y: 34}}, {{y: 0, duration: 0.4, ease: "power3.out"}}, {t_in + 0.05:.2f});')
-    if t_out is not None:
-        js.append(f'tl.to("#{cid}", {{opacity: 0, duration: 0.15, ease: "power2.in"}}, {t_out - 0.15:.2f});')
+_SEEN = set()
+
+
+def rot(sel, a, t, dur, ease="sine.inOut", a0=0, repeat=0, yoyo=False):
+    """Gira una articulación (grupo SVG con transform="rotate(0)")."""
+    extra = f", repeat: {repeat}, yoyo: {str(yoyo).lower()}" if repeat else ""
+    if sel in _SEEN:  # ya animado: seguir desde donde esté (fromTo repetidos rompen el estado al saltar)
+        return (f'tl.to("#{sel}", {{attr: {{transform: "rotate({a})"}}, duration: {dur:.2f}, ease: "{ease}"{extra}}}, {t:.2f});')
+    _SEEN.add(sel)
+    return (f'tl.fromTo("#{sel}", {{attr: {{transform: "rotate({a0})"}}}}, '
+            f'{{attr: {{transform: "rotate({a})"}}, duration: {dur:.2f}, ease: "{ease}"{extra}}}, {t:.2f});')
+
+
+def anim_card_in(cid, t0, dur, punch=True):
+    """Entrada con golpe de cámara y deriva lenta (Ken Burns) durante toda la escena."""
+    js = []
+    if punch:
+        js.append(f'tl.fromTo("#{cid}-cam", {{scale: 1.1}}, {{scale: 1, duration: 0.55, ease: "power3.out"}}, {t0:.2f});')
+    js.append(f'tl.fromTo("#{cid}-kb", {{scale: 1}}, {{scale: 1.05, duration: {dur:.2f}, ease: "none"}}, {t0:.2f});')
     return js
+
+
+def anim_text(cid, i, t_in, t_out=None, punch=1.18):
+    js = [f'tl.fromTo("#{cid}-t{i}", {{opacity: 0, x: 30}}, {{opacity: 1, x: 0, duration: 0.3, ease: "power3.out"}}, {t_in:.2f});',
+          f'tl.fromTo("#{cid}-t{i}b", {{scale: {punch}}}, {{scale: 1, duration: 0.45, ease: "power4.out"}}, {t_in:.2f});']
+    if t_out is not None:
+        js.append(f'tl.to("#{cid}-t{i}", {{opacity: 0, x: -20, duration: 0.15, ease: "power2.in"}}, {t_out - 0.15:.2f});')
+    return js
+
+
+def anim_dim(cid, t_on=None, t_off=None, level=0.62):
+    """Atenúa la tarjeta que no está hablando."""
+    js = []
+    if t_on is not None:
+        js.append(f'tl.fromTo("#{cid}-dim", {{opacity: 0}}, {{opacity: {level}, duration: 0.25}}, {t_on:.2f});')
+    if t_off is not None:
+        if t_on is not None:
+            js.append(f'tl.to("#{cid}-dim", {{opacity: 0, duration: 0.25}}, {t_off:.2f});')
+        else:
+            js.append(f'tl.fromTo("#{cid}-dim", {{opacity: {level}}}, {{opacity: 0, duration: 0.25}}, {t_off:.2f});')
+    return js
+
+
+def swap_ill(cid, i_from, i_to, t):
+    return [f'tl.fromTo("#{cid}-i{i_to}", {{opacity: 0, scale: 1.08}}, {{opacity: 1, scale: 1, duration: 0.4, ease: "power3.out"}}, {t:.2f});',
+            f'tl.to("#{cid}-i{i_from}", {{opacity: 0, duration: 0.25}}, {t + 0.15:.2f});']
 
 
 def anim_badge(bid, t_in, t_out=None):
     js = [f'tl.fromTo("#{bid}", {{opacity: 0, scale: 0.7}}, {{opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)"}}, {t_in:.2f});']
     if t_out is not None:
-        js.append(f'tl.to("#{bid}", {{opacity: 0, duration: 0.15}}, {t_out - 0.15:.2f});')
+        js.append(f'tl.to("#{bid}", {{opacity: 0, scale: 0.9, duration: 0.15}}, {t_out - 0.15:.2f});')
     return js
 
 
@@ -148,85 +207,153 @@ def L(t, sid):
     return t - dict((s, a) for s, a, _ in SCENES)[sid]
 
 
+def dur(sid):
+    return dict((s, e - a) for s, a, e in SCENES)[sid]
+
+
+# ---------------------------------------------------------------- gestos del personaje
+def g_sorbo(h, t, u=-22, f=-48, hold=0.5, head=-6):
+    """Lleva la mano (taza, lata, tenedor) a la boca y vuelve."""
+    return [rot(f"{h}-armN-u", u, t, 0.45, "power2.inOut"), rot(f"{h}-armN-f", f, t, 0.45, "power2.inOut"),
+            rot(f"{h}-head", head, t + 0.15, 0.35, "power2.inOut"),
+            rot(f"{h}-armN-u", 0, t + 0.45 + hold, 0.45, "power2.inOut", a0=u),
+            rot(f"{h}-armN-f", 0, t + 0.45 + hold, 0.45, "power2.inOut", a0=f),
+            rot(f"{h}-head", 0, t + 0.5 + hold, 0.4, "power2.inOut", a0=head)]
+
+
+def g_cabezada(h, t, a=10, n=1, per=1.4):
+    """Cabezada de sueño: la cabeza cae y se recupera de golpe."""
+    js = []
+    for i in range(n):
+        ti = t + i * per
+        js += [rot(f"{h}-head", a, ti, 0.7, "power1.in"), rot(f"{h}-head", 0, ti + 0.75, 0.18, "back.out(3)", a0=a)]
+    return js
+
+
+def g_respira(h, t, d, a=2.5):
+    n = max(1, int(d / 1.6))
+    return [rot(f"{h}-head", a, t, 0.8, "sine.inOut", repeat=2 * n - 1, yoyo=True)]
+
+
+def g_glow(sel, t, d):
+    n = max(1, int(d / 0.5))
+    return [f'tl.fromTo("#{sel}", {{opacity: 0.95}}, {{opacity: 0.55, duration: 0.25, ease: "steps(2)", repeat: {2 * n - 1}, yoyo: true}}, {t:.2f});']
+
+
+def g_zz(p, t, d):
+    n = max(1, int(d / 1.2))
+    return [f'tl.fromTo("#{p}-zz", {{opacity: 0, attr: {{transform: "translate(0,10)"}}}}, '
+            f'{{opacity: 1, attr: {{transform: "translate(8,-12)"}}, duration: 1.2, ease: "sine.out", repeat: {n - 1}}}, {t:.2f});']
+
+
 # ---------------------------------------------------------------- escenas
 def build_scenes():
-    # 1. Gancho
-    s = "hook"; e = 4.3
-    html = [card("hk-dos", "top", None, "Dos<br>hombres", ""),
-            card("hk-misma", "bot", None, "Misma edad", ""),
-            card("hk-suelos", "top", "abajo", "Por los<br>suelos", ""),
-            badge("hk-q", "¿CUÁL ERES TÚ?")]
-    js = []
-    # frame 0 = miniatura: el titular ya está en pantalla
-    js += ['tl.set("#hk-dos", {opacity: 1}, 0);', 'tl.set("#hk-q", {opacity: 1}, 0);',
-           'tl.fromTo("#hk-dos-tx", {scale: 1.08}, {scale: 1, duration: 0.6, ease: "power3.out"}, 0);']
-    js += [f'tl.to("#hk-dos", {{opacity: 0, duration: 0.15}}, {L(2.69, s) - 0.15:.2f});']
-    js += anim_card("hk-misma", L(1.13, s), None, False)
-    js += anim_card("hk-suelos", L(2.69, s), None, True)
-    scene_file(s, 0, e, "\n    ".join(html), js)
+    # 1. Gancho: los dos retratos, el de arriba se viene abajo
+    s = "hook"; d = dur(s)
+    html = [card("hk-a", "top", [IL.retrato("baja", "hk-pb")], [(["Por los", "suelos"], "", "")]),
+            card("hk-b", "bot", [IL.retrato("alta", "hk-pa")], []),
+            badge("hk-q1", "DOS HOMBRES"), badge("hk-q2", "MISMA EDAD")]
+    js = ['tl.set("#hk-q1", {opacity: 1}, 0);']
+    js += anim_card_in("hk-a", 0, d, punch=False) + anim_card_in("hk-b", 0, d, punch=False)
+    js += [f'tl.to("#hk-q1", {{opacity: 0, duration: 0.12}}, {L(1.13, s) - 0.12:.2f});']
+    js += anim_badge("hk-q2", L(1.13, s))
+    js += anim_dim("hk-b", L(2.5, s))
+    js += anim_text("hk-a", 0, L(2.69, s))
+    js += g_respira("hk-pb-h", 0, 2.4)
+    js += [rot("hk-pb-h-head", 14, L(2.69, s), 0.6, "power2.out"), rot("hk-pb-h-armN-u", 6, L(2.69, s), 0.6, "power2.out")]
+    js += [rot("hk-pa-h-armN-u", -12, L(0.4, s), 0.35, "sine.inOut", repeat=3, yoyo=True)]
+    js += [f'tl.fromTo("#hk-a-cam", {{x: -8}}, {{x: 0, duration: 0.4, ease: "elastic.out(1, 0.3)"}}, {L(2.69, s):.2f});']
+    scene_file(s, 0, d, "\n    ".join(html), js)
 
     # 2. Mañana
-    s = "manana"; a, e = 4.3, 11.95
-    html = [badge("mn-hora", "7:00"),
-            card("mn-5h", "top", "luna", "5 h", "de sueño"),
-            card("mn-movil", "top", "movil", "Móvil", "nada más<br>despertar"),
-            card("mn-8h", "bot", "luna", "8 h", "de sueño"),
-            card("mn-luz", "bot", "sol", "Luz", "natural al<br>despertar")]
-    js = anim_badge("mn-hora", L(4.42, s))
-    js += anim_card("mn-5h", L(6.00, s), L(7.41, s))
-    js += anim_card("mn-movil", L(7.41, s))
-    js += anim_card("mn-8h", L(9.68, s), L(10.67, s))
-    js += anim_card("mn-luz", L(10.67, s))
-    scene_file(s, a, e, "\n    ".join(html), js)
+    s = "manana"; d = dur(s)
+    html = [card("mn-a", "top", [IL.ESCENAS["cama_movil"]("mn-cm")],
+                 [(["5 h"], "de sueño", ""), (["Móvil"], "nada más<br>despertar", "")]),
+            card("mn-b", "bot", [IL.ESCENAS["durmiendo"]("mn-du"), IL.ESCENAS["ventana_sol"]("mn-vs")],
+                 [(["8 h"], "de sueño", ""), (["Luz"], "natural al<br>despertar", "")]),
+            badge("mn-hora", "7:00")]
+    js = anim_card_in("mn-a", 0, d) + anim_card_in("mn-b", 0, d)
+    js += anim_badge("mn-hora", L(4.42, s))
+    js += anim_text("mn-a", 0, L(6.00, s), L(7.41, s)) + anim_text("mn-a", 1, L(7.41, s))
+    js += anim_dim("mn-b", 0.05, L(9.68, s)) + anim_dim("mn-a", L(9.6, s))
+    js += anim_text("mn-b", 0, L(9.68, s), L(10.67, s)) + anim_text("mn-b", 1, L(10.67, s))
+    js += swap_ill("mn-b", 0, 1, L(10.6, s))
+    js += g_glow("mn-cm-h-armN-glowm", 0.2, d - 0.4)
+    js += [rot("mn-cm-h-armN-f", -14, L(7.41, s), 0.3, "back.out(2)")]
+    js += g_zz("mn-du", 0.3, L(10.6, s) - 0.4)
+    js += [rot("mn-vs-h-armN-u", -28, L(10.75, s), 0.7, "power2.out"), rot("mn-vs-h-armF-u", -24, L(10.8, s), 0.7, "power2.out"),
+           rot("mn-vs-h-head", -8, L(10.8, s), 0.7, "power2.out"),
+           f'tl.fromTo("#mn-vs-halo", {{opacity: 0.5}}, {{opacity: 0.95, duration: 0.8, ease: "sine.out"}}, {L(10.7, s):.2f});']
+    scene_file(s, 4.3, 11.95, "\n    ".join(html), js)
 
     # 3. El dato
-    s = "dato"; a, e = 11.95, 16.8
-    html = [badge("dt-badge", "1 SEMANA"),
-            card("dt-num", "top", None, '<span id="dt-n1">−10</span> a <span id="dt-n2">−15</span> %',
-                 "testosterona durmiendo 5 h", "Leproult y Van Cauter, JAMA 2011"),
-            card("dt-8h", "bot", "luna", "8 h", "duerme lo<br>suficiente")]
-    js = anim_badge("dt-badge", L(12.12, s))
-    js += anim_card("dt-num", L(13.55, s), None, False)
-    js += [f'tl.fromTo("#dt-num .big", {{scale: 1.25}}, {{scale: 1, duration: 0.5, ease: "power4.out"}}, {L(13.55, s):.2f});',
-           f'tl.fromTo("#dt-n2", {{opacity: 0.25}}, {{opacity: 1, duration: 0.2}}, {L(15.38, s):.2f});']
-    js += anim_card("dt-8h", L(12.4, s))
-    css = ".card.top.solo .big { font-size: 112px; color: #F2F2F2; } #dt-num .tx { align-items: center; }"
-    scene_file(s, a, e, "\n    ".join(html), js, css)
+    s = "dato"; d = dur(s)
+    html = [card("dt-a", "top", [IL.ESCENAS["cama_movil"]("dt-cm")],
+                 [(["−10 a", "−15 %"], "de testosterona", "Leproult y Van Cauter,<br>JAMA 2011")]),
+            card("dt-b", "bot", [IL.ESCENAS["durmiendo"]("dt-du")], [(["8 h"], "duerme lo<br>suficiente", "")]),
+            badge("dt-badge", "1 SEMANA · 5 H")]
+    css = "#dt-a .shade { background: linear-gradient(90deg, rgba(0,0,0,.25) 30%, rgba(6,7,9,.8) 52%, rgba(6,7,9,.9) 100%); }"
+    js = anim_card_in("dt-a", 0, d) + anim_card_in("dt-b", 0, d)
+    js += anim_badge("dt-badge", L(12.12, s))
+    js += anim_dim("dt-b", 0.05, L(15.17, s))
+    js += anim_text("dt-a", 0, L(13.55, s), punch=1.35)
+    js += [f'tl.fromTo("#dt-a-cam", {{x: -10}}, {{x: 0, duration: 0.45, ease: "elastic.out(1, 0.3)"}}, {L(13.55, s):.2f});']
+    js += anim_text("dt-b", 0, L(15.17, s))
+    js += g_glow("dt-cm-h-armN-glowm", 0.2, d - 0.4)
+    js += g_zz("dt-du", 0.2, d - 0.4)
+    scene_file(s, 11.95, 16.8, "\n    ".join(html), js, css)
 
     # 4. Desayuno
-    s = "desayuno"; a, e = 16.8, 20.15
-    html = [badge("ds-badge", "DESAYUNO"),
-            card("ds-bollo", "top", "bollo", "Bollo", "+ 3 cafés"),
-            card("ds-huevos", "bot", "huevos", "Huevos", "+ proteína")]
-    js = anim_badge("ds-badge", L(16.96, s))
-    js += anim_card("ds-bollo", L(17.52, s))
-    js += anim_card("ds-huevos", L(18.87, s))
-    scene_file(s, a, e, "\n    ".join(html), js)
+    s = "desayuno"; d = dur(s)
+    html = [card("ds-a", "top", [IL.ESCENAS["bollo"]("ds-bo")], [(["Bollo"], "+ 3 cafés", "")]),
+            card("ds-b", "bot", [IL.ESCENAS["huevos"]("ds-hu")], [(["Huevos"], "+ proteína", "")]),
+            badge("ds-badge", "DESAYUNO")]
+    js = anim_card_in("ds-a", 0, d) + anim_card_in("ds-b", 0, d)
+    js += anim_badge("ds-badge", L(16.96, s))
+    js += anim_text("ds-a", 0, L(17.52, s)) + anim_dim("ds-a", L(18.8, s))
+    js += anim_dim("ds-b", 0.05, L(18.87, s)) + anim_text("ds-b", 0, L(18.87, s))
+    js += g_sorbo("ds-bo-h", L(17.2, s), u=-24, f=-46, hold=0.35, head=-8)
+    js += g_sorbo("ds-hu-h", L(19.0, s), u=-14, f=-18, hold=0.25, head=-4)
+    scene_file(s, 16.8, 20.15, "\n    ".join(html), js)
 
     # 5. Tarde
-    s = "tarde"; a, e = 20.15, 24.05
-    html = [badge("tr-badge", "TARDE"),
-            card("tr-silla", "top", "silla", "9 h", "sentado"),
-            card("tr-pesas", "bot", "pesas", "Pesas", "3 veces<br>por semana")]
-    js = anim_badge("tr-badge", L(20.59, s))
-    js += anim_card("tr-silla", L(21.15, s))
-    js += anim_card("tr-pesas", L(22.40, s))
-    scene_file(s, a, e, "\n    ".join(html), js)
+    s = "tarde"; d = dur(s)
+    html = [card("tr-a", "top", [IL.ESCENAS["oficina"]("tr-of")], [(["9 h"], "sentado", "")]),
+            card("tr-b", "bot", [IL.ESCENAS["gimnasio"]("tr-gy")], [(["Pesas"], "3 veces<br>por semana", "")]),
+            badge("tr-badge", "TARDE")]
+    js = anim_card_in("tr-a", 0, d) + anim_card_in("tr-b", 0, d)
+    js += anim_badge("tr-badge", L(20.59, s))
+    js += anim_text("tr-a", 0, L(21.15, s)) + anim_dim("tr-a", L(22.3, s))
+    js += anim_dim("tr-b", 0.05, L(22.40, s)) + anim_text("tr-b", 0, L(22.40, s))
+    js += g_cabezada("tr-of-h", L(20.5, s), 9, 1)
+    js += [f'tl.fromTo("#tr-of-pantalla", {{opacity: 0.85}}, {{opacity: 0.6, duration: 0.3, ease: "steps(2)", repeat: 5, yoyo: true}}, 0.1);']
+    # curl con las dos mancuernas, alternando
+    t = L(22.45, s)
+    js += [rot("tr-gy-h-armN-f", -118, t, 0.36, "power2.inOut", repeat=3, yoyo=True),
+           rot("tr-gy-h-armF-f", -112, t + 0.36, 0.36, "power2.inOut", repeat=2, yoyo=True)]
+    scene_file(s, 20.15, 24.05, "\n    ".join(html), js)
 
     # 6. Noche
-    s = "noche"; a, e = 24.05, 28.4
-    html = [badge("nc-badge", "NOCHE"),
-            card("nc-latas", "top", "latas", "2:00", "cervezas<br>+ pantalla"),
-            card("nc-cama", "bot", "luna", "23:00", "cena y<br>a dormir")]
-    js = anim_badge("nc-badge", L(24.38, s))
-    js += anim_card("nc-latas", L(24.98, s))
-    js += anim_card("nc-cama", L(27.07, s))
-    scene_file(s, a, e, "\n    ".join(html), js)
+    s = "noche"; d = dur(s)
+    html = [card("nc-a", "top", [IL.ESCENAS["sofa"]("nc-so")], [(["2:00"], "cervezas<br>+ pantalla", "")]),
+            card("nc-b", "bot", [IL.ESCENAS["durmiendo"]("nc-du")], [(["23:00"], "cena y<br>a dormir", "")]),
+            badge("nc-badge", "NOCHE")]
+    js = anim_card_in("nc-a", 0, d) + anim_card_in("nc-b", 0, d)
+    js += anim_badge("nc-badge", L(24.38, s))
+    js += anim_text("nc-a", 0, L(24.98, s)) + anim_dim("nc-a", L(27.0, s))
+    js += anim_dim("nc-b", 0.05, L(27.07, s)) + anim_text("nc-b", 0, L(27.07, s))
+    js += g_sorbo("nc-so-h", L(25.3, s), u=-34, f=-22, hold=0.5, head=-10)
+    js += [f'tl.fromTo("#nc-so-tvs", {{opacity: 1}}, {{opacity: 0.7, duration: 0.2, ease: "steps(2)", repeat: 13, yoyo: true}}, 0.1);',
+           f'tl.fromTo("#nc-so-luz", {{opacity: 1}}, {{opacity: 0.75, duration: 0.2, ease: "steps(2)", repeat: 13, yoyo: true}}, 0.1);']
+    js += g_zz("nc-du", L(27.1, s), d - L(27.1, s) - 0.1)
+    scene_file(s, 24.05, 28.4, "\n    ".join(html), js)
 
     # 7. Cierre
     s = "cierre"; a, e = 28.4, DUR
     mini = "".join(f'<div class="mini" id="cr-m{i}">{ICON[k]}</div>' for i, k in enumerate(["luna", "huevos", "pesas", "sol"]))
     html = [
+        card("cr-a", "top", [IL.retrato("baja", "cr-pb")], [(["¿Este?"], "5 h · móvil · bollo<br>· sofá", "")]),
+        card("cr-b", "bot", [IL.retrato("alta", "cr-pa")], [(["¿O este?"], "8 h · luz · huevos<br>· pesas", "")]),
         '<div id="cr-bg"></div>',
         '<div class="cr-block" id="cr-sup">'
         f'<div id="cr-bote">{ICON["bote"]}</div>'
@@ -235,11 +362,11 @@ def build_scenes():
         '<div class="cr-small">No está en un</div><div class="cr-big">suplemento</div></div>',
         '<div class="cr-block" id="cr-dia"><div class="cr-small">Está en lo que haces</div>'
         f'<div class="cr-big naranja" id="cr-cada">cada día</div><div id="cr-minis">{mini}</div></div>',
-        '<div id="cr-q"><div class="q1">¿Cuál de los dos</div><div class="q2">eres tú?</div></div>',
+        badge("cr-q", "¿CUÁL ERES TÚ?"),
         '<div id="cr-cta"><span>SÍGUEME PARA HACKEAR TUS HORMONAS</span></div>',
     ]
     css = """
-#cr-bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #0A0A0A; opacity: 0; }
+#cr-bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: radial-gradient(ellipse at 44% 40%, #1A120C 0%, #0A0A0A 60%); opacity: 0; }
 .cr-block { position: absolute; left: 48px; width: 840px; top: 330px; height: 800px; display: flex; flex-direction: column;
   align-items: center; justify-content: center; text-align: center; opacity: 0; }
 #cr-bote { width: 300px; height: 300px; color: #8C939D; }
@@ -252,13 +379,10 @@ def build_scenes():
 #cr-minis { display: flex; gap: 40px; margin-top: 60px; }
 .mini { width: 130px; height: 130px; color: #FF7A1A; opacity: 0; }
 .mini svg { width: 100%; height: 100%; display: block; }
-#cr-q { position: absolute; left: 120px; width: 768px; top: 420px; height: 260px; background: #0A0A0A; border: 5px solid #FF7A1A;
-  border-radius: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
-#cr-q .q1 { font-weight: 800; font-size: 56px; color: #F2F2F2; text-transform: uppercase; }
-#cr-q .q2 { font-weight: 900; font-size: 112px; line-height: 1; color: #FF7A1A; text-transform: uppercase; }
-#cr-cta { position: absolute; left: 120px; width: 768px; top: 900px; height: 80px; display: flex; justify-content: center; opacity: 0; }
-#cr-cta span { display: block; background: #FF7A1A; color: #0A0A0A; font-weight: 900; font-size: 30px; letter-spacing: 0.01em;
-  line-height: 80px; padding: 0 24px; border-radius: 40px; white-space: nowrap; }
+#cr-q span { background: #FF7A1A; color: #0A0A0A; font-size: 38px; }
+#cr-cta { position: absolute; left: 48px; width: 840px; top: 678px; height: 80px; display: flex; justify-content: center; opacity: 0; }
+#cr-cta span { display: block; background: #F2F2F2; color: #0A0A0A; font-weight: 900; font-size: 30px; letter-spacing: 0.01em;
+  line-height: 80px; padding: 0 28px; border-radius: 40px; white-space: nowrap; box-shadow: 0 10px 34px rgba(0,0,0,.7); }
 """
     js = [
         f'tl.fromTo("#cr-bg", {{opacity: 0}}, {{opacity: 1, duration: 0.25}}, {L(28.45, s):.2f});',
@@ -271,13 +395,89 @@ def build_scenes():
     ]
     for i in range(4):
         js.append(f'tl.fromTo("#cr-m{i}", {{opacity: 0, y: 20}}, {{opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)"}}, {L(31.0 + i * 0.22, s):.2f});')
+    t = L(32.30, s)
     js += [
-        f'tl.to("#cr-dia", {{opacity: 0, duration: 0.15}}, {L(32.30, s) - 0.15:.2f});',
-        f'tl.to("#cr-bg", {{opacity: 0, duration: 0.3}}, {L(32.30, s):.2f});',
-        f'tl.fromTo("#cr-q", {{opacity: 0, scale: 0.85}}, {{opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)"}}, {L(32.35, s):.2f});',
-        f'tl.fromTo("#cr-cta", {{opacity: 0, y: 24}}, {{opacity: 1, y: 0, duration: 0.35, ease: "power3.out"}}, {L(33.7, s):.2f});',
+        f'tl.to("#cr-dia", {{opacity: 0, duration: 0.15}}, {t - 0.15:.2f});',
+        f'tl.to("#cr-bg", {{opacity: 0, duration: 0.3}}, {t:.2f});',
     ]
+    js += anim_card_in("cr-a", t, e - a - t) + anim_card_in("cr-b", t, e - a - t)
+    js += anim_text("cr-a", 0, t + 0.1) + anim_text("cr-b", 0, t + 0.45)
+    js += anim_badge("cr-q", t + 0.05, L(33.7, s))
+    js += [f'tl.fromTo("#cr-cta", {{opacity: 0, scale: 0.8}}, {{opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)"}}, {L(33.7, s):.2f});']
+    js += g_respira("cr-pb-h", t, e - a - t - 0.2)
+    js += [rot("cr-pa-h-armN-u", -12, t + 0.5, 0.35, "sine.inOut", repeat=5, yoyo=True)]
     scene_file(s, a, e, "\n    ".join(html), js, css)
+
+
+# ---------------------------------------------------------------- marco y rótulos fijos
+def build_frame():
+    """marco: fondo (debajo de las escenas). hud: rótulo y medidor de cada tarjeta (encima)."""
+    marco = f"""<template>
+  <style>
+    #root {{ position: absolute; inset: 0; background: #0A0A0A; }}
+    #mc-glow-t {{ position: absolute; left: 0; top: 0; width: 1080px; height: 760px;
+      background: radial-gradient(ellipse at 44% 62%, #1A1E24 0%, rgba(10,10,10,0) 62%); }}
+    #mc-glow-b {{ position: absolute; left: 0; top: 640px; width: 1080px; height: 760px;
+      background: radial-gradient(ellipse at 44% 40%, #3A1E0C 0%, rgba(10,10,10,0) 62%); }}
+  </style>
+  <div id="root" data-composition-id="marco" data-width="1080" data-height="1920" data-duration="{DUR:.0f}">
+    <div id="mc-glow-t"></div>
+    <div id="mc-glow-b"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({{ paused: true }});
+    tl.fromTo("#mc-glow-b", {{opacity: 0.7}}, {{opacity: 1, duration: 28, ease: "none"}}, 0);
+    window.__timelines["marco"] = tl;
+  </script>
+</template>
+"""
+    open(os.path.join(COMP, "marco.html"), "w").write(marco)
+
+    ax, w = CARD_X + TX_X - 20, TX_W + 20
+    arrow = {"down": '<svg viewBox="0 0 20 20"><path d="M10 3 V16 M4 10 L10 16 L16 10" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+             "up": '<svg viewBox="0 0 20 20"><path d="M10 17 V4 M4 10 L10 4 L16 10" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+    hud = f"""<template>
+  <style>
+    {FONT}
+    #root {{ position: absolute; inset: 0; font-family: "HHMont", sans-serif; }}
+    .hd {{ position: absolute; left: {ax}px; width: {w}px; height: 76px; }}
+    #hd-top {{ top: {CARD_Y["top"] + 24}px; }} #hd-bot {{ top: {CARD_Y["bot"] + 24}px; }}
+    .row {{ display: flex; justify-content: space-between; gap: 14px; align-items: center; height: 40px; }}
+    .lab {{ font-weight: 800; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase; }}
+    #hd-top .lab {{ color: #9AA1AB; }} #hd-bot .lab {{ color: #F2F2F2; }}
+    .tag {{ display: flex; align-items: center; gap: 4px; font-weight: 900; font-size: 28px; letter-spacing: 0.04em; padding: 2px 10px 2px 12px; border-radius: 8px; }}
+    .tag svg {{ width: 24px; height: 24px; display: block; }}
+    #hd-top .tag {{ background: #2A2E34; color: #C8CDD4; }}
+    #hd-bot .tag {{ background: #FF7A1A; color: #0A0A0A; }}
+    .track {{ margin-top: 14px; width: {w}px; height: 16px; border-radius: 8px; background: rgba(255,255,255,.12); overflow: hidden; }}
+    #hd-bot .track {{ background: rgba(255,122,26,.18); }}
+    .fill {{ width: {w}px; height: 16px; border-radius: 8px; transform-origin: 0 50%; }}
+    #hd-fill-top {{ background: linear-gradient(90deg, #5E646D, #A3AAB4); }}
+    #hd-fill-bot {{ background: linear-gradient(90deg, #B8500D, #FF7A1A 70%, #FFB066); box-shadow: 0 0 18px rgba(255,122,26,.7); }}
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1080" data-height="1920" data-duration="{DUR:.0f}">
+    <div class="hd" id="hd-top"><div class="row"><span class="lab">Testosterona</span><span class="tag">BAJA {arrow["down"]}</span></div>
+      <div class="track"><div class="fill" id="hd-fill-top"></div></div></div>
+    <div class="hd" id="hd-bot"><div class="row"><span class="lab">Testosterona</span><span class="tag">ALTA {arrow["up"]}</span></div>
+      <div class="track"><div class="fill" id="hd-fill-bot"></div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({{ paused: true }});
+    // Niveles ilustrativos (no son datos): la barra de arriba baja, la de abajo sube.
+    tl.fromTo("#hd-fill-top", {{ scaleX: 0.5 }}, {{ scaleX: 0.5, duration: 0.01 }}, 0);
+    tl.fromTo("#hd-fill-bot", {{ scaleX: 0.5 }}, {{ scaleX: 0.5, duration: 0.01 }}, 0);
+    const top = [[2.75, 0.22], [6.6, 0.19], [9.1, 0.15], [13.6, 0.1], [17.6, 0.08], [21.2, 0.06], [25.0, 0.04]];
+    const bot = [[1.2, 0.56], [10.45, 0.64], [11.7, 0.7], [19.5, 0.8], [22.8, 0.88], [27.1, 0.95]];
+    top.forEach(([t, v]) => tl.to("#hd-fill-top", {{ scaleX: v, duration: 0.6, ease: "power3.out" }}, t));
+    bot.forEach(([t, v]) => tl.to("#hd-fill-bot", {{ scaleX: v, duration: 0.6, ease: "power3.out" }}, t));
+    // en el cierre se apaga y vuelve con los retratos
+    tl.to(".hd", {{ opacity: 0, duration: 0.2 }}, 28.4);
+    tl.to(".hd", {{ opacity: 1, duration: 0.3 }}, 32.45);
+    window.__timelines["hud"] = tl;
+  </script>
+</template>
+"""
+    open(os.path.join(COMP, "hud.html"), "w").write(hud)
 
 
 # ---------------------------------------------------------------- subtítulos
@@ -375,6 +575,7 @@ def build_captions():
 
 if __name__ == "__main__":
     os.makedirs(COMP, exist_ok=True)
+    build_frame()
     build_scenes()
     gs = build_captions()
     for g in gs:

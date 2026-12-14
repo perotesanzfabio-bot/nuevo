@@ -1,0 +1,40 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; }
+    .hd { position: absolute; left: 468px; width: 380px; height: 76px; }
+    #hd-top { top: 320px; } #hd-bot { top: 764px; }
+    .row { display: flex; justify-content: space-between; gap: 14px; align-items: center; height: 40px; }
+    .lab { font-weight: 800; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase; }
+    #hd-top .lab { color: #9AA1AB; } #hd-bot .lab { color: #F2F2F2; }
+    .tag { display: flex; align-items: center; gap: 4px; font-weight: 900; font-size: 28px; letter-spacing: 0.04em; padding: 2px 10px 2px 12px; border-radius: 8px; }
+    .tag svg { width: 24px; height: 24px; display: block; }
+    #hd-top .tag { background: #2A2E34; color: #C8CDD4; }
+    #hd-bot .tag { background: #FF7A1A; color: #0A0A0A; }
+    .track { margin-top: 14px; width: 380px; height: 16px; border-radius: 8px; background: rgba(255,255,255,.12); overflow: hidden; }
+    #hd-bot .track { background: rgba(255,122,26,.18); }
+    .fill { width: 380px; height: 16px; border-radius: 8px; transform-origin: 0 50%; }
+    #hd-fill-top { background: linear-gradient(90deg, #5E646D, #A3AAB4); }
+    #hd-fill-bot { background: linear-gradient(90deg, #B8500D, #FF7A1A 70%, #FFB066); box-shadow: 0 0 18px rgba(255,122,26,.7); }
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1080" data-height="1920" data-duration="36">
+    <div class="hd" id="hd-top"><div class="row"><span class="lab">Testosterona</span><span class="tag">BAJA <svg viewBox="0 0 20 20"><path d="M10 3 V16 M4 10 L10 16 L16 10" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="track"><div class="fill" id="hd-fill-top"></div></div></div>
+    <div class="hd" id="hd-bot"><div class="row"><span class="lab">Testosterona</span><span class="tag">ALTA <svg viewBox="0 0 20 20"><path d="M10 17 V4 M4 10 L10 4 L16 10" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="track"><div class="fill" id="hd-fill-bot"></div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Niveles ilustrativos (no son datos): la barra de arriba baja, la de abajo sube.
+    tl.fromTo("#hd-fill-top", { scaleX: 0.5 }, { scaleX: 0.5, duration: 0.01 }, 0);
+    tl.fromTo("#hd-fill-bot", { scaleX: 0.5 }, { scaleX: 0.5, duration: 0.01 }, 0);
+    const top = [[2.75, 0.22], [6.6, 0.19], [9.1, 0.15], [13.6, 0.1], [17.6, 0.08], [21.2, 0.06], [25.0, 0.04]];
+    const bot = [[1.2, 0.56], [10.45, 0.64], [11.7, 0.7], [19.5, 0.8], [22.8, 0.88], [27.1, 0.95]];
+    top.forEach(([t, v]) => tl.to("#hd-fill-top", { scaleX: v, duration: 0.6, ease: "power3.out" }, t));
+    bot.forEach(([t, v]) => tl.to("#hd-fill-bot", { scaleX: v, duration: 0.6, ease: "power3.out" }, t));
+    // en el cierre se apaga y vuelve con los retratos
+    tl.to(".hd", { opacity: 0, duration: 0.2 }, 28.4);
+    tl.to(".hd", { opacity: 1, duration: 0.3 }, 32.45);
+    window.__timelines["hud"] = tl;
+  </script>
+</template>
