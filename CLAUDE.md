@@ -11,17 +11,14 @@ Lee esto al empezar. Resume lo decidido hasta ahora para no tener que preguntarl
 - **Formato:** sobre todo **Shorts verticales** (1080×1920); de vez en cuando algún vídeo de ~5 min.
 - **Canal reciclado:** se reutiliza un canal antiguo de gaming (269 suscriptores, sin strikes). Pasos en `hormone-hacker/canal/reciclar-canal-antiguo.md`.
 
-## Estilo visual (decidido)
-- **Pictograma sobre negro**, como en las referencias que mandó el usuario ("No mires el móvil al despertar", "4 hábitos para recuperar tu atención"):
-  fondo negro, **monigote blanco macizo sin cara**, objetos en gris, **un solo color de acento**, una escena por idea cada 2–3 s,
-  subtítulos grandes abajo sincronizados con la voz, etiquetas pequeñas arriba, barras de progreso, relojes, contadores, checklists.
-- **Personaje:** **el Espartano**: el monigote con **penacho naranja** en la cabeza (marca del canal).
-- **Paleta:** fondo `#0A0A0A`, blanco `#F2F2F2`, grises, acento naranja `#FF7A1A`, dorado `#E9B949` (logros), luz `#F1E7A6`.
-- **Tipografía:** Montserrat (bold/extra bold, mayúsculas).
-- El usuario **descartó** Lemo-Opuscar y los estilos clásicos (grabados, estatuas): quiere este estilo de monigote.
+## Estilo visual (SIN DECIDIR)
+- **El usuario dijo "olvídate de monigote".** No proponer ni mencionar el monigote/Espartano salvo que él lo saque.
+- También descartó Lemo-Opuscar y los estilos clásicos (grabados, estatuas) para los vídeos.
+- Cuando pida ideas o guiones, dar **solo contenido**, sin hablar de estilo visual.
+- Paleta usada hasta ahora (por si sirve): fondo `#0A0A0A`, blanco `#F2F2F2`, acento naranja `#FF7A1A`, dorado `#E9B949`. Tipografía Montserrat.
 - Foto de perfil y banner: prompts para ChatGPT en `hormone-hacker/canal/prompts-imagenes.md` (estética de estatuas griegas, negro y dorado).
 
-## El kit (`hormone-hacker/kit/`)
+## El kit (`hormone-hacker/kit/`) — en pausa (era para el monigote)
 - `hh.js`: todo se dibuja con Canvas 2D. `HH.figure()` (el Espartano con articulaciones y 19 poses en `POSES`, `HH.mixPose()` para animar entre poses), `HH.P` (objetos: cama, mesilla con hora, ventana, puerta, silla, mesa, reloj, móvil, huevo, filete, sartén, agua, café, mancuerna, barra, suplementos, sol, luna, cerebro con barra de carga, corazón, reloj de arena, foco, ondas, notificación) y `HH.UI` (medidor, nivel con flecha, número, etiqueta, subtítulo con palabra en naranja, checklist, bocadillo, tachado, prohibido, hora).
 - `sheet.html` + `render-sheet.mjs` → `hoja-de-estilo.png` (`node hormone-hacker/kit/render-sheet.mjs [salida.png] [escala]`).
 - Las piernas usan ángulos absolutos (0 = vertical); brazos relativos al tronco. Pendiente de pulir: poses "pensando", "comiendo" y "eufórico" (el brazo tapa la cabeza).
@@ -41,11 +38,20 @@ Lee esto al empezar. Resume lo decidido hasta ahora para no tener que preguntarl
 - La voz en off propia y los guiones originales evitan problemas de monetización por "contenido reutilizado".
 - Descripción del canal (2 versiones) en `hormone-hacker/canal/identidad.md`; siempre con el aviso de "contenido divulgativo".
 
+## Búsquedas (vidIQ, dic 2026, volumen mensual aprox.)
+- testosterona ~384k (BR 61 %, ES 10 %) · aumentar testosterona ~67k (ES 14 %)
+- dopamina ~677k (ES 14 %) · detox de dopamina ~53k, +66 % (ES 23 %)
+- cortisol ~1,8M (sobre todo inglés) · proteína ~179k
+- cansancio ~134k (ES 27 %) · insomnio ~321k · dormir bien ~82k
+- ayuno intermitente ~47k (MX 36 %, ES 21 %)
+
+## Guiones
+- `hormone-hacker/guiones/01-testosterona-baja-vs-alta.md`: hecho (idea 7, pantalla partida, ~35 s).
+
 ## Pendiente
-1. **Short de prueba (~30 s):** "Si te despiertas a las 3 de la mañana, mira esto" (cortisol), animado con el kit, MP4 1080×1920. Falta: el guion (enseñárselo antes de animar) y decidir voz (sintética para probar o la suya).
-2. Guiones de los otros primeros Shorts: "Hábitos de hombre estrogénico vs con testosterona" y "La cena con más proteína en 10 minutos" → `hormone-hacker/guiones/`.
-3. Pulir las poses pendientes del kit.
-4. Posible: pack `iart-ai/tiktok-video-skills` (ofrecido, sin respuesta).
+1. Más guiones de Shorts (cortisol, detox de dopamina, cena con proteína, hombre estrogénico vs con testosterona).
+2. Decidir estilo visual y voz (sintética o la suya).
+3. Posible: pack `iart-ai/tiktok-video-skills` (ofrecido, sin respuesta).
 
 ## Repositorio
 - `perotesanzfabio-bot/nuevo` es **público**: no subir datos personales (el PDF del análisis de tweets no se subió, solo un resumen).
