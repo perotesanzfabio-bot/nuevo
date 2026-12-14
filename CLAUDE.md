@@ -28,6 +28,7 @@ Lee esto al empezar. Resume lo decidido hasta ahora para no tener que preguntarl
 ## Skills instaladas (`.claude/skills/`)
 - GSAP (greensock/gsap-skills, MIT): `gsap-core`, `gsap-timeline`, `gsap-utils`, `gsap-plugins`, `gsap-performance`.
 - iArt (iart-ai/motion-skills, MIT): `javascript-animation`, `explainer-video`, `animated-infographic`, `motion-art-direction`, `animation-principles`.
+- EffectCraft (storytold/effectcraft, MIT): `effectcraft`. Necesita el programa `effectcraft-cli` (v0.26.0, alfa); aquí no se ha podido ejecutar todavía.
 - **No** se instaló claude-mem (hooks, servidor, cuenta con prueba de pago, telemetría; y en la nube no persiste). Este archivo hace de memoria.
 
 ## Contenido: reglas
