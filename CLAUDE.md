@@ -30,6 +30,9 @@ Lee esto al empezar. Resume lo decidido hasta ahora para no tener que preguntarl
 - iArt (iart-ai/motion-skills, MIT): `javascript-animation`, `explainer-video`, `animated-infographic`, `motion-art-direction`, `animation-principles`.
 - EffectCraft (storytold/effectcraft, MIT): `effectcraft`. Necesita el programa `effectcraft-cli` (v0.26.0, alfa); aquí no se ha podido ejecutar todavía.
 - HyperFrames (heygen-com/hyperframes, Apache 2.0, commit 312d2f8): `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`. HTML → MP4 (Chrome + FFmpeg); el CLI se baja de npm. Lleva telemetría: usar siempre `HYPERFRAMES_NO_TELEMETRY=1` y no enviar `feedback`.
+- Remotion: disponible como plugin (`remotion:*`). Licencia gratis para particulares y empresas de hasta 3 personas.
+- MCP for Blender (ahujasid/mcp-for-blender, GPL): configurado en `.mcp.json` (telemetría desactivada, modo seguro). Solo funciona en un ordenador con Blender abierto y el addon activado (`uvx mcp-for-blender install-addon`); en la nube no hay Blender.
+- onetake (feitangyuan/onetake): NO instalado: licencia PolyForm **no comercial** y el canal se va a monetizar.
 - **No** se instaló claude-mem (hooks, servidor, cuenta con prueba de pago, telemetría; y en la nube no persiste). Este archivo hace de memoria.
 
 ## Contenido: reglas
