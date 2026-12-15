@@ -284,7 +284,7 @@ LYING = dict(lean=0, head=0, legN=(0, 0), legF=(0, 0))
 
 
 def esc_cama_movil(p="il-cm"):
-    body = [ventana_noche(250, 36), suelo("#0B0D10"), cama(40, 250, 440, "#3A4049", "#2A2F36", False)]
+    body = [ventana_noche(200, 36), suelo("#0B0D10"), cama(40, 250, 440, "#3A4049", "#2A2F36", False)]
     pose = dict(LYING, armN=(112, 64), armF=(10, 6), holdN="movil", head=-6)
     body.append(figura(f"{p}-h", "baja", "cansado", pose, 270, 238, 0.95, -90))
     body.append(manta(190, 244, 290, "#4A515B", "#5E6670", f"{p}-manta"))
@@ -368,7 +368,7 @@ def esc_sofa(p="il-so"):
 
 
 def esc_durmiendo(p="il-du"):
-    body = [f'<g transform="translate(240,30)"><rect width="140" height="150" rx="6" fill="#20160F" stroke="#5A3A22" stroke-width="6"/>'
+    body = [f'<g transform="translate(190,30)"><rect width="140" height="150" rx="6" fill="#20160F" stroke="#5A3A22" stroke-width="6"/>'
             f'<path d="M70 0 V150 M0 75 H140" stroke="#5A3A22" stroke-width="5"/><circle cx="96" cy="44" r="18" fill="#FFE3B0"/>'
             f'<circle cx="104" cy="38" r="16" fill="#20160F"/></g>',
             suelo("#1A100A"), cama(40, 250, 440, "#6B4A33", "#5A3A22", True)]

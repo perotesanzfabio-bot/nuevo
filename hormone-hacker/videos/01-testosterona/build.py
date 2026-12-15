@@ -70,10 +70,10 @@ FONT = ('@font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-l
 
 # Tarjetas de 840×400 dentro de la zona segura de Shorts (x 48–888, y 288–1248).
 # La ilustración y el fondo pueden salir de la zona segura; el texto y los rótulos, no (x ≤ 888, y ≥ 288).
-CARD_X, CARD_W, CARD_H = 48, 984, 432
-CARD_Y = {"top": 252, "bot": 728}
+CARD_X, CARD_W, CARD_H = 30, 1020, 464
+CARD_Y = {"top": 196, "bot": 702}
 TX_X, TX_W = 468, 372          # columna de texto dentro de la tarjeta
-DIV_Y = 706                     # centro de la franja entre tarjetas
+DIV_Y = 681                     # centro de la franja entre tarjetas
 
 
 def fit(lines, mx=118, k=0.76):
@@ -106,13 +106,13 @@ SCENE_CSS = f"""
 .cam {{ transform-origin: 30% 60%; }} .kb {{ transform-origin: 26% 55%; }}
 .ill svg {{ display: block; width: {CARD_W}px; height: {CARD_H}px; }}
 .shade {{ position: absolute; left: 0; top: 0; width: {CARD_W}px; height: {CARD_H}px;
-  background: linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(6,7,9,.7) 55%, rgba(6,7,9,.86) 100%); }}
-.bot .shade {{ background: linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(14,7,2,.68) 55%, rgba(14,7,2,.86) 100%); }}
+  background: linear-gradient(90deg, rgba(0,0,0,0) 38%, rgba(6,7,9,.7) 52%, rgba(6,7,9,.86) 100%); }}
+.bot .shade {{ background: linear-gradient(90deg, rgba(0,0,0,0) 38%, rgba(14,7,2,.68) 52%, rgba(14,7,2,.86) 100%); }}
 .dim {{ position: absolute; left: 0; top: 0; width: {CARD_W}px; height: {CARD_H}px; background: #050506; opacity: 0; }}
 .frame {{ position: absolute; left: 0; top: 0; width: {CARD_W}px; height: {CARD_H}px; border-radius: 28px; box-sizing: border-box; }}
 .top .frame {{ border: 3px solid rgba(110,118,128,.55); }}
 .bot .frame {{ border: 3px solid rgba(255,122,26,.75); box-shadow: inset 0 0 40px rgba(255,122,26,.18); }}
-.tx {{ position: absolute; left: {TX_X}px; top: 116px; width: {TX_W}px; height: 290px; display: flex; flex-direction: column;
+.tx {{ position: absolute; left: {TX_X}px; top: 178px; width: {TX_W}px; height: 260px; display: flex; flex-direction: column;
   justify-content: center; gap: 10px; opacity: 0; }}
 .big {{ font-weight: 900; line-height: .95; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap;
   transform-origin: 0 50%; text-shadow: 0 6px 24px rgba(0,0,0,.6); }}
@@ -381,7 +381,7 @@ def build_scenes():
 .mini { width: 130px; height: 130px; color: #FF7A1A; opacity: 0; }
 .mini svg { width: 100%; height: 100%; display: block; }
 #cr-q span { background: #FF7A1A; color: #0A0A0A; font-size: 38px; }
-#cr-cta { position: absolute; left: 48px; width: 904px; top: 666px; height: 80px; display: flex; justify-content: center; opacity: 0; }
+#cr-cta { position: absolute; left: 48px; width: 904px; top: 641px; height: 80px; display: flex; justify-content: center; opacity: 0; }
 #cr-cta span { display: block; background: #F2F2F2; color: #0A0A0A; font-weight: 900; font-size: 30px; letter-spacing: 0.01em;
   line-height: 80px; padding: 0 28px; border-radius: 40px; white-space: nowrap; box-shadow: 0 10px 34px rgba(0,0,0,.7); }
 """
@@ -442,7 +442,7 @@ def build_frame():
     {FONT}
     #root {{ position: absolute; inset: 0; font-family: "HHMont", sans-serif; }}
     .hd {{ position: absolute; left: {ax}px; width: {w}px; height: 76px; }}
-    #hd-top {{ top: {CARD_Y["top"] + 40}px; }} #hd-bot {{ top: {CARD_Y["bot"] + 40}px; }}
+    #hd-top {{ top: {CARD_Y["top"] + 96}px; }} #hd-bot {{ top: {CARD_Y["bot"] + 96}px; }}
     .row {{ display: flex; justify-content: space-between; gap: 14px; align-items: center; height: 40px; }}
     .lab {{ font-weight: 800; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase; }}
     #hd-top .lab {{ color: #9AA1AB; }} #hd-bot .lab {{ color: #F2F2F2; }}
