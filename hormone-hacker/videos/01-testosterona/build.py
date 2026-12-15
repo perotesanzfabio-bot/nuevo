@@ -541,7 +541,7 @@ def build_captions():
             clean = re.sub(r"[.,:?!¿]", "", w["text"]).lower()
             cls = "w hi" if clean in HIGHLIGHT else "w"
             spans.append(f'<span class="{cls}" id="cg{gi}w{wi}">{re.sub(r"[.,:]$", "", w["text"])}</span>')
-        html.append(f'<div class="cg" id="cg{gi}">{" ".join(spans)}</div>')
+        html.append(f'<div class="cg" id="cg{gi}" data-layout-allow-safe-zone>{" ".join(spans)}</div>')
         js.append(f'tl.fromTo("#cg{gi}", {{opacity: 0, y: 6}}, {{opacity: 1, y: 0, duration: 0.12, ease: "power2.out"}}, {start:.2f});')
         for wi, w in enumerate(g):
             js.append(f'tl.fromTo("#cg{gi}w{wi}", {{scale: 1.06}}, {{scale: 1, duration: 0.2, ease: "power2.out"}}, {w["start"]:.2f});')
@@ -549,7 +549,7 @@ def build_captions():
         js.append(f'tl.set("#cg{gi}", {{opacity: 0, visibility: "hidden"}}, {end:.2f});')
     css = """
 #root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; }
-.cg { position: absolute; left: 48px; width: 840px; bottom: 682px; text-align: center; opacity: 0;
+.cg { position: absolute; left: 48px; width: 840px; bottom: 640px; text-align: center; opacity: 0;
   font-weight: 900; font-size: 60px; line-height: 1; white-space: nowrap; text-transform: uppercase; color: #F2F2F2; overflow: visible; }
 .w { display: inline-block; margin: 0 0.13em; text-shadow: 0 4px 18px rgba(0,0,0,.85); }
 .w.hi { color: #FF7A1A; }
