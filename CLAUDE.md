@@ -59,7 +59,7 @@ Lee esto al empezar. Resume lo decidido hasta ahora para no tener que preguntarl
 
 ## Guiones
 - `hormone-hacker/guiones/01-testosterona-baja-vs-alta.md`: hecho (idea 7, pantalla partida, ~35 s).
-- `hormone-hacker/guiones/02-cortisol-senales.md`: guion hecho (5 señales + 3 formas de bajarlo, ~40 s, datos comprobados en los estudios). Texto limpio para ElevenLabs en `.elevenlabs.txt`. Falta la voz y el vídeo.
+- `hormone-hacker/guiones/02-cortisol-senales.md`: guion hecho (5 señales + 3 formas de bajarlo, ~43 s, datos comprobados en los estudios). Texto limpio para ElevenLabs en `.elevenlabs.txt`. Falta la voz y el vídeo.
 - Publicación del 01 (título, miniatura, descripción, comentario fijado): `01-testosterona-baja-vs-alta.publicacion.md`.
 
 ## Pendiente

@@ -1,6 +1,6 @@
 # 5 señales de que tu cortisol está por las nubes (y cómo bajarlo)
 
-- **Formato:** Short vertical, ~40 s, voz en off. Lista "señal → solución": 5 señales rápidas y 3 formas de bajarlo.
+- **Formato:** Short vertical, ~43 s, voz en off. Lista "señal → solución": 5 señales rápidas y 3 formas de bajarlo.
 - **Título:** 5 señales de que tu cortisol está por las nubes
 - **Por qué este:** en el análisis de X, "10 señales de cortisol" fue de lo que más alcance tuvo (~91.000 vistas), y las listas problema → solución son lo que más se guarda. Lo recortamos a 5 para que cada señal dure 2–3 s y nadie deslice.
 - **Búsquedas (vidIQ):** "cortisol" ~1,8 M al mes, sobre todo en inglés. En español el tema crece, pero aún hay pocos vídeos buenos.
@@ -22,7 +22,7 @@
 | 33–36 s | Y el café, solo por la mañana. | Taza a las **9:00** ✔ y a las **18:00** ✘. |
 | 36–41 s | ¿Cuántas de las cinco tienes tú? Guárdalo para cuando lo necesites. | Las 5 señales en lista. Texto: **¿CUÁNTAS TIENES?** y **SÍGUEME PARA HACKEAR TUS HORMONAS**. |
 
-**Palabras:** ~110 (unos 40 s con la voz a 1,2×).
+**Palabras:** ~125 (unos 43 s con la voz a 1,2×; los tiempos de la tabla son orientativos).
 
 ## Fuentes y matices
 - **Cortisol y despertarse de madrugada:** el cortisol está en su punto más bajo hacia medianoche y empieza a subir de madrugada para preparar el despertar. En el insomnio crónico se ha visto más cortisol a lo largo del día y un sistema nervioso "en alerta" (Vgontzas et al., *J Clin Endocrinol Metab* 2001). No todos los estudios lo confirman, así que el guion dice "tu cuerpo sigue en alerta", no "es el cortisol el que te despierta".
