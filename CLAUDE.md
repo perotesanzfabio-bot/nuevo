@@ -59,9 +59,11 @@ Lee esto al empezar. Resume lo decidido hasta ahora para no tener que preguntarl
 
 ## Guiones
 - `hormone-hacker/guiones/01-testosterona-baja-vs-alta.md`: hecho (idea 7, pantalla partida, ~35 s).
+- `hormone-hacker/guiones/02-cortisol-senales.md`: guion hecho (5 señales + 3 formas de bajarlo, ~40 s, datos comprobados en los estudios). Texto limpio para ElevenLabs en `.elevenlabs.txt`. Falta la voz y el vídeo.
+- Publicación del 01 (título, miniatura, descripción, comentario fijado): `01-testosterona-baja-vs-alta.publicacion.md`.
 
 ## Pendiente
-1. Más guiones de Shorts (cortisol, detox de dopamina, cena con proteína, hombre estrogénico vs con testosterona).
+1. Más guiones de Shorts (detox de dopamina, cena con proteína, hombre estrogénico vs con testosterona).
 2. Decidir estilo visual y voz (sintética o la suya).
 3. Posible: pack `iart-ai/tiktok-video-skills` (ofrecido, sin respuesta).
 
