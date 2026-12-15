@@ -55,7 +55,7 @@ Lee esto al empezar. Resume lo decidido hasta ahora para no tener que preguntarl
 - Voz: ElevenLabs (Martin Osborne) acelerada a 1,2× con `ffmpeg -filter:a atempo=1.2`.
 - Tiempos palabra a palabra: Whisper (`hyperframes transcribe --model small --language es`). Necesita el entorno **shorts-monigote** (deja Hugging Face) y bajar el modelo con curl a `~/.cache/hyperframes/whisper/models/ggml-small.bin` (el CLI no usa el proxy).
 - Diseño: pantalla partida arriba/abajo (BAJA gris / ALTA naranja), subtítulos en la banda segura de Shorts (y ≤ 1248).
-- v2 (persona dibujada, gratis): `ilustraciones.py` dibuja en SVG al mismo hombre en dos versiones (sudadera gris cansado / camiseta naranja en forma) con articulaciones animables (`<pid>-armN-u`, `-f`, `-head`…) y 8 escenas (cama+móvil, ventana con sol, bollo, huevos, oficina, gimnasio, sofá, durmiendo) + 2 retratos. Tarjetas de 1020×464 (x 30, y 196 y 702; la ilustración puede salir de la zona segura, el texto no), texto a la derecha, `hud.html` con rótulo y medidor. Render: `--fps 60 --quality delivery`.
+- v2 (persona dibujada, gratis): `ilustraciones.py` dibuja en SVG al mismo hombre en dos versiones (sudadera gris cansado / camiseta naranja en forma) con articulaciones animables (`<pid>-armN-u`, `-f`, `-head`…) y 8 escenas (cama+móvil, ventana con sol, bollo, huevos, oficina, gimnasio, sofá, durmiendo) + 2 retratos. Tarjetas de 1020×464 (x 30, y 192 y 698; subtítulos con bottom 682 px, el límite seguro; la ilustración puede salir de la zona segura, el texto no), texto a la derecha, `hud.html` con rótulo y medidor. Render: `--fps 60 --quality delivery`.
 
 ## Guiones
 - `hormone-hacker/guiones/01-testosterona-baja-vs-alta.md`: hecho (idea 7, pantalla partida, ~35 s).

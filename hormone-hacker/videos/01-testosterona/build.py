@@ -71,9 +71,9 @@ FONT = ('@font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-l
 # Tarjetas de 840×400 dentro de la zona segura de Shorts (x 48–888, y 288–1248).
 # La ilustración y el fondo pueden salir de la zona segura; el texto y los rótulos, no (x ≤ 888, y ≥ 288).
 CARD_X, CARD_W, CARD_H = 30, 1020, 464
-CARD_Y = {"top": 196, "bot": 702}
+CARD_Y = {"top": 192, "bot": 698}
 TX_X, TX_W = 468, 372          # columna de texto dentro de la tarjeta
-DIV_Y = 681                     # centro de la franja entre tarjetas
+DIV_Y = 677                     # centro de la franja entre tarjetas
 
 
 def fit(lines, mx=118, k=0.76):
@@ -381,7 +381,7 @@ def build_scenes():
 .mini { width: 130px; height: 130px; color: #FF7A1A; opacity: 0; }
 .mini svg { width: 100%; height: 100%; display: block; }
 #cr-q span { background: #FF7A1A; color: #0A0A0A; font-size: 38px; }
-#cr-cta { position: absolute; left: 48px; width: 904px; top: 641px; height: 80px; display: flex; justify-content: center; opacity: 0; }
+#cr-cta { position: absolute; left: 48px; width: 904px; top: 637px; height: 80px; display: flex; justify-content: center; opacity: 0; }
 #cr-cta span { display: block; background: #F2F2F2; color: #0A0A0A; font-weight: 900; font-size: 30px; letter-spacing: 0.01em;
   line-height: 80px; padding: 0 28px; border-radius: 40px; white-space: nowrap; box-shadow: 0 10px 34px rgba(0,0,0,.7); }
 """
@@ -442,7 +442,7 @@ def build_frame():
     {FONT}
     #root {{ position: absolute; inset: 0; font-family: "HHMont", sans-serif; }}
     .hd {{ position: absolute; left: {ax}px; width: {w}px; height: 76px; }}
-    #hd-top {{ top: {CARD_Y["top"] + 96}px; }} #hd-bot {{ top: {CARD_Y["bot"] + 96}px; }}
+    #hd-top {{ top: {CARD_Y["top"] + 98}px; }} #hd-bot {{ top: {CARD_Y["bot"] + 98}px; }}
     .row {{ display: flex; justify-content: space-between; gap: 14px; align-items: center; height: 40px; }}
     .lab {{ font-weight: 800; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase; }}
     #hd-top .lab {{ color: #9AA1AB; }} #hd-bot .lab {{ color: #F2F2F2; }}
@@ -542,15 +542,15 @@ def build_captions():
             cls = "w hi" if clean in HIGHLIGHT else "w"
             spans.append(f'<span class="{cls}" id="cg{gi}w{wi}">{re.sub(r"[.,:]$", "", w["text"])}</span>')
         html.append(f'<div class="cg" id="cg{gi}">{" ".join(spans)}</div>')
-        js.append(f'tl.fromTo("#cg{gi}", {{opacity: 0, y: 14}}, {{opacity: 1, y: 0, duration: 0.12, ease: "power2.out"}}, {start:.2f});')
+        js.append(f'tl.fromTo("#cg{gi}", {{opacity: 0, y: 6}}, {{opacity: 1, y: 0, duration: 0.12, ease: "power2.out"}}, {start:.2f});')
         for wi, w in enumerate(g):
-            js.append(f'tl.fromTo("#cg{gi}w{wi}", {{scale: 1.12}}, {{scale: 1, duration: 0.2, ease: "power2.out"}}, {w["start"]:.2f});')
+            js.append(f'tl.fromTo("#cg{gi}w{wi}", {{scale: 1.06}}, {{scale: 1, duration: 0.2, ease: "power2.out"}}, {w["start"]:.2f});')
         js.append(f'tl.to("#cg{gi}", {{opacity: 0, duration: 0.1, ease: "power2.in"}}, {end - 0.1:.2f});')
         js.append(f'tl.set("#cg{gi}", {{opacity: 0, visibility: "hidden"}}, {end:.2f});')
     css = """
 #root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; }
-.cg { position: absolute; left: 48px; width: 840px; bottom: 690px; text-align: center; opacity: 0;
-  font-weight: 900; font-size: 60px; line-height: 1.05; white-space: nowrap; text-transform: uppercase; color: #F2F2F2; overflow: visible; }
+.cg { position: absolute; left: 48px; width: 840px; bottom: 682px; text-align: center; opacity: 0;
+  font-weight: 900; font-size: 60px; line-height: 1; white-space: nowrap; text-transform: uppercase; color: #F2F2F2; overflow: visible; }
 .w { display: inline-block; margin: 0 0.13em; text-shadow: 0 4px 18px rgba(0,0,0,.85); }
 .w.hi { color: #FF7A1A; }
 """
