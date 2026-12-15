@@ -1,0 +1,75 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    
+#root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; }
+.card { position: absolute; left: 30px; top: 322px; width: 1020px; height: 800px; border-radius: 34px;
+  overflow: hidden; background: #0D0F13; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.shk, .cam, .kb, .ill { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; }
+.cam { transform-origin: 0 0; }
+.ill svg { display: block; width: 1020px; height: 800px; }
+.tshade { position: absolute; left: 0; top: 0; width: 1020px; height: 300px;
+  background: linear-gradient(180deg, rgba(4,5,7,.78) 0%, rgba(4,5,7,.45) 55%, rgba(4,5,7,0) 100%); }
+.bshade { position: absolute; left: 0; bottom: 0; width: 1020px; height: 300px;
+  background: linear-gradient(0deg, rgba(4,5,7,.82) 0%, rgba(4,5,7,.4) 60%, rgba(4,5,7,0) 100%); }
+.badge { position: absolute; left: 90px; top: 44px; width: 118px; height: 118px; border-radius: 26px; display: flex;
+  align-items: center; justify-content: center; font-weight: 900; font-size: 92px; line-height: 1; color: #FFFFFF;
+  box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.badge.sig { background: #FF3B30; box-shadow: 0 0 46px rgba(255,59,48,.55), 0 10px 40px rgba(0,0,0,.5); }
+.badge.sol { background: #FF7A1A; color: #0A0A0A; box-shadow: 0 0 46px rgba(255,122,26,.55), 0 10px 40px rgba(0,0,0,.5); }
+.ttl { position: absolute; left: 236px; top: 44px; width: 640px; height: 118px; display: flex; flex-direction: column;
+  justify-content: center; }
+.ttl .l { display: block; font-weight: 900; font-size: 56px; line-height: 1.02; letter-spacing: -0.01em; text-transform: uppercase;
+  color: #F2F2F2; white-space: nowrap; text-shadow: 0 4px 22px rgba(0,0,0,.7); }
+.ttl .l.hi { color: #FF7A1A; }
+.flash { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; background: #FFFFFF; opacity: 0; }
+.frame { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; border-radius: 34px; box-sizing: border-box; }
+.frame.sig { border: 3px solid rgba(255,59,48,.55); box-shadow: inset 0 0 60px rgba(255,59,48,.16); }
+.frame.sol { border: 3px solid rgba(255,122,26,.7); box-shadow: inset 0 0 60px rgba(255,122,26,.16); }
+.frame.neu { border: 3px solid rgba(255,255,255,.12); }
+
+#ts-grid { position: absolute; left: 0; top: 0; width: 1020px; height: 800px;
+  background-image: linear-gradient(rgba(255,255,255,.05) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.05) 2px, transparent 2px);
+  background-size: 68px 68px; }
+.col { position: absolute; top: 210px; width: 210px; height: 560px; }
+.trk { position: absolute; left: 0; top: 0; width: 210px; height: 460px; border-radius: 26px; background: rgba(255,255,255,.07);
+  overflow: hidden; box-shadow: inset 0 0 0 3px rgba(255,255,255,.08); }
+.fil { position: absolute; left: 0; bottom: 0; width: 210px; height: 460px; transform-origin: 50% 100%; border-radius: 26px; }
+.arr { position: absolute; left: 45px; top: 30px; width: 120px; height: 120px; opacity: 0; }
+.arr svg { width: 120px; height: 120px; display: block; filter: drop-shadow(0 0 12px rgba(0,0,0,.6)); }
+.lab { position: absolute; left: -60px; top: 482px; width: 330px; text-align: center; font-weight: 900; font-size: 36px;
+  text-transform: uppercase; letter-spacing: .02em; }
+#ts-freno { position: absolute; left: 432px; top: 410px; width: 156px; text-align: center; font-weight: 900; font-size: 30px;
+  letter-spacing: .08em; color: #0A0A0A; background: #F2F2F2; border-radius: 12px; padding: 8px 0; opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="testo" data-width="1080" data-height="1920" data-duration="2.842">
+    <div class="card" id="ts"><div class="shk" id="ts-shk"><div class="cam" id="ts-cam"><div class="kb" id="ts-kb"></div></div></div>
+<div id="ts-grid"></div>
+<div class="col" style="left:210px"><div class="trk"><div class="fil" id="ts-f1" style="background:linear-gradient(0deg,#B3221B,#FF3B30)"></div>
+  <div class="arr" id="ts-a1" style="color:#FF3B30"><svg class="ico" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M60 106 V24 M26 56 L60 20 L94 56" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div class="lab" style="color:#FF3B30">Cortisol</div></div>
+<div class="col" style="left:600px"><div class="trk"><div class="fil" id="ts-f2" style="background:linear-gradient(0deg,#B8500D,#FF7A1A)"></div>
+  <div class="arr" id="ts-a2" style="color:#FF7A1A"><svg class="ico" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M60 12 V100 M24 66 L60 104 L96 66" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div class="lab" style="color:#FF7A1A">Testosterona</div></div>
+<div id="ts-freno">FRENA</div>
+<div class="ttl" id="ts-ttl"><span class="l" id="ts-l0">Frena tu</span><span class="l hi" id="ts-l1">testosterona</span></div><div class="flash" id="ts-fl"></div><div class="frame neu"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#ts-cam", {x: -51.0, y: -40.0, scale: 1.100}, 0.000);
+    tl.to("#ts-cam", {x: 0.0, y: 0.0, scale: 1.000, duration: 0.60, ease: "expo.out"}, 0.000);
+    tl.fromTo("#ts-fl", {opacity: 0.28}, {opacity: 0, duration: 0.22, ease: "power2.out"}, 0.000);
+    tl.fromTo("#ts-l0", {y: 28, opacity: 0}, {y: 0, opacity: 1, duration: 0.4, ease: "power3.out"}, 0.120);
+    tl.fromTo("#ts-l1", {y: 28, opacity: 0}, {y: 0, opacity: 1, duration: 0.4, ease: "power3.out"}, 0.190);
+    tl.set("#ts-f1", {scaleY: 0.32}, 0.000);
+    tl.set("#ts-f2", {scaleY: 0.82}, 0.000);
+    tl.to("#ts-f1", {scaleY: 0.96, duration: 0.7, ease: "power3.out"}, 0.279);
+    tl.fromTo("#ts-a1", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}, 0.379);
+    tl.fromTo("#ts-freno", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)"}, 1.263);
+    tl.to("#ts-f2", {scaleY: 0.3, duration: 0.8, ease: "power3.inOut"}, 1.363);
+    tl.fromTo("#ts-a2", {opacity: 0, y: -30}, {opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}, 1.563);
+    tl.to("#ts-a2", {y: 14, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut"}, 1.863);
+    window.__timelines["testo"] = tl;
+  </script>
+</template>

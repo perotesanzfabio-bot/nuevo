@@ -1,0 +1,62 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    
+#root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; }
+#hd-gs { position: absolute; left: 250px; top: 176px; width: 200px; height: 118px; }
+#hd-gp { position: absolute; left: 0; top: 0; width: 200px; height: 118px; opacity: 0; }
+#hd-gp svg { display: block; overflow: visible; }
+#hd-col { position: absolute; left: 476px; top: 180px; width: 360px; height: 110px; opacity: 0; }
+#hd-lab { font-weight: 800; font-size: 30px; letter-spacing: .16em; color: #9AA1AB; text-transform: uppercase; }
+.tag { position: absolute; left: 0; top: 50px; font-weight: 900; font-size: 34px; letter-spacing: .02em; text-transform: uppercase;
+  padding: 4px 14px; border-radius: 10px; white-space: nowrap; opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1080" data-height="1920" data-duration="41.200">
+    <div id="hd-gs"><div id="hd-gp"><svg viewBox="0 0 200 118" width="200" height="118"><path d="M16.0 108.0 A84 84 0 0 1 184.0 108.0" fill="none" stroke="#24282F" stroke-width="20"/><path d="M16.0 105.4 A84 84 0 0 1 66.6 30.9" fill="none" stroke="#4CC38A" stroke-width="16"/><path d="M71.5 29.0 A84 84 0 0 1 138.1 33.2" fill="none" stroke="#E9B949" stroke-width="16"/><path d="M142.8 35.7 A84 84 0 0 1 184.0 105.4" fill="none" stroke="#FF3B30" stroke-width="16"/><line x1="34.0" y1="108.0" x2="42.0" y2="108.0" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/><line x1="37.2" y1="87.6" x2="44.8" y2="90.1" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/><line x1="46.6" y1="69.2" x2="53.1" y2="73.9" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/><line x1="61.2" y1="54.6" x2="65.9" y2="61.1" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/><line x1="79.6" y1="45.2" x2="82.1" y2="52.8" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/><line x1="100.0" y1="42.0" x2="100.0" y2="50.0" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/><line x1="120.4" y1="45.2" x2="117.9" y2="52.8" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/><line x1="138.8" y1="54.6" x2="134.1" y2="61.1" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/><line x1="153.4" y1="69.2" x2="146.9" y2="73.9" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/><line x1="162.8" y1="87.6" x2="155.2" y2="90.1" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/><line x1="166.0" y1="108.0" x2="158.0" y2="108.0" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/><g id="hd-needle" transform="rotate(-90 100 108)"><path d="M95 108 L100 30 L105 108 Z" fill="#F2F2F2"/></g><circle cx="100" cy="108" r="11" fill="#F2F2F2"/><circle cx="100" cy="108" r="5" fill="#0A0A0A"/></svg></div></div><div id="hd-col" data-layout-allow-safe-zone><div id="hd-lab">Cortisol</div><span class="tag" id="hd-t-normal" style="background:#3A3F47;color:#E6E8EC">Normal</span><span class="tag" id="hd-t-alto" style="background:#FF3B30;color:#FFFFFF">Alto</span><span class="tag" id="hd-t-nubes" style="background:#FF3B30;color:#FFFFFF">Por las nubes</span><span class="tag" id="hd-t-bajando" style="background:#FF7A1A;color:#0A0A0A">Bajando</span><span class="tag" id="hd-t-ok" style="background:#2FB36B;color:#FFFFFF">En su sitio</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#hd-gp", {x: 190.0, y: 775.0, scale: 2.5, opacity: 0}, 0.000);
+    tl.to("#hd-gp", {opacity: 1, duration: 0.3, ease: "power2.out"}, 3.640);
+    tl.fromTo("#hd-gp", {scale: 1.75}, {scale: 2.5, duration: 0.45, ease: "back.out(1.8)"}, 3.640);
+    tl.to("#hd-gp", {x: 0, y: 0, scale: 1, duration: 0.55, ease: "power3.inOut"}, 6.337);
+    tl.fromTo("#hd-col", {x: -20, opacity: 0}, {x: 0, opacity: 1, duration: 0.35, ease: "power3.out"}, 6.757);
+    tl.to(".tag", {opacity: 0, duration: 0.12}, 6.757);
+    tl.fromTo("#hd-t-nubes", {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 6.807);
+    tl.to("#hd-t-nubes", {opacity: 0.35, duration: 0.2, yoyo: true, repeat: 5, ease: "steps(1)"}, 7.157);
+    tl.to(".tag", {opacity: 0, duration: 0.12}, 25.999);
+    tl.fromTo("#hd-t-bajando", {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 26.049);
+    tl.to(".tag", {opacity: 0, duration: 0.12}, 35.413);
+    tl.fromTo("#hd-t-ok", {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 35.463);
+    if (window.cameraShake) window.cameraShake(tl, "#hd-gs", {profile: "handheld-normal-strong", intensity: 0.55, frequency: 5.5, duration: 0.75, at: 5.658, envelope: function (t) { return t >= 0.75 ? 0 : (t < 0.04 ? t / 0.04 : Math.exp(-(t - 0.04) * 5.510)); } });
+    const KEYS = [[3.59, 0.22, 0.4, "out"], [4.745, 0.5, 0.45, "out"], [5.628, 1.03, 0.35, "back"], [6.537, 0.82, 0.5, "inout"], [11.292, 0.85, 0.4, "out"], [15.354, 0.88, 0.4, "out"], [17.792, 0.91, 0.4, "out"], [20.239, 0.94, 0.4, "out"], [23.457, 0.97, 0.4, "out"], [25.066, 0.9, 0.5, "inout"], [25.999, 0.72, 0.8, "inout"], [33.884, 0.45, 0.9, "inout"], [35.841, 0.28, 0.8, "inout"]], JIT = [[0, 0.0], [3.59, 0.004], [5.678, 0.03], [6.378, 0.012], [25.066, 0.006], [25.999, 0.003]];
+    const ease = { out: p => 1 - Math.pow(1 - p, 3), inout: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+      back: p => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); } };
+    function needleValue(t) {
+      let v = 0.22;
+      for (const [t0, to, d, e] of KEYS) {
+        if (t < t0) break;
+        const from = v, p = Math.min(1, (t - t0) / d);
+        v = from + (to - from) * ease[e](p);
+        if (p < 1) return v;
+        v = to;
+      }
+      return v;
+    }
+    function jitter(t) {
+      let amp = 0;
+      for (const [t0, a] of JIT) { if (t >= t0) amp = a; }
+      return amp * (Math.sin(t * 37.1) * 0.6 + Math.sin(t * 61.7 + 1.3) * 0.4);
+    }
+    const needle = document.getElementById("hd-needle");
+    const drv = {}; let tv = 0;
+    Object.defineProperty(drv, "t", { get() { return tv; }, set(x) { tv = x;
+      const v = needleValue(x) + jitter(x);
+      needle.setAttribute("transform", "rotate(" + (-90 + 180 * Math.max(-0.02, Math.min(1.06, v))).toFixed(2) + " 100 108)"); } });
+    drv.t = 0;
+    tl.to(drv, { t: 41.2, duration: 41.2, ease: "none" }, 0);
+    tl.to("#hd-gs, #hd-col", {opacity: 0, duration: 0.3}, 38.355);
+    window.__timelines["hud"] = tl;
+  </script>
+</template>

@@ -10,7 +10,7 @@
 | Tiempo | Voz en off | En pantalla |
 |---|---|---|
 | 0–3 s | **¿Te despiertas a las tres de la mañana y ya no te duermes? Mira esto.** | Hora **3:00**. El hombre despierto en la cama, con los ojos abiertos. |
-| 3–7 s | Cinco señales de que tu cortisol, la hormona del estrés, va por las nubes. | Texto grande: **CORTISOL** y un medidor que se dispara. |
+| 3–7 s | Cinco señales de que tu cortisol va por las nubes. | Texto grande: **CORTISOL** y un medidor que se dispara. |
 | 7–10 s | Una: te despiertas de madrugada con la cabeza a mil. Tu cuerpo sigue en alerta. | **1** · Cama, hora 3:00, cabeza con ruido. |
 | 10–13 s | Dos: por la mañana estás muerto, y por la noche, acelerado. | **2** · Mañana: bostezando. Noche: con los ojos como platos. |
 | 13–15 s | Tres: el estrés te pide dulce. | **3** · Bollo, chocolate y la mano yendo directa. |

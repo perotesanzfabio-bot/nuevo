@@ -1,0 +1,115 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    
+#root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; }
+.card { position: absolute; left: 30px; top: 322px; width: 1020px; height: 800px; border-radius: 34px;
+  overflow: hidden; background: #0D0F13; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.shk, .cam, .kb, .ill { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; }
+.cam { transform-origin: 0 0; }
+.ill svg { display: block; width: 1020px; height: 800px; }
+.tshade { position: absolute; left: 0; top: 0; width: 1020px; height: 300px;
+  background: linear-gradient(180deg, rgba(4,5,7,.78) 0%, rgba(4,5,7,.45) 55%, rgba(4,5,7,0) 100%); }
+.bshade { position: absolute; left: 0; bottom: 0; width: 1020px; height: 300px;
+  background: linear-gradient(0deg, rgba(4,5,7,.82) 0%, rgba(4,5,7,.4) 60%, rgba(4,5,7,0) 100%); }
+.badge { position: absolute; left: 90px; top: 44px; width: 118px; height: 118px; border-radius: 26px; display: flex;
+  align-items: center; justify-content: center; font-weight: 900; font-size: 92px; line-height: 1; color: #FFFFFF;
+  box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.badge.sig { background: #FF3B30; box-shadow: 0 0 46px rgba(255,59,48,.55), 0 10px 40px rgba(0,0,0,.5); }
+.badge.sol { background: #FF7A1A; color: #0A0A0A; box-shadow: 0 0 46px rgba(255,122,26,.55), 0 10px 40px rgba(0,0,0,.5); }
+.ttl { position: absolute; left: 236px; top: 44px; width: 640px; height: 118px; display: flex; flex-direction: column;
+  justify-content: center; }
+.ttl .l { display: block; font-weight: 900; font-size: 56px; line-height: 1.02; letter-spacing: -0.01em; text-transform: uppercase;
+  color: #F2F2F2; white-space: nowrap; text-shadow: 0 4px 22px rgba(0,0,0,.7); }
+.ttl .l.hi { color: #FF7A1A; }
+.flash { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; background: #FFFFFF; opacity: 0; }
+.frame { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; border-radius: 34px; box-sizing: border-box; }
+.frame.sig { border: 3px solid rgba(255,59,48,.55); box-shadow: inset 0 0 60px rgba(255,59,48,.16); }
+.frame.sol { border: 3px solid rgba(255,122,26,.7); box-shadow: inset 0 0 60px rgba(255,122,26,.16); }
+.frame.neu { border: 3px solid rgba(255,255,255,.12); }
+
+#du-dim { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; background: #07060A; opacity: 0; }
+#du-n { position: absolute; left: 90px; top: 200px; width: 800px; opacity: 0; }
+#du-n small { display: block; font-weight: 800; font-size: 34px; letter-spacing: .06em; text-transform: uppercase; color: #C8CDD4; }
+#du-n b { display: block; font-weight: 900; font-size: 150px; line-height: 1; color: #FF7A1A; text-shadow: 0 0 40px rgba(255,122,26,.5); }
+#du-pills { position: absolute; left: 90px; top: 400px; width: 800px; height: 46px; display: flex; gap: 14px; }
+#du-pills i { display: block; width: 84px; height: 46px; border-radius: 12px; opacity: 0; }
+#du-pills i.on { background: #FF7A1A; box-shadow: 0 0 18px rgba(255,122,26,.6); }
+#du-pills i.off { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 3px rgba(255,255,255,.22); }
+.blk2 { position: absolute; left: 90px; top: 488px; width: 800px; font-weight: 800; font-size: 34px; letter-spacing: .04em;
+  text-transform: uppercase; color: #C8CDD4; opacity: 0; }
+#du-37 { position: absolute; left: 70px; top: 530px; width: 860px; font-weight: 900; font-size: 210px; line-height: 1; color: #FF3B30;
+  letter-spacing: -0.03em; text-shadow: 0 0 50px rgba(255,59,48,.65), 0 0 140px rgba(255,59,48,.3); opacity: 0;
+  font-variant-numeric: tabular-nums; transform-origin: 20% 60%; }
+#du-37 .pc { font-size: 150px; margin-left: 14px; }
+#du-src { position: absolute; right: 150px; bottom: 34px; font-weight: 600; font-size: 22px; color: #8A9099; opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="duerme" data-width="1080" data-height="1920" data-duration="5.757">
+    <div class="card" id="du"><div class="shk" id="du-shk"><div class="cam" id="du-cam"><div class="kb" id="du-kb"><div class="ill" id="du-i0"><svg viewBox="0 0 612 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="il-du-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2414"/><stop offset="1" stop-color="#140B06"/></linearGradient><radialGradient id="il-du-vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient><radialGradient id="il-du-sun"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#FFC56B"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient><radialGradient id="il-du-blue"><stop offset="0" stop-color="#8FC1FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FC1FF" stop-opacity="0"/></radialGradient><radialGradient id="il-du-red"><stop offset="0" stop-color="#FF3B30" stop-opacity=".55"/><stop offset="1" stop-color="#FF3B30" stop-opacity="0"/></radialGradient><clipPath id="il-du-clip"><rect width="612" height="480"/></clipPath></defs><g clip-path="url(#il-du-clip)"><rect width="612" height="480" fill="url(#il-du-bg)"/><g transform="translate(380,40)"><rect width="150" height="170" rx="6" fill="#20160F"/><circle cx="100" cy="50" r="18" fill="#E4E9F0" opacity=".9"/><circle cx="108.1" cy="43.7" r="16.2" fill="#20160F"/><rect width="150" height="170" rx="6" fill="none" stroke="#5A3A22" stroke-width="7"/><path d="M75.0 0 V170 M0 85.0 H150" stroke="#5A3A22" stroke-width="5"/></g><circle cx="455" cy="120" r="160" fill="url(#il-du-sun)" opacity=".18"/><rect x="0" y="440" width="612" height="60" fill="#1A100A"/><g transform="translate(120,330)"><rect x="0" y="0" width="470" height="70" rx="14" fill="#6B4A33"/><rect x="-14" y="-60" width="22" height="150" rx="8" fill="#5A3A22"/><rect x="0" y="62" width="470" height="22" rx="6" fill="#4A2F1C"/><ellipse cx="62" cy="-6" rx="56" ry="20" fill="#E8E4DE" opacity="0.95"/></g><g id="il-du-h" transform="translate(350.0,318.0) rotate(-90.0) scale(1.0)"><g transform="translate(-4.0,0.0) rotate(0.0)"><g id="il-du-h-legF-t" transform="rotate(0)"><path d="M0 0 L0 72" stroke="#15171A" stroke-width="31" stroke-linecap="round" fill="none"/><g transform="translate(0.0,72.0) rotate(0.0)"><g id="il-du-h-legF-s" transform="rotate(0)"><path d="M0 0 L0 70" stroke="#15171A" stroke-width="26" stroke-linecap="round" fill="none"/><g transform="translate(0,70)"><rect x="-10" y="-8" width="40" height="18" rx="8" fill="#EDEDED"/><rect x="-10" y="6" width="40" height="5" rx="2.5" fill="#BDBDBD"/></g></g></g></g></g><g transform="translate(0.0,0.0) rotate(0.0)"><g id="il-du-h-torso" transform="rotate(0)"><g transform="translate(-8.0,-90.0) rotate(-6.0)"><g id="il-du-h-armF-u" transform="rotate(0)"><path d="M0 0 L0 58" stroke="#C2845E" stroke-width="19" stroke-linecap="round" fill="none"/><path d="M0 0 L0 24" stroke="#C85A14" stroke-width="26" stroke-linecap="round" fill="none"/><g transform="translate(0.0,58.0) rotate(-6.0)"><g id="il-du-h-armF-f" transform="rotate(0)"><path d="M0 0 L0 54" stroke="#C2845E" stroke-width="18" stroke-linecap="round" fill="none"/><circle cx="0" cy="54" r="10.5" fill="#C2845E"/></g></g></g></g><path d="M2 -102 L6 -124" stroke="#C2845E" stroke-width="17" stroke-linecap="round"/><rect x="-28" y="-110" width="56" height="116" rx="22" fill="#F27321"/><rect x="-28" y="-110" width="20" height="116" rx="12" fill="#C85A14" opacity=".75"/><path d="M14 -108 q10 8 -2 16" stroke="#C85A14" stroke-width="3" fill="none"/><path d="M2 -76 q14 6 24 -2" stroke="#C85A14" stroke-width="2.4" fill="none" opacity=".7"/><g transform="translate(8.0,-118.0) rotate(-4.0)"><g id="il-du-h-head" transform="rotate(0)"><ellipse cx="-9" cy="-33" rx="7" ry="10" fill="#C2845E"/><path d="M-6 -33 a3 4 0 0 1 0 0" /><ellipse cx="6" cy="-36" rx="30" ry="36" fill="#E2A57D"/><path d="M-20 -22 C-14 4, 22 6, 35 -14 L36 -30 C30 -6, 0 0, -20 -26 Z" fill="#C2845E" opacity=".35"/><path d="M-14 -24 C-8 2, 24 4, 36 -16 L35 -24 C26 -8, 2 -4, -14 -26 Z" fill="#2A211C" opacity=".28"/><path d="M-25 -42 C-30 -78, 10 -88, 36 -64 C40 -58, 39 -53, 37 -50 C30 -57, 20 -60, 6 -57 C-2 -55,-8 -49,-11 -40 L-13 -30 C-20 -32,-25 -37,-25 -42 Z" fill="#2A211C"/><path d="M6 -78 C20 -80, 32 -72, 36 -64" stroke="#4A3B32" stroke-width="3" fill="none"/><path d="M10 -40 q6 5 12 0 M27 -40 q4 4 8 0" stroke="#2A211C" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M10 -50 l11 0 M27 -49 l8 0" stroke="#2A211C" stroke-width="3.2" stroke-linecap="round"/><path d="M35 -39 Q43 -30 36 -26" stroke="#C2845E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 -16 q6 2 11 0" stroke="#7A3B2C" stroke-width="2.6" fill="none" stroke-linecap="round"/></g></g></g></g><g transform="translate(4.0,0.0) rotate(0.0)"><g id="il-du-h-legN-t" transform="rotate(0)"><path d="M0 0 L0 72" stroke="#1E2126" stroke-width="31" stroke-linecap="round" fill="none"/><g transform="translate(0.0,72.0) rotate(0.0)"><g id="il-du-h-legN-s" transform="rotate(0)"><path d="M0 0 L0 70" stroke="#1E2126" stroke-width="26" stroke-linecap="round" fill="none"/><g transform="translate(0,70)"><rect x="-10" y="-8" width="40" height="18" rx="8" fill="#EDEDED"/><rect x="-10" y="6" width="40" height="5" rx="2.5" fill="#BDBDBD"/></g></g></g></g></g><rect x="-27" y="-12" width="54" height="22" rx="10" fill="#1E2126"/><g transform="rotate(0.0)"><g transform="translate(6.0,-90.0) rotate(-16.0)"><g id="il-du-h-armN-u" transform="rotate(0)"><path d="M0 0 L0 58" stroke="#E2A57D" stroke-width="19" stroke-linecap="round" fill="none"/><path d="M0 0 L0 24" stroke="#F27321" stroke-width="26" stroke-linecap="round" fill="none"/><g transform="translate(0.0,58.0) rotate(-20.0)"><g id="il-du-h-armN-f" transform="rotate(0)"><path d="M0 0 L0 54" stroke="#E2A57D" stroke-width="18" stroke-linecap="round" fill="none"/><circle cx="0" cy="54" r="10.5" fill="#E2A57D"/></g></g></g></g></g></g><g id="il-du-manta"><path d="M250 326 C290 292, 530 286, 590 310 L590 382 L250 382 Z" fill="#B8500D"/><path d="M250 326 C290 292, 530 286, 590 310" stroke="#FF7A1A" stroke-width="8" fill="none"/></g><g id="il-du-zz" data-layout-ignore="" font-family="HHMont" font-weight="900" fill="#FFC56B"><text x="150" y="220" font-size="40">Z</text><text x="174" y="194" font-size="30">z</text><text x="192" y="174" font-size="22">z</text></g><rect width="612" height="480" fill="url(#il-du-vig)"/></g></svg></div></div></div></div><div class="tshade"></div>
+<div id="du-dim"></div>
+<div id="du-n" class="blk"><small>1 noche de</small><b><span id="du-4">4</span> h</b></div>
+<div id="du-pills"><i class="on" id="du-p0"></i><i class="on" id="du-p1"></i><i class="on" id="du-p2"></i><i class="on" id="du-p3"></i><i class="off" id="du-p4"></i><i class="off" id="du-p5"></i><i class="off" id="du-p6"></i><i class="off" id="du-p7"></i></div>
+<div id="du-lab" class="blk2">Cortisol de la tarde siguiente</div>
+<div id="du-37"><span>+</span><span id="du-num">0</span><span class="pc">%</span></div>
+<div id="du-src" data-layout-ignore>Leproult et al., Sleep 1997</div>
+<div class="badge sol" id="du-badge">1</div><div class="ttl" id="du-ttl"><span class="l" id="du-l0">Duerme</span></div><div class="flash" id="du-fl"></div><div class="frame sol"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#du-cam", {x: -51.0, y: -40.0, scale: 1.100}, 0.000);
+    tl.to("#du-cam", {x: 0.0, y: 0.0, scale: 1.000, duration: 0.60, ease: "expo.out"}, 0.000);
+    tl.fromTo("#du-fl", {opacity: 0.28}, {opacity: 0, duration: 0.22, ease: "power2.out"}, 0.000);
+    tl.fromTo("#du-badge", {scale: 0.2, rotation: -16, opacity: 0}, {scale: 1, rotation: 0, opacity: 1, duration: 0.45, ease: "back.out(2.2)"}, 0.040);
+    tl.fromTo("#du-l0", {y: 28, opacity: 0}, {y: 0, opacity: 1, duration: 0.4, ease: "power3.out"}, 0.120);
+    tl.to("#du-cam", {x: 0.0, y: -96.0, scale: 1.120, duration: 1.40, ease: "sine.inOut"}, 0.600);
+    tl.fromTo("#il-du-zz", {y: 0}, {y: -16, duration: 0.6, yoyo: true, repeat: 7, ease: "sine.inOut"}, 0.000);
+    tl.to("#il-du-manta", {y: -3, duration: 0.9, yoyo: true, repeat: 5, ease: "sine.inOut"}, 0.000);
+    tl.to("#du-dim", {opacity: 0.8, duration: 0.35, ease: "power2.out"}, 0.985);
+    tl.to("#il-du-zz", {opacity: 0, duration: 0.2}, 0.985);
+    tl.fromTo("#du-n", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.4, ease: "power3.out"}, 0.985);
+    tl.fromTo("#du-p0", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)"}, 1.713);
+    tl.fromTo("#du-p1", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)"}, 1.763);
+    tl.fromTo("#du-p2", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)"}, 1.813);
+    tl.fromTo("#du-p3", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)"}, 1.863);
+    tl.fromTo("#du-p4", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)"}, 1.913);
+    tl.fromTo("#du-p5", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)"}, 1.963);
+    tl.fromTo("#du-p6", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)"}, 2.013);
+    tl.fromTo("#du-p7", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)"}, 2.063);
+    tl.fromTo("#du-4", {scale: 1}, {scale: 1.18, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out"}, 1.713);
+    tl.fromTo("#du-lab", {y: 20, opacity: 0}, {y: 0, opacity: 1, duration: 0.35, ease: "power3.out"}, 2.438);
+    tl.fromTo("#du-37", {opacity: 0, scale: 0.7}, {opacity: 1, scale: 1, duration: 0.25, ease: "power3.out"}, 4.255);
+    tl.set("#du-num", {textContent: "0"}, 4.255);
+    tl.set("#du-num", {textContent: "4"}, 4.278);
+    tl.set("#du-num", {textContent: "8"}, 4.300);
+    tl.set("#du-num", {textContent: "11"}, 4.323);
+    tl.set("#du-num", {textContent: "15"}, 4.346);
+    tl.set("#du-num", {textContent: "18"}, 4.368);
+    tl.set("#du-num", {textContent: "20"}, 4.391);
+    tl.set("#du-num", {textContent: "23"}, 4.414);
+    tl.set("#du-num", {textContent: "25"}, 4.436);
+    tl.set("#du-num", {textContent: "27"}, 4.459);
+    tl.set("#du-num", {textContent: "28"}, 4.482);
+    tl.set("#du-num", {textContent: "30"}, 4.504);
+    tl.set("#du-num", {textContent: "31"}, 4.527);
+    tl.set("#du-num", {textContent: "32"}, 4.550);
+    tl.set("#du-num", {textContent: "33"}, 4.572);
+    tl.set("#du-num", {textContent: "34"}, 4.595);
+    tl.set("#du-num", {textContent: "35"}, 4.617);
+    tl.set("#du-num", {textContent: "35"}, 4.640);
+    tl.set("#du-num", {textContent: "36"}, 4.663);
+    tl.set("#du-num", {textContent: "36"}, 4.685);
+    tl.set("#du-num", {textContent: "37"}, 4.708);
+    tl.set("#du-num", {textContent: "37"}, 4.731);
+    tl.set("#du-num", {textContent: "37"}, 4.753);
+    tl.set("#du-num", {textContent: "37"}, 4.776);
+    tl.set("#du-num", {textContent: "37"}, 4.799);
+    tl.set("#du-num", {textContent: "37"}, 4.821);
+    tl.set("#du-num", {textContent: "37"}, 4.844);
+    tl.to("#du-37", {scale: 1.14, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.out"}, 4.844);
+    tl.to("#du-fl", {opacity: 0.3, duration: 0.04, yoyo: true, repeat: 1}, 4.844);
+    if (window.cameraShake) window.cameraShake(tl, "#du-shk", {profile: "handheld-normal-strong", intensity: 0.5, frequency: 5.0, duration: 0.8, at: 4.824, envelope: function (t) { return t >= 0.8 ? 0 : (t < 0.04 ? t / 0.04 : Math.exp(-(t - 0.04) * 5.147)); } });
+    tl.fromTo("#du-src", {opacity: 0}, {opacity: 1, duration: 0.3}, 4.944);
+    window.__timelines["duerme"] = tl;
+  </script>
+</template>

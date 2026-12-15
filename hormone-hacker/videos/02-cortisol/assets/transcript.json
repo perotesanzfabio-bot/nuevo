@@ -1,0 +1,692 @@
+[
+  {
+    "text": "¿Te",
+    "start": 0.04,
+    "end": 0.12,
+    "id": "w0"
+  },
+  {
+    "text": "despiertas",
+    "start": 0.13,
+    "end": 0.58,
+    "id": "w1"
+  },
+  {
+    "text": "a",
+    "start": 0.58,
+    "end": 0.62,
+    "id": "w2"
+  },
+  {
+    "text": "las",
+    "start": 0.62,
+    "end": 0.71,
+    "id": "w3"
+  },
+  {
+    "text": "tres",
+    "start": 0.77,
+    "end": 0.91,
+    "id": "w4"
+  },
+  {
+    "text": "de",
+    "start": 0.94,
+    "end": 1.03,
+    "id": "w5"
+  },
+  {
+    "text": "la",
+    "start": 1.03,
+    "end": 1.12,
+    "id": "w6"
+  },
+  {
+    "text": "mañana",
+    "start": 1.12,
+    "end": 1.46,
+    "id": "w7"
+  },
+  {
+    "text": "y",
+    "start": 1.46,
+    "end": 1.52,
+    "id": "w8"
+  },
+  {
+    "text": "ya",
+    "start": 1.53,
+    "end": 1.67,
+    "id": "w9"
+  },
+  {
+    "text": "no",
+    "start": 1.67,
+    "end": 1.8,
+    "id": "w10"
+  },
+  {
+    "text": "te",
+    "start": 1.84,
+    "end": 1.95,
+    "id": "w11"
+  },
+  {
+    "text": "duermes?",
+    "start": 1.95,
+    "end": 2.7,
+    "id": "w12"
+  },
+  {
+    "text": "Mira",
+    "start": 2.75,
+    "end": 3.18,
+    "id": "w13"
+  },
+  {
+    "text": "esto.",
+    "start": 3.18,
+    "end": 3.66,
+    "id": "w14"
+  },
+  {
+    "text": "Cinco",
+    "start": 3.71,
+    "end": 4.01,
+    "id": "w15"
+  },
+  {
+    "text": "señales",
+    "start": 4.01,
+    "end": 4.5,
+    "id": "w16"
+  },
+  {
+    "text": "de",
+    "start": 4.5,
+    "end": 4.64,
+    "id": "w17"
+  },
+  {
+    "text": "que",
+    "start": 4.64,
+    "end": 4.85,
+    "id": "w18"
+  },
+  {
+    "text": "tu",
+    "start": 4.85,
+    "end": 4.99,
+    "id": "w19"
+  },
+  {
+    "text": "cortisol",
+    "start": 4.99,
+    "end": 5.55,
+    "id": "w20"
+  },
+  {
+    "text": "va",
+    "start": 5.57,
+    "end": 5.7,
+    "id": "w21"
+  },
+  {
+    "text": "por",
+    "start": 5.7,
+    "end": 5.89,
+    "id": "w22"
+  },
+  {
+    "text": "las",
+    "start": 5.89,
+    "end": 5.92,
+    "id": "w23"
+  },
+  {
+    "text": "nubes.",
+    "start": 6.1,
+    "end": 6.54,
+    "id": "w24"
+  },
+  {
+    "text": "Una,",
+    "start": 6.59,
+    "end": 7.2,
+    "id": "w25"
+  },
+  {
+    "text": "te",
+    "start": 7.2,
+    "end": 7.25,
+    "id": "w26"
+  },
+  {
+    "text": "despiertas",
+    "start": 7.31,
+    "end": 7.86,
+    "id": "w27"
+  },
+  {
+    "text": "de",
+    "start": 7.86,
+    "end": 7.97,
+    "id": "w28"
+  },
+  {
+    "text": "madrugada",
+    "start": 7.97,
+    "end": 8.43,
+    "id": "w29"
+  },
+  {
+    "text": "con",
+    "start": 8.45,
+    "end": 8.61,
+    "id": "w30"
+  },
+  {
+    "text": "la",
+    "start": 8.61,
+    "end": 8.71,
+    "id": "w31"
+  },
+  {
+    "text": "cabeza",
+    "start": 8.71,
+    "end": 8.8,
+    "id": "w32"
+  },
+  {
+    "text": "a",
+    "start": 9.03,
+    "end": 9.1,
+    "id": "w33"
+  },
+  {
+    "text": "mil.",
+    "start": 9.23,
+    "end": 9.46,
+    "id": "w34"
+  },
+  {
+    "text": "Tu",
+    "start": 9.5,
+    "end": 9.61,
+    "id": "w35"
+  },
+  {
+    "text": "cuerpo",
+    "start": 9.61,
+    "end": 10.06,
+    "id": "w36"
+  },
+  {
+    "text": "sigue",
+    "start": 10.06,
+    "end": 10.44,
+    "id": "w37"
+  },
+  {
+    "text": "en",
+    "start": 10.44,
+    "end": 10.59,
+    "id": "w38"
+  },
+  {
+    "text": "alerta.",
+    "start": 10.59,
+    "end": 11.3,
+    "id": "w39"
+  },
+  {
+    "text": "Dos,",
+    "start": 11.35,
+    "end": 11.68,
+    "id": "w40"
+  },
+  {
+    "text": "por",
+    "start": 11.74,
+    "end": 11.94,
+    "id": "w41"
+  },
+  {
+    "text": "la",
+    "start": 11.94,
+    "end": 12.1,
+    "id": "w42"
+  },
+  {
+    "text": "mañana",
+    "start": 12.1,
+    "end": 12.58,
+    "id": "w43"
+  },
+  {
+    "text": "estás",
+    "start": 12.58,
+    "end": 12.98,
+    "id": "w44"
+  },
+  {
+    "text": "muerto",
+    "start": 12.98,
+    "end": 13.46,
+    "id": "w45"
+  },
+  {
+    "text": "y",
+    "start": 13.46,
+    "end": 13.53,
+    "id": "w46"
+  },
+  {
+    "text": "por",
+    "start": 13.53,
+    "end": 13.56,
+    "id": "w47"
+  },
+  {
+    "text": "la",
+    "start": 13.56,
+    "end": 13.99,
+    "id": "w48"
+  },
+  {
+    "text": "noche",
+    "start": 13.99,
+    "end": 14.34,
+    "id": "w49"
+  },
+  {
+    "text": "acelerado.",
+    "start": 14.34,
+    "end": 15.34,
+    "id": "w50"
+  },
+  {
+    "text": "Tres,",
+    "start": 15.39,
+    "end": 15.85,
+    "id": "w51"
+  },
+  {
+    "text": "el",
+    "start": 15.85,
+    "end": 16.02,
+    "id": "w52"
+  },
+  {
+    "text": "estrés",
+    "start": 16.02,
+    "end": 16.54,
+    "id": "w53"
+  },
+  {
+    "text": "te",
+    "start": 16.54,
+    "end": 16.71,
+    "id": "w54"
+  },
+  {
+    "text": "pide",
+    "start": 16.71,
+    "end": 17.05,
+    "id": "w55"
+  },
+  {
+    "text": "dulce.",
+    "start": 17.05,
+    "end": 17.6,
+    "id": "w56"
+  },
+  {
+    "text": "Cuatro,",
+    "start": 17.83,
+    "end": 18.34,
+    "id": "w57"
+  },
+  {
+    "text": "pillas",
+    "start": 18.34,
+    "end": 18.76,
+    "id": "w58"
+  },
+  {
+    "text": "todos",
+    "start": 18.76,
+    "end": 19.11,
+    "id": "w59"
+  },
+  {
+    "text": "los",
+    "start": 19.11,
+    "end": 19.31,
+    "id": "w60"
+  },
+  {
+    "text": "resfriados.",
+    "start": 19.31,
+    "end": 20.04,
+    "id": "w61"
+  },
+  {
+    "text": "Cinco,",
+    "start": 20.31,
+    "end": 21.1,
+    "id": "w62"
+  },
+  {
+    "text": "cero",
+    "start": 21.1,
+    "end": 21.58,
+    "id": "w63"
+  },
+  {
+    "text": "ganas.",
+    "start": 21.58,
+    "end": 22.51,
+    "id": "w64"
+  },
+  {
+    "text": "Mucho",
+    "start": 22.63,
+    "end": 22.88,
+    "id": "w65"
+  },
+  {
+    "text": "cortisol",
+    "start": 22.88,
+    "end": 23.35,
+    "id": "w66"
+  },
+  {
+    "text": "puede",
+    "start": 23.35,
+    "end": 23.66,
+    "id": "w67"
+  },
+  {
+    "text": "frenar",
+    "start": 23.66,
+    "end": 24.01,
+    "id": "w68"
+  },
+  {
+    "text": "tu",
+    "start": 24.02,
+    "end": 24.13,
+    "id": "w69"
+  },
+  {
+    "text": "testosterona.¿Cómo",
+    "start": 24.14,
+    "end": 25.39,
+    "id": "w70"
+  },
+  {
+    "text": "se",
+    "start": 25.39,
+    "end": 25.52,
+    "id": "w71"
+  },
+  {
+    "text": "baja?",
+    "start": 25.52,
+    "end": 26.02,
+    "id": "w72"
+  },
+  {
+    "text": "Duerme.",
+    "start": 26.07,
+    "end": 26.98,
+    "id": "w73"
+  },
+  {
+    "text": "Una",
+    "start": 27.02,
+    "end": 27.14,
+    "id": "w74"
+  },
+  {
+    "text": "sola",
+    "start": 27.14,
+    "end": 27.35,
+    "id": "w75"
+  },
+  {
+    "text": "noche",
+    "start": 27.35,
+    "end": 27.61,
+    "id": "w76"
+  },
+  {
+    "text": "de",
+    "start": 27.61,
+    "end": 27.69,
+    "id": "w77"
+  },
+  {
+    "text": "cuatro",
+    "start": 27.75,
+    "end": 28.02,
+    "id": "w78"
+  },
+  {
+    "text": "horas",
+    "start": 28.02,
+    "end": 28.28,
+    "id": "w79"
+  },
+  {
+    "text": "sube",
+    "start": 28.28,
+    "end": 28.47,
+    "id": "w80"
+  },
+  {
+    "text": "tu",
+    "start": 28.47,
+    "end": 28.56,
+    "id": "w81"
+  },
+  {
+    "text": "cortisol",
+    "start": 28.6,
+    "end": 29,
+    "id": "w82"
+  },
+  {
+    "text": "de",
+    "start": 29,
+    "end": 29.1,
+    "id": "w83"
+  },
+  {
+    "text": "la",
+    "start": 29.1,
+    "end": 29.19,
+    "id": "w84"
+  },
+  {
+    "text": "tarde",
+    "start": 29.19,
+    "end": 29.24,
+    "id": "w85"
+  },
+  {
+    "text": "siguiente",
+    "start": 29.59,
+    "end": 30.49,
+    "id": "w86"
+  },
+  {
+    "text": "un",
+    "start": 30.49,
+    "end": 30.69,
+    "id": "w87"
+  },
+  {
+    "text": "37%.",
+    "start": 30.69,
+    "end": 31.77,
+    "id": "w88"
+  },
+  {
+    "text": "20",
+    "start": 31.83,
+    "end": 32.15,
+    "id": "w89"
+  },
+  {
+    "text": "minutos",
+    "start": 32.15,
+    "end": 32.58,
+    "id": "w90"
+  },
+  {
+    "text": "en",
+    "start": 32.59,
+    "end": 32.69,
+    "id": "w91"
+  },
+  {
+    "text": "un",
+    "start": 32.72,
+    "end": 32.82,
+    "id": "w92"
+  },
+  {
+    "text": "parque,",
+    "start": 32.83,
+    "end": 33.3,
+    "id": "w93"
+  },
+  {
+    "text": "sin",
+    "start": 33.31,
+    "end": 33.49,
+    "id": "w94"
+  },
+  {
+    "text": "móvil,",
+    "start": 33.49,
+    "end": 33.91,
+    "id": "w95"
+  },
+  {
+    "text": "ya",
+    "start": 33.91,
+    "end": 34.01,
+    "id": "w96"
+  },
+  {
+    "text": "lo",
+    "start": 34.01,
+    "end": 34.04,
+    "id": "w97"
+  },
+  {
+    "text": "bajan.",
+    "start": 34.33,
+    "end": 34.74,
+    "id": "w98"
+  },
+  {
+    "text": "Yel",
+    "start": 34.79,
+    "end": 34.95,
+    "id": "w99"
+  },
+  {
+    "text": "café,",
+    "start": 34.95,
+    "end": 35.38,
+    "id": "w100"
+  },
+  {
+    "text": "solo",
+    "start": 35.38,
+    "end": 35.65,
+    "id": "w101"
+  },
+  {
+    "text": "por",
+    "start": 35.68,
+    "end": 35.88,
+    "id": "w102"
+  },
+  {
+    "text": "la",
+    "start": 35.89,
+    "end": 36.03,
+    "id": "w103"
+  },
+  {
+    "text": "mañana.¿Cuántas",
+    "start": 36.03,
+    "end": 37.12,
+    "id": "w104"
+  },
+  {
+    "text": "de",
+    "start": 37.18,
+    "end": 37.27,
+    "id": "w105"
+  },
+  {
+    "text": "las",
+    "start": 37.29,
+    "end": 37.44,
+    "id": "w106"
+  },
+  {
+    "text": "cinco",
+    "start": 37.44,
+    "end": 37.71,
+    "id": "w107"
+  },
+  {
+    "text": "tienes",
+    "start": 37.71,
+    "end": 38.04,
+    "id": "w108"
+  },
+  {
+    "text": "tú?",
+    "start": 38.04,
+    "end": 38.31,
+    "id": "w109"
+  },
+  {
+    "text": "Guárdalo",
+    "start": 38.38,
+    "end": 39.01,
+    "id": "w110"
+  },
+  {
+    "text": "para",
+    "start": 39.01,
+    "end": 39.35,
+    "id": "w111"
+  },
+  {
+    "text": "cuando",
+    "start": 39.35,
+    "end": 39.86,
+    "id": "w112"
+  },
+  {
+    "text": "lo",
+    "start": 39.86,
+    "end": 40.03,
+    "id": "w113"
+  },
+  {
+    "text": "necesites.",
+    "start": 40.03,
+    "end": 41.1,
+    "id": "w114"
+  }
+]

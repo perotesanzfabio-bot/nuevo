@@ -1,0 +1,6 @@
+.hyperframes/
+node_modules/
+__pycache__/
+miniatura.html
+prueba-escenas.html
+assets/voz-original.mp3

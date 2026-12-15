@@ -1,0 +1,24 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    
+#root { position: absolute; inset: 0; background: #0A0A0A; }
+.gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+#fo-noche { background: radial-gradient(ellipse 70% 45% at 50% 38%, #142033 0%, rgba(10,10,10,0) 70%); opacity: 1; }
+#fo-alarma { background: radial-gradient(ellipse 75% 48% at 50% 40%, #3D0F0D 0%, rgba(10,10,10,0) 72%); }
+#fo-calma { background: radial-gradient(ellipse 75% 48% at 50% 40%, #3A1E0C 0%, rgba(10,10,10,0) 72%); }
+
+  </style>
+  <div id="root" data-composition-id="fondo" data-width="1080" data-height="1920" data-duration="41.200">
+    <div class="gl" id="fo-noche"></div><div class="gl" id="fo-alarma"></div><div class="gl" id="fo-calma"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#fo-noche", {opacity: 0, duration: 0.4}, 3.590);
+    tl.to("#fo-alarma", {opacity: 1, duration: 0.4}, 3.590);
+    tl.to("#fo-alarma", {opacity: 0.6, duration: 0.2, yoyo: true, repeat: 3}, 5.678);
+    tl.to("#fo-alarma", {opacity: 0, duration: 0.6}, 24.986);
+    tl.to("#fo-calma", {opacity: 1, duration: 0.6}, 24.986);
+    window.__timelines["fondo"] = tl;
+  </script>
+</template>

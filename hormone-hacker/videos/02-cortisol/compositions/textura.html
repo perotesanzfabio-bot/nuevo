@@ -1,0 +1,27 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    
+#root { position: absolute; inset: 0; pointer-events: none; }
+#tx-grain { position: absolute; left: -540px; top: -960px; width: 2160px; height: 3840px; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px; opacity: .07; }
+#tx-vig { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+  background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%); }
+
+  </style>
+  <div id="root" data-composition-id="textura" data-width="1080" data-height="1920" data-duration="41.200">
+    <div id="tx-grain"></div><div id="tx-vig"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const grain = document.getElementById("tx-grain");
+    const gd = {}; let gt = 0;
+    Object.defineProperty(gd, "t", { get() { return gt; }, set(x) { gt = x;
+      const f = Math.floor(x * 12), h = Math.sin(f * 127.1) * 43758.5453, k = Math.sin(f * 311.7) * 24634.6345;
+      const dx = ((h - Math.floor(h)) - 0.5) * 400, dy = ((k - Math.floor(k)) - 0.5) * 400;
+      grain.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)"; } });
+    gd.t = 0;
+    tl.to(gd, { t: 41.2, duration: 41.2, ease: "none" }, 0);
+    window.__timelines["textura"] = tl;
+  </script>
+</template>
