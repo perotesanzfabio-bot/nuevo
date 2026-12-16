@@ -36,7 +36,7 @@ Lee esto al empezar. Resume lo decidido hasta ahora para no tener que preguntarl
 - **No** se instaló claude-mem (hooks, servidor, cuenta con prueba de pago, telemetría; y en la nube no persiste). Este archivo hace de memoria.
 
 ## Contenido: reglas
-- Investigación de X (Twitter) resumida en `hormone-hacker/investigacion/analisis-tweets.md`. Para empezar: **cortisol** (síntomas y cómo bajarlo) y **recetas con proteína**.
+- Investigación de X (Twitter) resumida en `hormone-hacker/investigacion/analisis-tweets.md`. Shorts en español que triunfan (vidIQ, dic 2026) e ideas propias en `investigacion/vidiq-shorts-que-triunfan-dic2026.md`. Para empezar: **cortisol** (síntomas y cómo bajarlo) y **recetas con proteína**.
 - Formatos que funcionan: "X señales de…", comparativas en pantalla partida, recetas paso a paso con cantidades, listas problema → solución.
 - **Nunca recomendar** fármacos o sustancias prohibidas o sin receta (meldonium, bromantane, modafinil, cerebrolysin, péptidos inyectables, TRT casera) ni carne o leche crudas. Si salen, como historia o para desmentir.
 - **Comprobar los datos en la fuente original** antes de usarlos; no copiar tweets tal cual, reescribir con voz propia.
