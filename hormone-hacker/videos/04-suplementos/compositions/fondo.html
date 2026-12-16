@@ -1,0 +1,29 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    
+#root { position: absolute; inset: 0; background: #0A0A0A; }
+.gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+#fo-frio { background: radial-gradient(ellipse 70% 45% at 50% 38%, #142033 0%, rgba(10,10,10,0) 70%); opacity: 1; }
+#fo-alarma { background: radial-gradient(ellipse 75% 48% at 50% 40%, #3D0F0D 0%, rgba(10,10,10,0) 72%); }
+#fo-oro { background: radial-gradient(ellipse 75% 48% at 50% 40%, #33280C 0%, rgba(10,10,10,0) 72%); }
+#fo-calma { background: radial-gradient(ellipse 75% 48% at 50% 40%, #3A1E0C 0%, rgba(10,10,10,0) 72%); }
+
+  </style>
+  <div id="root" data-composition-id="fondo" data-width="1080" data-height="1920" data-duration="44.530">
+    <div class="gl" id="fo-frio"></div><div class="gl" id="fo-alarma"></div><div class="gl" id="fo-oro"></div><div class="gl" id="fo-calma"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#fo-frio", {opacity: 0.5, duration: 0.4}, 2.132);
+    tl.to("#fo-frio", {opacity: 0, duration: 0.4}, 11.008);
+    tl.to("#fo-alarma", {opacity: 1, duration: 0.4}, 11.008);
+    tl.to("#fo-alarma", {opacity: 0, duration: 0.5}, 20.635);
+    tl.to("#fo-oro", {opacity: 1, duration: 0.5}, 20.635);
+    tl.to("#fo-alarma", {opacity: 1, duration: 0.15}, 31.075);
+    tl.to("#fo-alarma", {opacity: 0, duration: 0.5}, 35.353);
+    tl.to("#fo-oro", {opacity: 0, duration: 0.5}, 35.353);
+    tl.to("#fo-calma", {opacity: 1, duration: 0.5}, 35.353);
+    window.__timelines["fondo"] = tl;
+  </script>
+</template>

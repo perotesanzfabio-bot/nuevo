@@ -1,0 +1,87 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    
+#root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; }
+.card { position: absolute; left: 30px; top: 322px; width: 1020px; height: 800px; border-radius: 34px;
+  overflow: hidden; background: #0D0F13; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.shk, .cam, .kb, .ill { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; }
+.cam { transform-origin: 0 0; }
+.ill svg { display: block; width: 1020px; height: 800px; }
+.tshade { position: absolute; left: 0; top: 0; width: 1020px; height: 300px;
+  background: linear-gradient(180deg, rgba(4,5,7,.78) 0%, rgba(4,5,7,.45) 55%, rgba(4,5,7,0) 100%); }
+.rshade { position: absolute; right: 0; top: 0; width: 620px; height: 800px;
+  background: linear-gradient(90deg, rgba(4,5,7,0) 0%, rgba(4,5,7,.7) 30%, rgba(4,5,7,.82) 100%); }
+.badge { position: absolute; left: 90px; top: 44px; width: 118px; height: 118px; border-radius: 26px; display: flex;
+  align-items: center; justify-content: center; font-weight: 900; font-size: 92px; line-height: 1; color: #FFFFFF;
+  box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.badge.sig { background: #FF3B30; box-shadow: 0 0 46px rgba(255,59,48,.55), 0 10px 40px rgba(0,0,0,.5); }
+.badge.oro { background: #E9B949; color: #0A0A0A; box-shadow: 0 0 46px rgba(233,185,73,.5), 0 10px 40px rgba(0,0,0,.5); }
+.ttl { position: absolute; left: 236px; top: 44px; width: 680px; height: 118px; display: flex; flex-direction: column;
+  justify-content: center; }
+.ttl .l { display: block; font-weight: 900; font-size: 60px; line-height: 1.02; letter-spacing: -0.01em; text-transform: uppercase;
+  color: #F2F2F2; white-space: nowrap; text-shadow: 0 4px 22px rgba(0,0,0,.7); }
+.ttl .l.hi { color: #FF7A1A; }
+.flash { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; background: #FFFFFF; opacity: 0; }
+.frame { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; border-radius: 34px; box-sizing: border-box; }
+.frame.sig { border: 3px solid rgba(255,59,48,.55); box-shadow: inset 0 0 60px rgba(255,59,48,.16); }
+.frame.oro { border: 3px solid rgba(233,185,73,.6); box-shadow: inset 0 0 60px rgba(233,185,73,.14); }
+.frame.sol { border: 3px solid rgba(255,122,26,.7); box-shadow: inset 0 0 60px rgba(255,122,26,.16); }
+.frame.neu { border: 3px solid rgba(255,255,255,.12); }
+.stw { position: absolute; width: 440px; height: 240px; display: flex; align-items: center; justify-content: center; }
+.stamp { position: relative; padding: 4px 26px 10px; border: 10px solid currentColor; border-radius: 22px;
+  font-weight: 900; font-size: 104px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap;
+  text-align: center; background: rgba(8,8,10,.62); opacity: 0; }
+.stamp.r { color: #FF3B30; text-shadow: 0 0 30px rgba(255,59,48,.55); box-shadow: 0 0 50px rgba(255,59,48,.45), inset 0 0 30px rgba(255,59,48,.25); }
+.stamp.g { color: #E9B949; text-shadow: 0 0 30px rgba(233,185,73,.5); box-shadow: 0 0 50px rgba(233,185,73,.4), inset 0 0 30px rgba(233,185,73,.2); }
+.stamp.two { font-size: 60px; line-height: 1; padding: 10px 22px 14px; border-width: 8px; }
+.src { position: absolute; right: 44px; bottom: 30px; font-weight: 600; font-size: 22px; color: #8A9099; opacity: 0; }
+.small { font-weight: 800; font-size: 30px; letter-spacing: .08em; text-transform: uppercase; color: #C8CDD4; }
+
+#as-dose { position: absolute; left: 650px; top: 214px; padding: 8px 26px; border-radius: 40px; background: #F2F2F2; color: #0A0A0A;
+  font-weight: 900; font-size: 46px; text-transform: uppercase; white-space: nowrap; opacity: 0; }
+#as-trk { position: absolute; left: 760px; top: 350px; width: 150px; height: 300px; border-radius: 24px; background: rgba(255,255,255,.08);
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.12); overflow: hidden; opacity: 0; }
+#as-fil { position: absolute; left: 0; bottom: 0; width: 150px; height: 300px; border-radius: 24px; transform-origin: 50% 100%;
+  background: linear-gradient(0deg, #B8500D, #FF7A1A); }
+#as-ar { position: absolute; left: 630px; top: 420px; width: 110px; height: 110px; color: #FF3B30; opacity: 0; }
+#as-ar svg { width: 110px; height: 110px; display: block; filter: drop-shadow(0 0 14px rgba(255,59,48,.8)); }
+#as-lab { position: absolute; left: 680px; top: 670px; width: 310px; text-align: center; opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="aspartico" data-width="1080" data-height="1920" data-duration="5.171">
+    <div class="card" id="as"><div class="shk" id="as-shk"><div class="cam" id="as-cam"><div class="kb" id="as-kb"><div class="ill" id="as-i0"><svg viewBox="0 0 612 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="il-as-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1214"/><stop offset="1" stop-color="#0C0607"/></linearGradient><radialGradient id="il-as-vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient><radialGradient id="il-as-sun"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#FFC56B"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient><radialGradient id="il-as-blue"><stop offset="0" stop-color="#8FC1FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FC1FF" stop-opacity="0"/></radialGradient><radialGradient id="il-as-red"><stop offset="0" stop-color="#FF3B30" stop-opacity=".55"/><stop offset="1" stop-color="#FF3B30" stop-opacity="0"/></radialGradient><clipPath id="il-as-clip"><rect width="612" height="480"/></clipPath></defs><g clip-path="url(#il-as-clip)"><rect width="612" height="480" fill="url(#il-as-bg)"/><ellipse cx="200" cy="250" rx="230" ry="200" fill="url(#il-as-red)" opacity=".22"/><rect x="0" y="440" width="612" height="60" fill="#140C0C"/><rect x="20" y="360" width="190" height="16" rx="5" fill="#3A4049"/><rect x="34" y="376" width="12" height="64" fill="#2B313A"/><rect x="184" y="376" width="12" height="64" fill="#2B313A"/><g transform="translate(112,362) scale(1.12)"><g id="il-as-bote"><ellipse cx="0" cy="2" rx="52" ry="8" fill="#000" opacity=".35"/><rect x="-46" y="-150" width="92" height="150" rx="16" fill="#23272E"/><rect x="-46" y="-150" width="26" height="150" rx="12" fill="#2E333B"/><rect x="28" y="-140" width="8" height="128" rx="4" fill="#3A4049" opacity=".7"/><rect x="-33" y="-166" width="66" height="22" rx="5" fill="#23272E"/><rect x="-46" y="-114" width="92" height="80" fill="#7A4FD6"/><rect x="-46" y="-114" width="92" height="7" fill="#000" opacity=".18"/><path d="M-4 -104 l-8 14 h8 l-4 12 l14 -18 h-8 l4 -8 z" fill="#FFFFFF" opacity=".92"/><text data-layout-ignore="" x="0" y="-58" text-anchor="middle" font-family="HHMont" font-weight="900" font-size="9.8" fill="#FFFFFF">D-ASPÁRTICO</text><text data-layout-ignore="" x="0" y="-42" text-anchor="middle" font-family="HHMont" font-weight="700" font-size="7.5" fill="#FFFFFF" opacity=".8">60 CÁPSULAS</text><g id="il-as-bote-tapa"><rect x="-38" y="-196" width="76" height="32" rx="7" fill="#15171B"/><line x1="-30" y1="-191" x2="-30" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="-20" y1="-191" x2="-20" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="-10" y1="-191" x2="-10" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="0" y1="-191" x2="0" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="10" y1="-191" x2="10" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="20" y1="-191" x2="20" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="30" y1="-191" x2="30" y2="-169" stroke="#2B2F36" stroke-width="3"/></g></g></g><g id="il-as-h" transform="translate(300.0,298.0) rotate(0.0) scale(1.0)"><g transform="translate(-4.0,0.0) rotate(8.0)"><g id="il-as-h-legF-t" transform="rotate(0)"><path d="M0 0 L0 72" stroke="#15171A" stroke-width="31" stroke-linecap="round" fill="none"/><g transform="translate(0.0,72.0) rotate(0.0)"><g id="il-as-h-legF-s" transform="rotate(0)"><path d="M0 0 L0 70" stroke="#15171A" stroke-width="26" stroke-linecap="round" fill="none"/><g transform="translate(0,70)"><rect x="-10" y="-8" width="40" height="18" rx="8" fill="#EDEDED"/><rect x="-10" y="6" width="40" height="5" rx="2.5" fill="#BDBDBD"/></g></g></g></g></g><g transform="translate(0.0,0.0) rotate(-2.0)"><g id="il-as-h-torso" transform="rotate(0)"><g transform="translate(-8.0,-90.0) rotate(-6.0)"><g id="il-as-h-armF-u" transform="rotate(0)"><path d="M0 0 L0 58" stroke="#C2845E" stroke-width="19" stroke-linecap="round" fill="none"/><path d="M0 0 L0 24" stroke="#C85A14" stroke-width="26" stroke-linecap="round" fill="none"/><g transform="translate(0.0,58.0) rotate(-18.0)"><g id="il-as-h-armF-f" transform="rotate(0)"><path d="M0 0 L0 54" stroke="#C2845E" stroke-width="18" stroke-linecap="round" fill="none"/><circle cx="0" cy="54" r="10.5" fill="#C2845E"/></g></g></g></g><path d="M2 -102 L6 -124" stroke="#C2845E" stroke-width="17" stroke-linecap="round"/><rect x="-28" y="-110" width="56" height="116" rx="22" fill="#F27321"/><rect x="-28" y="-110" width="20" height="116" rx="12" fill="#C85A14" opacity=".75"/><path d="M14 -108 q10 8 -2 16" stroke="#C85A14" stroke-width="3" fill="none"/><path d="M2 -76 q14 6 24 -2" stroke="#C85A14" stroke-width="2.4" fill="none" opacity=".7"/><g transform="translate(8.0,-118.0) rotate(-4.0)"><g id="il-as-h-head" transform="rotate(0)"><ellipse cx="-9" cy="-33" rx="7" ry="10" fill="#C2845E"/><path d="M-6 -33 a3 4 0 0 1 0 0" /><ellipse cx="6" cy="-36" rx="30" ry="36" fill="#E2A57D"/><path d="M-20 -22 C-14 4, 22 6, 35 -14 L36 -30 C30 -6, 0 0, -20 -26 Z" fill="#C2845E" opacity=".35"/><path d="M-14 -24 C-8 2, 24 4, 36 -16 L35 -24 C26 -8, 2 -4, -14 -26 Z" fill="#2A211C" opacity=".28"/><path d="M-25 -42 C-30 -78, 10 -88, 36 -64 C40 -58, 39 -53, 37 -50 C30 -57, 20 -60, 6 -57 C-2 -55,-8 -49,-11 -40 L-13 -30 C-20 -32,-25 -37,-25 -42 Z" fill="#2A211C"/><path d="M6 -78 C20 -80, 32 -72, 36 -64" stroke="#4A3B32" stroke-width="3" fill="none"/><ellipse cx="16" cy="-40" rx="5.6" ry="4.2" fill="#FBF7F2"/><circle cx="17.4" cy="-40" r="2.7" fill="#231B16"/><circle cx="18.2" cy="-41.2" r=".9" fill="#FFFFFF"/><ellipse cx="31" cy="-40" rx="4.2" ry="4.2" fill="#FBF7F2"/><circle cx="32.4" cy="-40" r="2.2" fill="#231B16"/><circle cx="33.2" cy="-41.2" r=".9" fill="#FFFFFF"/><path d="M10 -51 q6 -4 12 -1 M27 -52 q5 -3 9 0" stroke="#2A211C" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M35 -39 Q43 -30 36 -26" stroke="#C2845E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M17 -19 Q25 -10 33 -18" stroke="#7A3B2C" stroke-width="3" fill="none" stroke-linecap="round"/></g></g></g></g><g transform="translate(4.0,0.0) rotate(-8.0)"><g id="il-as-h-legN-t" transform="rotate(0)"><path d="M0 0 L0 72" stroke="#1E2126" stroke-width="31" stroke-linecap="round" fill="none"/><g transform="translate(0.0,72.0) rotate(0.0)"><g id="il-as-h-legN-s" transform="rotate(0)"><path d="M0 0 L0 70" stroke="#1E2126" stroke-width="26" stroke-linecap="round" fill="none"/><g transform="translate(0,70)"><rect x="-10" y="-8" width="40" height="18" rx="8" fill="#EDEDED"/><rect x="-10" y="6" width="40" height="5" rx="2.5" fill="#BDBDBD"/></g></g></g></g></g><rect x="-27" y="-12" width="54" height="22" rx="10" fill="#1E2126"/><g transform="rotate(-2.0)"><g transform="translate(6.0,-90.0) rotate(-10.0)"><g id="il-as-h-armN-u" transform="rotate(0)"><path d="M0 0 L0 58" stroke="#E2A57D" stroke-width="19" stroke-linecap="round" fill="none"/><path d="M0 0 L0 24" stroke="#F27321" stroke-width="26" stroke-linecap="round" fill="none"/><g transform="translate(0.0,58.0) rotate(-120.0)"><g id="il-as-h-armN-f" transform="rotate(0)"><path d="M0 0 L0 54" stroke="#E2A57D" stroke-width="18" stroke-linecap="round" fill="none"/><circle cx="0" cy="54" r="10.5" fill="#E2A57D"/><g transform="translate(0,56)"><circle r="19" fill="#1E2024"/><circle r="19" fill="none" stroke="#3A3D42" stroke-width="3"/><circle r="7" fill="#4A4E55"/></g></g></g></g></g></g></g><rect width="612" height="480" fill="url(#il-as-vig)"/></g></svg></div></div></div></div><div class="tshade"></div>
+<div id="as-dose">6 g al día</div>
+<div id="as-trk"><div id="as-fil"></div></div>
+<div id="as-ar"><svg class="ico" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M60 12 V100 M24 66 L60 104 L96 66" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div id="as-lab" class="small">Testosterona</div>
+<div class="stw" style="left:10px;top:300px"><div class="stamp r" id="as-st">Peor</div></div><div class="src" id="as-src" data-layout-ignore>Melville et al., 2015</div><div class="badge sig" id="as-badge">2</div><div class="ttl" id="as-ttl"><span class="l" id="as-l0">D-aspártico</span></div><div class="flash" id="as-fl"></div><div class="frame sig"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#as-cam", {x: -51.0, y: -40.0, scale: 1.100}, 0.000);
+    tl.to("#as-cam", {x: 0.0, y: 0.0, scale: 1.000, duration: 0.60, ease: "expo.out"}, 0.000);
+    tl.fromTo("#as-fl", {opacity: 0.28}, {opacity: 0, duration: 0.22, ease: "power2.out"}, 0.000);
+    tl.fromTo("#as-badge", {scale: 0.2, rotation: -16, opacity: 0}, {scale: 1, rotation: 0, opacity: 1, duration: 0.45, ease: "back.out(2.2)"}, 0.040);
+    tl.fromTo("#as-l0", {y: 28, opacity: 0}, {y: 0, opacity: 1, duration: 0.4, ease: "power3.out"}, 0.120);
+    tl.to("#as-cam", {x: 0.0, y: -64.0, scale: 1.080, duration: 4.47, ease: "sine.inOut"}, 0.600);
+    tl.to("#il-as-h-armN-f", {attr: {transform: "rotate(-75)"}, duration: 0.32, ease: "sine.inOut", repeat: 11, yoyo: true}, 0.100);
+    tl.fromTo("#as-st", {opacity: 0, scale: 2.7, rotation: -18}, {opacity: 1, scale: 1, rotation: -9, duration: 0.2, ease: "power4.in"}, 1.056);
+    tl.to("#as-fl", {opacity: 0.26, duration: 0.04, yoyo: true, repeat: 1}, 1.256);
+    if (window.cameraShake) window.cameraShake(tl, "#as-shk", {profile: "handheld-normal-strong", intensity: 0.5, frequency: 5.5, duration: 0.6, at: 1.236, envelope: function (t) { return t >= 0.6 ? 0 : (t < 0.04 ? t / 0.04 : Math.exp(-(t - 0.04) * 6.986)); } });
+    tl.to("#as-st", {scale: 1.05, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out"}, 1.276);
+    tl.fromTo("#as-dose", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)"}, 2.244);
+    tl.set("#as-fil", {scaleY: 0.86}, 0.000);
+    tl.fromTo("#as-trk", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}, 2.494);
+    tl.fromTo("#as-lab", {opacity: 0}, {opacity: 1, duration: 0.3}, 2.544);
+    tl.to("#as-fil", {scaleY: 0.5, background: "linear-gradient(0deg, #8E1A14, #FF3B30)", duration: 0.5, ease: "power3.in"}, 4.038);
+    tl.fromTo("#as-ar", {opacity: 0, y: -50}, {opacity: 1, y: 0, duration: 0.3, ease: "power3.out"}, 4.238);
+    tl.to("#as-ar", {y: 16, duration: 0.22, yoyo: true, repeat: 1, ease: "sine.inOut"}, 4.588);
+    tl.to("#il-as-h-armN-f", {attr: {transform: "rotate(-110)"}, duration: 0.30, ease: "power2.in"}, 4.288);
+    tl.to("#il-as-h-head", {attr: {transform: "rotate(14)"}, duration: 0.40, ease: "power2.out"}, 4.238);
+    tl.to("#il-as-h-torso", {attr: {transform: "rotate(6)"}, duration: 0.40, ease: "power2.out"}, 4.238);
+    if (window.cameraShake) window.cameraShake(tl, "#as-shk", {profile: "handheld-normal-strong", intensity: 0.35, frequency: 5, duration: 0.5, at: 4.518, envelope: function (t) { return t >= 0.5 ? 0 : (t < 0.04 ? t / 0.04 : Math.exp(-(t - 0.04) * 8.504)); } });
+    tl.fromTo("#as-src", {opacity: 0}, {opacity: 1, duration: 0.3}, 4.438);
+    window.__timelines["aspartico"] = tl;
+  </script>
+</template>

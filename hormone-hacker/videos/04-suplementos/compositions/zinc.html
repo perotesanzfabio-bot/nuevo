@@ -1,0 +1,82 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    
+#root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; }
+.card { position: absolute; left: 30px; top: 322px; width: 1020px; height: 800px; border-radius: 34px;
+  overflow: hidden; background: #0D0F13; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.shk, .cam, .kb, .ill { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; }
+.cam { transform-origin: 0 0; }
+.ill svg { display: block; width: 1020px; height: 800px; }
+.tshade { position: absolute; left: 0; top: 0; width: 1020px; height: 300px;
+  background: linear-gradient(180deg, rgba(4,5,7,.78) 0%, rgba(4,5,7,.45) 55%, rgba(4,5,7,0) 100%); }
+.rshade { position: absolute; right: 0; top: 0; width: 620px; height: 800px;
+  background: linear-gradient(90deg, rgba(4,5,7,0) 0%, rgba(4,5,7,.7) 30%, rgba(4,5,7,.82) 100%); }
+.badge { position: absolute; left: 90px; top: 44px; width: 118px; height: 118px; border-radius: 26px; display: flex;
+  align-items: center; justify-content: center; font-weight: 900; font-size: 92px; line-height: 1; color: #FFFFFF;
+  box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.badge.sig { background: #FF3B30; box-shadow: 0 0 46px rgba(255,59,48,.55), 0 10px 40px rgba(0,0,0,.5); }
+.badge.oro { background: #E9B949; color: #0A0A0A; box-shadow: 0 0 46px rgba(233,185,73,.5), 0 10px 40px rgba(0,0,0,.5); }
+.ttl { position: absolute; left: 236px; top: 44px; width: 680px; height: 118px; display: flex; flex-direction: column;
+  justify-content: center; }
+.ttl .l { display: block; font-weight: 900; font-size: 60px; line-height: 1.02; letter-spacing: -0.01em; text-transform: uppercase;
+  color: #F2F2F2; white-space: nowrap; text-shadow: 0 4px 22px rgba(0,0,0,.7); }
+.ttl .l.hi { color: #FF7A1A; }
+.flash { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; background: #FFFFFF; opacity: 0; }
+.frame { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; border-radius: 34px; box-sizing: border-box; }
+.frame.sig { border: 3px solid rgba(255,59,48,.55); box-shadow: inset 0 0 60px rgba(255,59,48,.16); }
+.frame.oro { border: 3px solid rgba(233,185,73,.6); box-shadow: inset 0 0 60px rgba(233,185,73,.14); }
+.frame.sol { border: 3px solid rgba(255,122,26,.7); box-shadow: inset 0 0 60px rgba(255,122,26,.16); }
+.frame.neu { border: 3px solid rgba(255,255,255,.12); }
+.stw { position: absolute; width: 440px; height: 240px; display: flex; align-items: center; justify-content: center; }
+.stamp { position: relative; padding: 4px 26px 10px; border: 10px solid currentColor; border-radius: 22px;
+  font-weight: 900; font-size: 104px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap;
+  text-align: center; background: rgba(8,8,10,.62); opacity: 0; }
+.stamp.r { color: #FF3B30; text-shadow: 0 0 30px rgba(255,59,48,.55); box-shadow: 0 0 50px rgba(255,59,48,.45), inset 0 0 30px rgba(255,59,48,.25); }
+.stamp.g { color: #E9B949; text-shadow: 0 0 30px rgba(233,185,73,.5); box-shadow: 0 0 50px rgba(233,185,73,.4), inset 0 0 30px rgba(233,185,73,.2); }
+.stamp.two { font-size: 60px; line-height: 1; padding: 10px 22px 14px; border-width: 8px; }
+.src { position: absolute; right: 44px; bottom: 30px; font-weight: 600; font-size: 22px; color: #8A9099; opacity: 0; }
+.small { font-weight: 800; font-size: 30px; letter-spacing: .08em; text-transform: uppercase; color: #C8CDD4; }
+
+.zr { position: absolute; left: 490px; width: 500px; height: 190px; opacity: 0; }
+#zn-a { top: 210px; } #zn-b { top: 440px; }
+.zl { display: block; font-weight: 900; font-size: 44px; line-height: 1.1; text-transform: uppercase; color: #F2F2F2; white-space: nowrap; }
+.zres { display: flex; align-items: center; gap: 14px; margin-top: 10px; opacity: 0; }
+.zres svg { width: 80px; height: 80px; display: block; flex: none; }
+.zres b { font-weight: 900; font-size: 72px; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+.zres.up { color: #FF7A1A; } .zres.up svg { filter: drop-shadow(0 0 14px rgba(255,122,26,.7)); }
+.zres.eq { color: #B8BEC7; }
+.zres.eq b { font-size: 50px; }
+
+  </style>
+  <div id="root" data-composition-id="zinc" data-width="1080" data-height="1920" data-duration="6.855">
+    <div class="card" id="zn"><div class="shk" id="zn-shk"><div class="cam" id="zn-cam"><div class="kb" id="zn-kb"><div class="ill" id="zn-i0"><svg viewBox="0 0 612 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="il-zn-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2027"/><stop offset="1" stop-color="#0B0D11"/></linearGradient><radialGradient id="il-zn-vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient><radialGradient id="il-zn-sun"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#FFC56B"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient><radialGradient id="il-zn-blue"><stop offset="0" stop-color="#8FC1FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FC1FF" stop-opacity="0"/></radialGradient><radialGradient id="il-zn-red"><stop offset="0" stop-color="#FF3B30" stop-opacity=".55"/><stop offset="1" stop-color="#FF3B30" stop-opacity="0"/></radialGradient><clipPath id="il-zn-clip"><rect width="612" height="480"/></clipPath></defs><g clip-path="url(#il-zn-clip)"><rect width="612" height="480" fill="url(#il-zn-bg)"/><ellipse cx="160" cy="260" rx="220" ry="190" fill="url(#il-zn-sun)" opacity=".14"/><rect x="0" y="420" width="612" height="60" fill="#2A2F36"/><rect x="0" y="412" width="612" height="12" rx="3" fill="#3A4049"/><g transform="translate(92,424) scale(1.12)"><g id="il-zn-b1"><ellipse cx="0" cy="2" rx="52" ry="8" fill="#000" opacity=".35"/><rect x="-46" y="-150" width="92" height="150" rx="16" fill="#23272E"/><rect x="-46" y="-150" width="26" height="150" rx="12" fill="#2E333B"/><rect x="28" y="-140" width="8" height="128" rx="4" fill="#3A4049" opacity=".7"/><rect x="-33" y="-166" width="66" height="22" rx="5" fill="#23272E"/><rect x="-46" y="-114" width="92" height="80" fill="#4F86C6"/><rect x="-46" y="-114" width="92" height="7" fill="#000" opacity=".18"/><path d="M-4 -104 l-8 14 h8 l-4 12 l14 -18 h-8 l4 -8 z" fill="#FFFFFF" opacity=".92"/><text data-layout-ignore="" x="0" y="-58" text-anchor="middle" font-family="HHMont" font-weight="900" font-size="21.0" fill="#FFFFFF">ZINC</text><text data-layout-ignore="" x="0" y="-42" text-anchor="middle" font-family="HHMont" font-weight="700" font-size="7.5" fill="#FFFFFF" opacity=".8">60 CÁPSULAS</text><g id="il-zn-b1-tapa"><rect x="-38" y="-196" width="76" height="32" rx="7" fill="#15171B"/><line x1="-30" y1="-191" x2="-30" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="-20" y1="-191" x2="-20" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="-10" y1="-191" x2="-10" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="0" y1="-191" x2="0" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="10" y1="-191" x2="10" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="20" y1="-191" x2="20" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="30" y1="-191" x2="30" y2="-169" stroke="#2B2F36" stroke-width="3"/></g></g></g><g transform="translate(208,424) scale(1.12)"><g id="il-zn-b2"><ellipse cx="0" cy="2" rx="52" ry="8" fill="#000" opacity=".35"/><rect x="-46" y="-150" width="92" height="150" rx="16" fill="#23272E"/><rect x="-46" y="-150" width="26" height="150" rx="12" fill="#2E333B"/><rect x="28" y="-140" width="8" height="128" rx="4" fill="#3A4049" opacity=".7"/><rect x="-33" y="-166" width="66" height="22" rx="5" fill="#23272E"/><rect x="-46" y="-114" width="92" height="80" fill="#E9B949"/><rect x="-46" y="-114" width="92" height="7" fill="#000" opacity=".18"/><path d="M-4 -104 l-8 14 h8 l-4 12 l14 -18 h-8 l4 -8 z" fill="#FFFFFF" opacity=".92"/><text data-layout-ignore="" x="0" y="-58" text-anchor="middle" font-family="HHMont" font-weight="900" font-size="18.0" fill="#FFFFFF">VIT. D</text><text data-layout-ignore="" x="0" y="-42" text-anchor="middle" font-family="HHMont" font-weight="700" font-size="7.5" fill="#FFFFFF" opacity=".8">60 CÁPSULAS</text><g id="il-zn-b2-tapa"><rect x="-38" y="-196" width="76" height="32" rx="7" fill="#15171B"/><line x1="-30" y1="-191" x2="-30" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="-20" y1="-191" x2="-20" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="-10" y1="-191" x2="-10" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="0" y1="-191" x2="0" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="10" y1="-191" x2="10" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="20" y1="-191" x2="20" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="30" y1="-191" x2="30" y2="-169" stroke="#2B2F36" stroke-width="3"/></g></g></g><rect width="612" height="480" fill="url(#il-zn-vig)"/></g></svg></div></div></div></div><div class="tshade"></div><div class="rshade"></div>
+<div class="zr" id="zn-a"><div class="zl">Si te falta</div>
+  <div class="zres up" id="zn-ra"><svg class="ico" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M60 108 V20 M24 56 L60 16 L96 56" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Sube</b></div></div>
+<div class="zr" id="zn-b"><div class="zl">Si no te falta</div>
+  <div class="zres eq" id="zn-rb"><svg class="ico" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M22 44 H98 M22 78 H98" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/></svg><b>Sin pruebas</b></div></div>
+<div class="stw" style="left:30px;top:400px"><div class="stamp g two" id="zn-st">Solo si<br>te falta</div></div><div class="src" id="zn-src" data-layout-ignore>Prasad et al., 1996 · Pilz et al., 2011</div><div class="badge oro" id="zn-badge">3</div><div class="ttl" id="zn-ttl"><span class="l" id="zn-l0">Zinc y</span><span class="l" id="zn-l1">vitamina D</span></div><div class="flash" id="zn-fl"></div><div class="frame oro"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#zn-cam", {x: -51.0, y: -40.0, scale: 1.100}, 0.000);
+    tl.to("#zn-cam", {x: 0.0, y: 0.0, scale: 1.000, duration: 0.60, ease: "expo.out"}, 0.000);
+    tl.fromTo("#zn-fl", {opacity: 0.28}, {opacity: 0, duration: 0.22, ease: "power2.out"}, 0.000);
+    tl.fromTo("#zn-badge", {scale: 0.2, rotation: -16, opacity: 0}, {scale: 1, rotation: 0, opacity: 1, duration: 0.45, ease: "back.out(2.2)"}, 0.040);
+    tl.fromTo("#zn-l0", {y: 28, opacity: 0}, {y: 0, opacity: 1, duration: 0.4, ease: "power3.out"}, 0.120);
+    tl.fromTo("#zn-l1", {y: 28, opacity: 0}, {y: 0, opacity: 1, duration: 0.4, ease: "power3.out"}, 0.190);
+    tl.to("#zn-cam", {x: 0.0, y: -56.0, scale: 1.070, duration: 6.16, ease: "sine.inOut"}, 0.600);
+    tl.fromTo("#zn-a", {opacity: 0, x: 40}, {opacity: 1, x: 0, duration: 0.35, ease: "power3.out"}, 2.053);
+    tl.fromTo("#zn-ra", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 2.365);
+    tl.to("#zn-ra svg", {y: -12, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut"}, 2.715);
+    tl.fromTo("#zn-st", {opacity: 0, scale: 2.7, rotation: -17}, {opacity: 1, scale: 1, rotation: -8, duration: 0.2, ease: "power4.in"}, 3.418);
+    tl.to("#zn-fl", {opacity: 0.26, duration: 0.04, yoyo: true, repeat: 1}, 3.618);
+    if (window.cameraShake) window.cameraShake(tl, "#zn-shk", {profile: "handheld-normal-strong", intensity: 0.5, frequency: 5.5, duration: 0.6, at: 3.598, envelope: function (t) { return t >= 0.6 ? 0 : (t < 0.04 ? t / 0.04 : Math.exp(-(t - 0.04) * 6.986)); } });
+    tl.to("#zn-st", {scale: 1.05, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out"}, 3.638);
+    tl.to("#zn-a", {opacity: 0.45, duration: 0.3}, 4.304);
+    tl.fromTo("#zn-b", {opacity: 0, x: 40}, {opacity: 1, x: 0, duration: 0.35, ease: "power3.out"}, 4.304);
+    tl.fromTo("#zn-rb", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)"}, 5.251);
+    tl.fromTo("#zn-src", {opacity: 0}, {opacity: 1, duration: 0.3}, 5.351);
+    window.__timelines["zinc"] = tl;
+  </script>
+</template>

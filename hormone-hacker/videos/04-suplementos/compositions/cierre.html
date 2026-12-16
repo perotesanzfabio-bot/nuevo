@@ -1,0 +1,99 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    
+#root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; }
+.card { position: absolute; left: 30px; top: 322px; width: 1020px; height: 800px; border-radius: 34px;
+  overflow: hidden; background: #0D0F13; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.shk, .cam, .kb, .ill { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; }
+.cam { transform-origin: 0 0; }
+.ill svg { display: block; width: 1020px; height: 800px; }
+.tshade { position: absolute; left: 0; top: 0; width: 1020px; height: 300px;
+  background: linear-gradient(180deg, rgba(4,5,7,.78) 0%, rgba(4,5,7,.45) 55%, rgba(4,5,7,0) 100%); }
+.rshade { position: absolute; right: 0; top: 0; width: 620px; height: 800px;
+  background: linear-gradient(90deg, rgba(4,5,7,0) 0%, rgba(4,5,7,.7) 30%, rgba(4,5,7,.82) 100%); }
+.badge { position: absolute; left: 90px; top: 44px; width: 118px; height: 118px; border-radius: 26px; display: flex;
+  align-items: center; justify-content: center; font-weight: 900; font-size: 92px; line-height: 1; color: #FFFFFF;
+  box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.badge.sig { background: #FF3B30; box-shadow: 0 0 46px rgba(255,59,48,.55), 0 10px 40px rgba(0,0,0,.5); }
+.badge.oro { background: #E9B949; color: #0A0A0A; box-shadow: 0 0 46px rgba(233,185,73,.5), 0 10px 40px rgba(0,0,0,.5); }
+.ttl { position: absolute; left: 236px; top: 44px; width: 680px; height: 118px; display: flex; flex-direction: column;
+  justify-content: center; }
+.ttl .l { display: block; font-weight: 900; font-size: 60px; line-height: 1.02; letter-spacing: -0.01em; text-transform: uppercase;
+  color: #F2F2F2; white-space: nowrap; text-shadow: 0 4px 22px rgba(0,0,0,.7); }
+.ttl .l.hi { color: #FF7A1A; }
+.flash { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; background: #FFFFFF; opacity: 0; }
+.frame { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; border-radius: 34px; box-sizing: border-box; }
+.frame.sig { border: 3px solid rgba(255,59,48,.55); box-shadow: inset 0 0 60px rgba(255,59,48,.16); }
+.frame.oro { border: 3px solid rgba(233,185,73,.6); box-shadow: inset 0 0 60px rgba(233,185,73,.14); }
+.frame.sol { border: 3px solid rgba(255,122,26,.7); box-shadow: inset 0 0 60px rgba(255,122,26,.16); }
+.frame.neu { border: 3px solid rgba(255,255,255,.12); }
+.stw { position: absolute; width: 440px; height: 240px; display: flex; align-items: center; justify-content: center; }
+.stamp { position: relative; padding: 4px 26px 10px; border: 10px solid currentColor; border-radius: 22px;
+  font-weight: 900; font-size: 104px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap;
+  text-align: center; background: rgba(8,8,10,.62); opacity: 0; }
+.stamp.r { color: #FF3B30; text-shadow: 0 0 30px rgba(255,59,48,.55); box-shadow: 0 0 50px rgba(255,59,48,.45), inset 0 0 30px rgba(255,59,48,.25); }
+.stamp.g { color: #E9B949; text-shadow: 0 0 30px rgba(233,185,73,.5); box-shadow: 0 0 50px rgba(233,185,73,.4), inset 0 0 30px rgba(233,185,73,.2); }
+.stamp.two { font-size: 60px; line-height: 1; padding: 10px 22px 14px; border-width: 8px; }
+.src { position: absolute; right: 44px; bottom: 30px; font-weight: 600; font-size: 22px; color: #8A9099; opacity: 0; }
+.small { font-weight: 800; font-size: 30px; letter-spacing: .08em; text-transform: uppercase; color: #C8CDD4; }
+
+#ci-t { position: absolute; left: 0; top: 46px; width: 1020px; text-align: center; font-weight: 900; font-size: 70px; line-height: 1.02;
+  text-transform: uppercase; color: #F2F2F2; }
+#ci-t span { display: block; }
+#ci-t2 { color: #FF7A1A; }
+#ci-bb, #ci-bf { position: absolute; left: 370px; top: 460px; width: 280px; height: 310px; }
+.pp { width: 280px; height: 310px; display: block; }
+#ci-bt { position: absolute; left: 430px; top: 210px; width: 160px; height: 311px; }
+.bt { width: 160px; height: 311px; display: block; }
+#ci-save { position: absolute; left: 0; top: 40px; width: 1020px; height: 110px; display: flex; justify-content: center; opacity: 0; }
+.pill { display: flex; align-items: center; gap: 20px; background: #FF7A1A; color: #0A0A0A; border-radius: 56px; padding: 0 54px;
+  height: 110px; box-shadow: 0 0 60px rgba(255,122,26,.6); }
+.pill span { font-weight: 900; font-size: 64px; letter-spacing: .04em; text-transform: uppercase; }
+.bk { width: 58px; height: 58px; display: block; color: #0A0A0A; }
+#ci-ch { position: absolute; left: 70px; top: 190px; width: 840px; }
+.cr { height: 94px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
+  border-bottom: 2px solid rgba(255,255,255,.08); opacity: 0; }
+.cr:last-child { border-bottom: 0; }
+.cn { font-weight: 800; font-size: 40px; color: #F2F2F2; white-space: nowrap; }
+.cv { display: inline-block; padding: 2px 16px 6px; border: 5px solid currentColor; border-radius: 12px; font-weight: 900; font-size: 30px;
+  text-transform: uppercase; white-space: nowrap; transform: rotate(-3deg); }
+.cv.r { color: #FF3B30; } .cv.g { color: #E9B949; } .cv.v { color: #2FB36B; }
+#ci-r4 .cn { color: #FF7A1A; }
+#ci-follow { position: absolute; left: 0; top: 690px; width: 1020px; text-align: center; font-weight: 800; font-size: 31px;
+  white-space: nowrap; text-transform: uppercase; color: #E3D3C4; opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920" data-duration="4.647">
+    <div class="card" id="ci"><div class="shk" id="ci-shk"><div class="cam" id="ci-cam"><div class="kb" id="ci-kb"></div></div></div>
+<div id="ci-t"><span id="ci-t1">Eso no viene</span><span id="ci-t2">en ningún bote</span></div>
+<div id="ci-bb"><svg class="pp" viewBox="0 0 280 310" xmlns="http://www.w3.org/2000/svg"><ellipse cx="140" cy="26" rx="128" ry="22" fill="#0B0D10"/><ellipse cx="140" cy="26" rx="128" ry="22" fill="none" stroke="#5A616B" stroke-width="8"/></svg></div>
+<div id="ci-bt"><svg class="bt" viewBox="-54 -202 108 210" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,0) scale(1)"><g><ellipse cx="0" cy="2" rx="52" ry="8" fill="#000" opacity=".35"/><rect x="-46" y="-150" width="92" height="150" rx="16" fill="#23272E"/><rect x="-46" y="-150" width="26" height="150" rx="12" fill="#2E333B"/><rect x="28" y="-140" width="8" height="128" rx="4" fill="#3A4049" opacity=".7"/><rect x="-33" y="-166" width="66" height="22" rx="5" fill="#23272E"/><rect x="-46" y="-114" width="92" height="80" fill="#FF3B30"/><rect x="-46" y="-114" width="92" height="7" fill="#000" opacity=".18"/><path d="M-4 -104 l-8 14 h8 l-4 12 l14 -18 h-8 l4 -8 z" fill="#FFFFFF" opacity=".92"/><text data-layout-ignore="" x="0" y="-58" text-anchor="middle" font-family="HHMont" font-weight="900" font-size="12.0" fill="#FFFFFF">TESTO MAX</text><text data-layout-ignore="" x="0" y="-42" text-anchor="middle" font-family="HHMont" font-weight="700" font-size="7.5" fill="#FFFFFF" opacity=".8">60 CÁPSULAS</text><g><rect x="-38" y="-196" width="76" height="32" rx="7" fill="#15171B"/><line x1="-30" y1="-191" x2="-30" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="-20" y1="-191" x2="-20" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="-10" y1="-191" x2="-10" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="0" y1="-191" x2="0" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="10" y1="-191" x2="10" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="20" y1="-191" x2="20" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="30" y1="-191" x2="30" y2="-169" stroke="#2B2F36" stroke-width="3"/></g></g></g></svg></div>
+<div id="ci-bf"><svg class="pp" viewBox="0 0 280 310" xmlns="http://www.w3.org/2000/svg"><path d="M12 26 A128 22 0 0 0 268 26 L246 300 H34 Z" fill="#3A4049"/><path d="M70 60 L74 270" stroke="#2B3038" stroke-width="12" stroke-linecap="round"/><path d="M117 60 L118 270" stroke="#2B3038" stroke-width="12" stroke-linecap="round"/><path d="M164 60 L162 270" stroke="#2B3038" stroke-width="12" stroke-linecap="round"/><path d="M211 60 L206 270" stroke="#2B3038" stroke-width="12" stroke-linecap="round"/><path d="M12 26 A128 22 0 0 0 268 26" fill="none" stroke="#5A616B" stroke-width="8"/></svg></div>
+<div id="ci-save"><div class="pill"><svg class="bk" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M30 12 H90 a6 6 0 0 1 6 6 V108 L60 84 L24 108 V18 a6 6 0 0 1 6 -6 Z" fill="currentColor"/></svg><span>Guárdalo</span></div></div>
+<div id="ci-ch"><div class="cr" id="ci-r0"><span class="cn">Tribulus</span><span class="cv r">Humo</span></div><div class="cr" id="ci-r1"><span class="cn">D-aspártico</span><span class="cv r">Peor</span></div><div class="cr" id="ci-r2"><span class="cn">Zinc y vit. D</span><span class="cv g">Si te falta</span></div><div class="cr" id="ci-r3"><span class="cn">Ashwagandha</span><span class="cv g">Con dudas</span></div><div class="cr" id="ci-r4"><span class="cn">Dormir y perder grasa</span><span class="cv v">Sí la sube</span></div></div>
+<div id="ci-follow">Sígueme para hackear tus hormonas</div>
+<div class="flash" id="ci-fl"></div><div class="frame sol"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ci", {opacity: 0, scale: 0.96}, {opacity: 1, scale: 1, duration: 0.3, ease: "power3.out"}, 0.000);
+    tl.fromTo("#ci-t1", {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: 0.3, ease: "power3.out"}, 0.050);
+    tl.fromTo("#ci-t2", {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: 0.3, ease: "power3.out"}, 0.483);
+    tl.fromTo("#ci-bt", {y: -60, opacity: 0}, {y: 0, opacity: 1, duration: 0.3, ease: "power3.out"}, 0.100);
+    tl.to("#ci-bt", {y: 440, rotation: 22, duration: 0.42, ease: "power2.in"}, 0.583);
+    tl.to("#ci-bt", {opacity: 0, duration: 0.1}, 1.003);
+    tl.fromTo("#ci-bf", {scaleY: 1}, {scaleY: 0.94, transformOrigin: "50% 100%", duration: 0.08, yoyo: true, repeat: 1}, 0.963);
+    tl.to("#ci-bf", {scaleY: 0.95, transformOrigin: "50% 100%", duration: 0.07, yoyo: true, repeat: 7}, 1.183);
+    tl.to("#ci-t, #ci-bb, #ci-bf", {opacity: 0, duration: 0.2, ease: "power2.in"}, 1.483);
+    tl.fromTo("#ci-save", {scale: 0.4, opacity: 0}, {scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.2)"}, 1.683);
+    tl.to("#ci-save", {scale: 1.06, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut"}, 2.583);
+    tl.fromTo("#ci-r0", {opacity: 0, x: -40}, {opacity: 1, x: 0, duration: 0.3, ease: "power3.out"}, 1.833);
+    tl.fromTo("#ci-r1", {opacity: 0, x: -40}, {opacity: 1, x: 0, duration: 0.3, ease: "power3.out"}, 1.923);
+    tl.fromTo("#ci-r2", {opacity: 0, x: -40}, {opacity: 1, x: 0, duration: 0.3, ease: "power3.out"}, 2.013);
+    tl.fromTo("#ci-r3", {opacity: 0, x: -40}, {opacity: 1, x: 0, duration: 0.3, ease: "power3.out"}, 2.103);
+    tl.fromTo("#ci-r4", {opacity: 0, x: -40}, {opacity: 1, x: 0, duration: 0.3, ease: "power3.out"}, 2.193);
+    tl.fromTo("#ci-follow", {y: 16, opacity: 0}, {y: 0, opacity: 1, duration: 0.4, ease: "power3.out"}, 2.383);
+    window.__timelines["cierre"] = tl;
+  </script>
+</template>

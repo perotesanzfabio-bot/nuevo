@@ -1,0 +1,90 @@
+<template>
+  <style>
+    @font-face { font-family: "HHMont"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; }
+    
+#root { position: absolute; inset: 0; font-family: "HHMont", sans-serif; }
+.card { position: absolute; left: 30px; top: 322px; width: 1020px; height: 800px; border-radius: 34px;
+  overflow: hidden; background: #0D0F13; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.shk, .cam, .kb, .ill { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; }
+.cam { transform-origin: 0 0; }
+.ill svg { display: block; width: 1020px; height: 800px; }
+.tshade { position: absolute; left: 0; top: 0; width: 1020px; height: 300px;
+  background: linear-gradient(180deg, rgba(4,5,7,.78) 0%, rgba(4,5,7,.45) 55%, rgba(4,5,7,0) 100%); }
+.rshade { position: absolute; right: 0; top: 0; width: 620px; height: 800px;
+  background: linear-gradient(90deg, rgba(4,5,7,0) 0%, rgba(4,5,7,.7) 30%, rgba(4,5,7,.82) 100%); }
+.badge { position: absolute; left: 90px; top: 44px; width: 118px; height: 118px; border-radius: 26px; display: flex;
+  align-items: center; justify-content: center; font-weight: 900; font-size: 92px; line-height: 1; color: #FFFFFF;
+  box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.badge.sig { background: #FF3B30; box-shadow: 0 0 46px rgba(255,59,48,.55), 0 10px 40px rgba(0,0,0,.5); }
+.badge.oro { background: #E9B949; color: #0A0A0A; box-shadow: 0 0 46px rgba(233,185,73,.5), 0 10px 40px rgba(0,0,0,.5); }
+.ttl { position: absolute; left: 236px; top: 44px; width: 680px; height: 118px; display: flex; flex-direction: column;
+  justify-content: center; }
+.ttl .l { display: block; font-weight: 900; font-size: 60px; line-height: 1.02; letter-spacing: -0.01em; text-transform: uppercase;
+  color: #F2F2F2; white-space: nowrap; text-shadow: 0 4px 22px rgba(0,0,0,.7); }
+.ttl .l.hi { color: #FF7A1A; }
+.flash { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; background: #FFFFFF; opacity: 0; }
+.frame { position: absolute; left: 0; top: 0; width: 1020px; height: 800px; border-radius: 34px; box-sizing: border-box; }
+.frame.sig { border: 3px solid rgba(255,59,48,.55); box-shadow: inset 0 0 60px rgba(255,59,48,.16); }
+.frame.oro { border: 3px solid rgba(233,185,73,.6); box-shadow: inset 0 0 60px rgba(233,185,73,.14); }
+.frame.sol { border: 3px solid rgba(255,122,26,.7); box-shadow: inset 0 0 60px rgba(255,122,26,.16); }
+.frame.neu { border: 3px solid rgba(255,255,255,.12); }
+.stw { position: absolute; width: 440px; height: 240px; display: flex; align-items: center; justify-content: center; }
+.stamp { position: relative; padding: 4px 26px 10px; border: 10px solid currentColor; border-radius: 22px;
+  font-weight: 900; font-size: 104px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap;
+  text-align: center; background: rgba(8,8,10,.62); opacity: 0; }
+.stamp.r { color: #FF3B30; text-shadow: 0 0 30px rgba(255,59,48,.55); box-shadow: 0 0 50px rgba(255,59,48,.45), inset 0 0 30px rgba(255,59,48,.25); }
+.stamp.g { color: #E9B949; text-shadow: 0 0 30px rgba(233,185,73,.5); box-shadow: 0 0 50px rgba(233,185,73,.4), inset 0 0 30px rgba(233,185,73,.2); }
+.stamp.two { font-size: 60px; line-height: 1; padding: 10px 22px 14px; border-width: 8px; }
+.src { position: absolute; right: 44px; bottom: 30px; font-weight: 600; font-size: 22px; color: #8A9099; opacity: 0; }
+.small { font-weight: 800; font-size: 30px; letter-spacing: .08em; text-transform: uppercase; color: #C8CDD4; }
+
+#tb-ch { position: absolute; left: 480px; top: 230px; width: 480px; opacity: 0; }
+#tb-ch svg { display: block; margin-top: 14px; }
+#tb-wk { display: flex; justify-content: space-between; padding: 10px 6px 0 26px; }
+#tb-wk span { font-weight: 800; font-size: 28px; color: #C8CDD4; text-transform: uppercase; opacity: 0; }
+#tb-eq { position: absolute; left: 560px; top: 610px; display: flex; align-items: center; gap: 18px; opacity: 0; color: #F2F2F2; }
+#tb-eq svg { width: 90px; height: 90px; display: block; }
+#tb-eq b { font-weight: 900; font-size: 84px; text-transform: uppercase; }
+
+  </style>
+  <div id="root" data-composition-id="tribulus" data-width="1080" data-height="1920" data-duration="4.456">
+    <div class="card" id="tb"><div class="shk" id="tb-shk"><div class="cam" id="tb-cam"><div class="kb" id="tb-kb"><div class="ill" id="tb-i0"><svg viewBox="0 0 612 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="il-tb-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1214"/><stop offset="1" stop-color="#0C0607"/></linearGradient><radialGradient id="il-tb-vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient><radialGradient id="il-tb-sun"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#FFC56B"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient><radialGradient id="il-tb-blue"><stop offset="0" stop-color="#8FC1FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FC1FF" stop-opacity="0"/></radialGradient><radialGradient id="il-tb-red"><stop offset="0" stop-color="#FF3B30" stop-opacity=".55"/><stop offset="1" stop-color="#FF3B30" stop-opacity="0"/></radialGradient><clipPath id="il-tb-clip"><rect width="612" height="480"/></clipPath></defs><g clip-path="url(#il-tb-clip)"><rect width="612" height="480" fill="url(#il-tb-bg)"/><ellipse cx="170" cy="250" rx="220" ry="200" fill="url(#il-tb-red)" opacity=".25"/><rect x="0" y="420" width="612" height="60" fill="#2A2F36"/><rect x="0" y="412" width="612" height="12" rx="3" fill="#3A4049"/><g transform="translate(150,424) scale(1.45)"><g id="il-tb-bote"><ellipse cx="0" cy="2" rx="52" ry="8" fill="#000" opacity=".35"/><rect x="-46" y="-150" width="92" height="150" rx="16" fill="#23272E"/><rect x="-46" y="-150" width="26" height="150" rx="12" fill="#2E333B"/><rect x="28" y="-140" width="8" height="128" rx="4" fill="#3A4049" opacity=".7"/><rect x="-33" y="-166" width="66" height="22" rx="5" fill="#23272E"/><rect x="-46" y="-114" width="92" height="80" fill="#3E9A5A"/><rect x="-46" y="-114" width="92" height="7" fill="#000" opacity=".18"/><path d="M-4 -104 l-8 14 h8 l-4 12 l14 -18 h-8 l4 -8 z" fill="#FFFFFF" opacity=".92"/><text data-layout-ignore="" x="0" y="-58" text-anchor="middle" font-family="HHMont" font-weight="900" font-size="13.5" fill="#FFFFFF">TRIBULUS</text><text data-layout-ignore="" x="0" y="-42" text-anchor="middle" font-family="HHMont" font-weight="700" font-size="7.5" fill="#FFFFFF" opacity=".8">60 CÁPSULAS</text><g id="il-tb-bote-tapa"><rect x="-38" y="-196" width="76" height="32" rx="7" fill="#15171B"/><line x1="-30" y1="-191" x2="-30" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="-20" y1="-191" x2="-20" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="-10" y1="-191" x2="-10" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="0" y1="-191" x2="0" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="10" y1="-191" x2="10" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="20" y1="-191" x2="20" y2="-169" stroke="#2B2F36" stroke-width="3"/><line x1="30" y1="-191" x2="30" y2="-169" stroke="#2B2F36" stroke-width="3"/></g></g></g><defs><filter id="il-tb-humo-bl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4.5"/></filter></defs><g transform="translate(150,133.8) scale(1.0)"><g id="il-tb-humo" filter="url(#il-tb-humo-bl)"><g transform="translate(0,0)"><circle id="il-tb-humo-0" r="26" fill="#C9CED4" opacity="0"/></g><g transform="translate(-24,-18)"><circle id="il-tb-humo-1" r="22" fill="#9AA1AB" opacity="0"/></g><g transform="translate(22,-22)"><circle id="il-tb-humo-2" r="24" fill="#C9CED4" opacity="0"/></g><g transform="translate(-6,-46)"><circle id="il-tb-humo-3" r="28" fill="#9AA1AB" opacity="0"/></g><g transform="translate(26,-58)"><circle id="il-tb-humo-4" r="20" fill="#C9CED4" opacity="0"/></g><g transform="translate(-30,-62)"><circle id="il-tb-humo-5" r="18" fill="#9AA1AB" opacity="0"/></g></g></g><rect width="612" height="480" fill="url(#il-tb-vig)"/></g></svg></div></div></div></div><div class="tshade"></div><div class="rshade"></div>
+<div id="tb-ch"><div class="small">Testosterona</div>
+  <svg viewBox="0 0 480 260" width="480" height="260"><path d="M10 10 V250 H470" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="4"/>
+  <path d="M10 140 H470" stroke="rgba(255,255,255,.12)" stroke-width="3" stroke-dasharray="10 12"/>
+  <path id="tb-line" d="M20 140 C70 136, 110 146, 160 140 S250 134, 300 142 S390 146, 460 138" fill="none" stroke="#FF7A1A" stroke-width="9" stroke-linecap="butt" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+  </svg>
+  <div id="tb-wk"><span id="tb-w0">Sem 1</span><span id="tb-w1">Sem 2</span><span id="tb-w2">Sem 3</span><span id="tb-w3">Sem 4</span></div></div>
+<div id="tb-eq"><svg class="ico" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M22 44 H98 M22 78 H98" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/></svg><b>Igual</b></div>
+<div class="stw" style="left:30px;top:350px"><div class="stamp r" id="tb-st">Humo</div></div><div class="src" id="tb-src" data-layout-ignore>Neychev y Mitev, 2005</div><div class="badge sig" id="tb-badge">1</div><div class="ttl" id="tb-ttl"><span class="l" id="tb-l0">Tribulus</span></div><div class="flash" id="tb-fl"></div><div class="frame sig"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#tb-cam", {x: -51.0, y: -40.0, scale: 1.100}, 0.000);
+    tl.to("#tb-cam", {x: 0.0, y: 0.0, scale: 1.000, duration: 0.60, ease: "expo.out"}, 0.000);
+    tl.fromTo("#tb-fl", {opacity: 0.28}, {opacity: 0, duration: 0.22, ease: "power2.out"}, 0.000);
+    tl.fromTo("#tb-badge", {scale: 0.2, rotation: -16, opacity: 0}, {scale: 1, rotation: 0, opacity: 1, duration: 0.45, ease: "back.out(2.2)"}, 0.040);
+    tl.fromTo("#tb-l0", {y: 28, opacity: 0}, {y: 0, opacity: 1, duration: 0.4, ease: "power3.out"}, 0.120);
+    tl.to("#tb-cam", {x: 0.0, y: -64.0, scale: 1.080, duration: 3.76, ease: "sine.inOut"}, 0.600);
+    tl.fromTo("#tb-st", {opacity: 0, scale: 2.7, rotation: -19}, {opacity: 1, scale: 1, rotation: -10, duration: 0.2, ease: "power4.in"}, 0.631);
+    tl.to("#tb-fl", {opacity: 0.26, duration: 0.04, yoyo: true, repeat: 1}, 0.831);
+    if (window.cameraShake) window.cameraShake(tl, "#tb-shk", {profile: "handheld-normal-strong", intensity: 0.5, frequency: 5.5, duration: 0.6, at: 0.811, envelope: function (t) { return t >= 0.6 ? 0 : (t < 0.04 ? t / 0.04 : Math.exp(-(t - 0.04) * 6.986)); } });
+    tl.to("#tb-st", {scale: 1.05, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out"}, 0.851);
+    tl.fromTo("#il-tb-humo-0", {scale: 0, opacity: 0, transformOrigin: '50% 50%'}, {scale: 1, opacity: 0.75, duration: 0.3, ease: "back.out(1.6)"}, 0.831);
+    tl.fromTo("#il-tb-humo-1", {scale: 0, opacity: 0, transformOrigin: '50% 50%'}, {scale: 1, opacity: 0.75, duration: 0.3, ease: "back.out(1.6)"}, 0.861);
+    tl.fromTo("#il-tb-humo-2", {scale: 0, opacity: 0, transformOrigin: '50% 50%'}, {scale: 1, opacity: 0.75, duration: 0.3, ease: "back.out(1.6)"}, 0.891);
+    tl.fromTo("#il-tb-humo-3", {scale: 0, opacity: 0, transformOrigin: '50% 50%'}, {scale: 1, opacity: 0.75, duration: 0.3, ease: "back.out(1.6)"}, 0.921);
+    tl.fromTo("#il-tb-humo-4", {scale: 0, opacity: 0, transformOrigin: '50% 50%'}, {scale: 1, opacity: 0.75, duration: 0.3, ease: "back.out(1.6)"}, 0.951);
+    tl.fromTo("#il-tb-humo-5", {scale: 0, opacity: 0, transformOrigin: '50% 50%'}, {scale: 1, opacity: 0.75, duration: 0.3, ease: "back.out(1.6)"}, 0.981);
+    tl.to("#il-tb-humo", {y: -50, opacity: 0, duration: 1.4, ease: "power1.out"}, 1.131);
+    tl.fromTo("#tb-ch", {opacity: 0, x: 30}, {opacity: 1, x: 0, duration: 0.3, ease: "power3.out"}, 1.475);
+    tl.to("#tb-line", {attr: {"stroke-dashoffset": 0}, duration: 2.14, ease: "none"}, 1.575);
+    tl.fromTo("#tb-w0", {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.2}, 1.575);
+    tl.fromTo("#tb-w1", {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.2}, 2.239);
+    tl.fromTo("#tb-w2", {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.2}, 2.903);
+    tl.fromTo("#tb-w3", {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.2}, 3.567);
+    tl.fromTo("#tb-eq", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)"}, 3.617);
+    tl.fromTo("#tb-src", {opacity: 0}, {opacity: 1, duration: 0.3}, 3.617);
+    window.__timelines["tribulus"] = tl;
+  </script>
+</template>

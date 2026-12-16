@@ -1,0 +1,770 @@
+[
+  {
+    "text": "te",
+    "start": 0.07,
+    "end": 0.14,
+    "id": "w0"
+  },
+  {
+    "text": "están",
+    "start": 0.14,
+    "end": 0.49,
+    "id": "w1"
+  },
+  {
+    "text": "vendiendo",
+    "start": 0.49,
+    "end": 1.12,
+    "id": "w2"
+  },
+  {
+    "text": "humo",
+    "start": 1.12,
+    "end": 1.4,
+    "id": "w3"
+  },
+  {
+    "text": "en",
+    "start": 1.4,
+    "end": 1.53,
+    "id": "w4"
+  },
+  {
+    "text": "un",
+    "start": 1.54,
+    "end": 1.67,
+    "id": "w5"
+  },
+  {
+    "text": "bote.",
+    "start": 1.75,
+    "end": 2.17,
+    "id": "w6"
+  },
+  {
+    "text": "Un",
+    "start": 2.21,
+    "end": 2.28,
+    "id": "w7"
+  },
+  {
+    "text": "estudio",
+    "start": 2.28,
+    "end": 2.68,
+    "id": "w8"
+  },
+  {
+    "text": "revisó",
+    "start": 2.68,
+    "end": 2.98,
+    "id": "w9"
+  },
+  {
+    "text": "50",
+    "start": 3.08,
+    "end": 3.37,
+    "id": "w10"
+  },
+  {
+    "text": "potenciadores",
+    "start": 3.37,
+    "end": 4.16,
+    "id": "w11"
+  },
+  {
+    "text": "de",
+    "start": 4.16,
+    "end": 4.24,
+    "id": "w12"
+  },
+  {
+    "text": "testosterona.",
+    "start": 4.24,
+    "end": 5.2,
+    "id": "w13"
+  },
+  {
+    "text": "El",
+    "start": 5.27,
+    "end": 5.36,
+    "id": "w14"
+  },
+  {
+    "text": "90%",
+    "start": 5.36,
+    "end": 5.93,
+    "id": "w15"
+  },
+  {
+    "text": "prometía",
+    "start": 5.93,
+    "end": 6.58,
+    "id": "w16"
+  },
+  {
+    "text": "subirla.",
+    "start": 6.58,
+    "end": 7.44,
+    "id": "w17"
+  },
+  {
+    "text": "Sólo",
+    "start": 7.44,
+    "end": 7.7,
+    "id": "w18"
+  },
+  {
+    "text": "uno",
+    "start": 7.7,
+    "end": 7.9,
+    "id": "w19"
+  },
+  {
+    "text": "de",
+    "start": 7.9,
+    "end": 8.03,
+    "id": "w20"
+  },
+  {
+    "text": "cada",
+    "start": 8.03,
+    "end": 8.3,
+    "id": "w21"
+  },
+  {
+    "text": "cuatro",
+    "start": 8.3,
+    "end": 8.65,
+    "id": "w22"
+  },
+  {
+    "text": "tenía",
+    "start": 8.7,
+    "end": 9.03,
+    "id": "w23"
+  },
+  {
+    "text": "pruebas.",
+    "start": 9.04,
+    "end": 9.73,
+    "id": "w24"
+  },
+  {
+    "text": "Vamos",
+    "start": 9.83,
+    "end": 10.18,
+    "id": "w25"
+  },
+  {
+    "text": "uno",
+    "start": 10.18,
+    "end": 10.43,
+    "id": "w26"
+  },
+  {
+    "text": "a",
+    "start": 10.43,
+    "end": 10.51,
+    "id": "w27"
+  },
+  {
+    "text": "uno.",
+    "start": 10.51,
+    "end": 11.04,
+    "id": "w28"
+  },
+  {
+    "text": "Tríbulus,",
+    "start": 11.04,
+    "end": 11.89,
+    "id": "w29"
+  },
+  {
+    "text": "humo.",
+    "start": 11.97,
+    "end": 12.51,
+    "id": "w30"
+  },
+  {
+    "text": "Cuatro",
+    "start": 12.52,
+    "end": 12.74,
+    "id": "w31"
+  },
+  {
+    "text": "semanas",
+    "start": 12.83,
+    "end": 13.21,
+    "id": "w32"
+  },
+  {
+    "text": "tomándolo",
+    "start": 13.21,
+    "end": 13.72,
+    "id": "w33"
+  },
+  {
+    "text": "y",
+    "start": 13.72,
+    "end": 13.77,
+    "id": "w34"
+  },
+  {
+    "text": "la",
+    "start": 13.77,
+    "end": 13.88,
+    "id": "w35"
+  },
+  {
+    "text": "testosterona",
+    "start": 13.88,
+    "end": 14.6,
+    "id": "w36"
+  },
+  {
+    "text": "igual.",
+    "start": 14.6,
+    "end": 15.44,
+    "id": "w37"
+  },
+  {
+    "text": "Ácido",
+    "start": 15.55,
+    "end": 15.85,
+    "id": "w38"
+  },
+  {
+    "text": "de",
+    "start": 15.85,
+    "end": 15.99,
+    "id": "w39"
+  },
+  {
+    "text": "aspártico,",
+    "start": 16,
+    "end": 16.81,
+    "id": "w40"
+  },
+  {
+    "text": "peor.",
+    "start": 16.81,
+    "end": 17.15,
+    "id": "w41"
+  },
+  {
+    "text": "Con",
+    "start": 17.36,
+    "end": 17.5,
+    "id": "w42"
+  },
+  {
+    "text": "6",
+    "start": 17.69,
+    "end": 17.7,
+    "id": "w43"
+  },
+  {
+    "text": "gramos",
+    "start": 17.7,
+    "end": 18.03,
+    "id": "w44"
+  },
+  {
+    "text": "al",
+    "start": 18.03,
+    "end": 18.13,
+    "id": "w45"
+  },
+  {
+    "text": "día",
+    "start": 18.14,
+    "end": 18.31,
+    "id": "w46"
+  },
+  {
+    "text": "en",
+    "start": 18.31,
+    "end": 18.42,
+    "id": "w47"
+  },
+  {
+    "text": "hombres",
+    "start": 18.42,
+    "end": 18.82,
+    "id": "w48"
+  },
+  {
+    "text": "que",
+    "start": 18.82,
+    "end": 18.99,
+    "id": "w49"
+  },
+  {
+    "text": "entrenaban,",
+    "start": 18.99,
+    "end": 19.72,
+    "id": "w50"
+  },
+  {
+    "text": "bajo.",
+    "start": 19.72,
+    "end": 20.38,
+    "id": "w51"
+  },
+  {
+    "text": "Ah,",
+    "start": 20.71,
+    "end": 21.02,
+    "id": "w52"
+  },
+  {
+    "text": "zinc",
+    "start": 21.02,
+    "end": 21.41,
+    "id": "w53"
+  },
+  {
+    "text": "y",
+    "start": 21.41,
+    "end": 21.49,
+    "id": "w54"
+  },
+  {
+    "text": "vitamina",
+    "start": 21.5,
+    "end": 22.28,
+    "id": "w55"
+  },
+  {
+    "text": "D.",
+    "start": 22.28,
+    "end": 22.72,
+    "id": "w56"
+  },
+  {
+    "text": "Sólo",
+    "start": 22.81,
+    "end": 22.9,
+    "id": "w57"
+  },
+  {
+    "text": "funcionaron",
+    "start": 22.9,
+    "end": 23.42,
+    "id": "w58"
+  },
+  {
+    "text": "en",
+    "start": 23.43,
+    "end": 23.52,
+    "id": "w59"
+  },
+  {
+    "text": "hombres",
+    "start": 23.52,
+    "end": 23.85,
+    "id": "w60"
+  },
+  {
+    "text": "a",
+    "start": 23.85,
+    "end": 23.93,
+    "id": "w61"
+  },
+  {
+    "text": "los",
+    "start": 23.93,
+    "end": 24.05,
+    "id": "w62"
+  },
+  {
+    "text": "que",
+    "start": 24.05,
+    "end": 24.19,
+    "id": "w63"
+  },
+  {
+    "text": "les",
+    "start": 24.19,
+    "end": 24.31,
+    "id": "w64"
+  },
+  {
+    "text": "faltaban.",
+    "start": 24.34,
+    "end": 24.96,
+    "id": "w65"
+  },
+  {
+    "text": "Si",
+    "start": 25.03,
+    "end": 25.08,
+    "id": "w66"
+  },
+  {
+    "text": "no",
+    "start": 25.08,
+    "end": 25.17,
+    "id": "w67"
+  },
+  {
+    "text": "te",
+    "start": 25.24,
+    "end": 25.32,
+    "id": "w68"
+  },
+  {
+    "text": "faltan,",
+    "start": 25.32,
+    "end": 25.81,
+    "id": "w69"
+  },
+  {
+    "text": "no",
+    "start": 25.81,
+    "end": 25.93,
+    "id": "w70"
+  },
+  {
+    "text": "hay",
+    "start": 25.93,
+    "end": 26.11,
+    "id": "w71"
+  },
+  {
+    "text": "pruebas",
+    "start": 26.11,
+    "end": 26.56,
+    "id": "w72"
+  },
+  {
+    "text": "de",
+    "start": 26.56,
+    "end": 26.63,
+    "id": "w73"
+  },
+  {
+    "text": "que",
+    "start": 26.63,
+    "end": 27.06,
+    "id": "w74"
+  },
+  {
+    "text": "sirvan.",
+    "start": 27.06,
+    "end": 27.52,
+    "id": "w75"
+  },
+  {
+    "text": "Asuaganda.",
+    "start": 27.59,
+    "end": 28.41,
+    "id": "w76"
+  },
+  {
+    "text": "En",
+    "start": 28.41,
+    "end": 28.56,
+    "id": "w77"
+  },
+  {
+    "text": "un",
+    "start": 28.56,
+    "end": 28.71,
+    "id": "w78"
+  },
+  {
+    "text": "estudio",
+    "start": 28.71,
+    "end": 29.17,
+    "id": "w79"
+  },
+  {
+    "text": "la",
+    "start": 29.17,
+    "end": 29.6,
+    "id": "w80"
+  },
+  {
+    "text": "subió",
+    "start": 29.6,
+    "end": 29.75,
+    "id": "w81"
+  },
+  {
+    "text": "casi",
+    "start": 29.75,
+    "end": 30.04,
+    "id": "w82"
+  },
+  {
+    "text": "un",
+    "start": 30.05,
+    "end": 30.2,
+    "id": "w83"
+  },
+  {
+    "text": "15%.",
+    "start": 30.2,
+    "end": 30.97,
+    "id": "w84"
+  },
+  {
+    "text": "Pero",
+    "start": 31.02,
+    "end": 31.27,
+    "id": "w85"
+  },
+  {
+    "text": "en",
+    "start": 31.27,
+    "end": 31.42,
+    "id": "w86"
+  },
+  {
+    "text": "Europa,",
+    "start": 31.42,
+    "end": 31.9,
+    "id": "w87"
+  },
+  {
+    "text": "hay",
+    "start": 31.94,
+    "end": 32.05,
+    "id": "w88"
+  },
+  {
+    "text": "autoridades",
+    "start": 32.05,
+    "end": 32.43,
+    "id": "w89"
+  },
+  {
+    "text": "que",
+    "start": 32.43,
+    "end": 32.75,
+    "id": "w90"
+  },
+  {
+    "text": "desaconsejan",
+    "start": 32.75,
+    "end": 33.36,
+    "id": "w91"
+  },
+  {
+    "text": "tomarla",
+    "start": 33.36,
+    "end": 33.76,
+    "id": "w92"
+  },
+  {
+    "text": "por",
+    "start": 33.76,
+    "end": 33.93,
+    "id": "w93"
+  },
+  {
+    "text": "casos",
+    "start": 33.93,
+    "end": 34.21,
+    "id": "w94"
+  },
+  {
+    "text": "de",
+    "start": 34.22,
+    "end": 34.33,
+    "id": "w95"
+  },
+  {
+    "text": "daño",
+    "start": 34.33,
+    "end": 34.55,
+    "id": "w96"
+  },
+  {
+    "text": "en",
+    "start": 34.55,
+    "end": 34.685,
+    "id": "w97"
+  },
+  {
+    "text": "el",
+    "start": 34.685,
+    "end": 34.82,
+    "id": "w98"
+  },
+  {
+    "text": "hígado.",
+    "start": 34.82,
+    "end": 35.36,
+    "id": "w99"
+  },
+  {
+    "text": "Lo",
+    "start": 35.43,
+    "end": 35.5,
+    "id": "w100"
+  },
+  {
+    "text": "que",
+    "start": 35.5,
+    "end": 35.72,
+    "id": "w101"
+  },
+  {
+    "text": "sí",
+    "start": 35.72,
+    "end": 35.86,
+    "id": "w102"
+  },
+  {
+    "text": "la",
+    "start": 35.86,
+    "end": 36,
+    "id": "w103"
+  },
+  {
+    "text": "sube,",
+    "start": 36,
+    "end": 36.42,
+    "id": "w104"
+  },
+  {
+    "text": "dormir",
+    "start": 36.42,
+    "end": 36.81,
+    "id": "w105"
+  },
+  {
+    "text": "7",
+    "start": 36.88,
+    "end": 37.02,
+    "id": "w106"
+  },
+  {
+    "text": "u",
+    "start": 37.02,
+    "end": 37.295,
+    "id": "w107"
+  },
+  {
+    "text": "8",
+    "start": 37.295,
+    "end": 37.57,
+    "id": "w108"
+  },
+  {
+    "text": "horas",
+    "start": 37.57,
+    "end": 37.74,
+    "id": "w109"
+  },
+  {
+    "text": "y",
+    "start": 37.74,
+    "end": 37.82,
+    "id": "w110"
+  },
+  {
+    "text": "si",
+    "start": 37.82,
+    "end": 37.95,
+    "id": "w111"
+  },
+  {
+    "text": "te",
+    "start": 37.95,
+    "end": 38.09,
+    "id": "w112"
+  },
+  {
+    "text": "sobra",
+    "start": 38.09,
+    "end": 38.45,
+    "id": "w113"
+  },
+  {
+    "text": "grasa,",
+    "start": 38.45,
+    "end": 38.92,
+    "id": "w114"
+  },
+  {
+    "text": "perderla.",
+    "start": 38.97,
+    "end": 39.88,
+    "id": "w115"
+  },
+  {
+    "text": "Eso",
+    "start": 39.95,
+    "end": 40.07,
+    "id": "w116"
+  },
+  {
+    "text": "no",
+    "start": 40.07,
+    "end": 40.19,
+    "id": "w117"
+  },
+  {
+    "text": "viene",
+    "start": 40.19,
+    "end": 40.5,
+    "id": "w118"
+  },
+  {
+    "text": "en",
+    "start": 40.5,
+    "end": 40.62,
+    "id": "w119"
+  },
+  {
+    "text": "ningún",
+    "start": 40.62,
+    "end": 41,
+    "id": "w120"
+  },
+  {
+    "text": "bote.",
+    "start": 41,
+    "end": 41.47,
+    "id": "w121"
+  },
+  {
+    "text": "Guárdalo",
+    "start": 41.47,
+    "end": 41.84,
+    "id": "w122"
+  },
+  {
+    "text": "antes",
+    "start": 41.84,
+    "end": 42.09,
+    "id": "w123"
+  },
+  {
+    "text": "de",
+    "start": 42.09,
+    "end": 42.17,
+    "id": "w124"
+  },
+  {
+    "text": "comprar",
+    "start": 42.17,
+    "end": 42.51,
+    "id": "w125"
+  },
+  {
+    "text": "el",
+    "start": 42.51,
+    "end": 42.6,
+    "id": "w126"
+  },
+  {
+    "text": "siguiente.",
+    "start": 42.6,
+    "end": 43.24,
+    "id": "w127"
+  }
+]
