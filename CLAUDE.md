@@ -62,6 +62,7 @@ Lee esto al empezar. Resume lo decidido hasta ahora para no tener que preguntarl
 - `hormone-hacker/guiones/01-testosterona-baja-vs-alta.md`: hecho (idea 7, pantalla partida, ~35 s).
 - `hormone-hacker/guiones/02-cortisol-senales.md`: guion hecho (5 señales + 3 formas de bajarlo, ~43 s, datos comprobados en los estudios). Texto limpio para ElevenLabs en `.elevenlabs.txt` (sin "la hormona del estrés"). Vídeo hecho: `videos/02-cortisol-senales.mp4` (41 s, voz a 1,2×).
 - `hormone-hacker/guiones/03-nino-interior.md`: reflexión del niño interior (texto del usuario, ~35 s, sin datos). Falta vídeo.
+- `hormone-hacker/guiones/04-suplementos-testosterona.md`: suplementos de testosterona, humo o no (tribulus, D-aspártico, zinc/vit. D, ashwagandha → dormir y perder grasa; ~42 s, fuentes comprobadas). Falta vídeo.
 - Publicación (título, miniatura, descripción, comentario fijado): `01-testosterona-baja-vs-alta.publicacion.md` y `02-cortisol-senales.publicacion.md`. Miniaturas en `videos/0X-...-miniatura.png` (las genera `miniatura.py` de cada proyecto + captura con Playwright).
 
 ## Pendiente
